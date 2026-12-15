@@ -14,6 +14,7 @@ export class GuitarMasterApp {
     if (typeof mergeVerifiedCurriculumIntoCourses === "function") {
       mergeVerifiedCurriculumIntoCourses(GUITAR_COURSES);
     }
+    this.ensureStorageVersion();
     this.pdfAiExtractor = new PdfAiExtractor();
     this.adminMode = false;
     this.editingExerciseId = null;
@@ -85,9 +86,6 @@ export class GuitarMasterApp {
     this._tapTimes = [];
     this._tapFlashTimer = null;
 
-    // Migrate / auto-reset incompatible v1 localStorage before reading progress or state
-    this.ensureStorageVersion();
-
     // Progress tracking
     this.completedExercises = this.loadProgressSet("guitar_completed_exercises");
     this.checkedGoals = this.loadProgressSet("guitar_checked_goals");
@@ -108,11 +106,26 @@ export class GuitarMasterApp {
   }
 
   ensureStorageVersion() {
-    const TARGET_VERSION = "2.0.0";
+    const TARGET_VERSION = "3.0.1";
     try {
       const storedVersion = localStorage.getItem("lmgs_app_version");
       if (storedVersion !== TARGET_VERSION) {
-        const validIds = new Set((this.allExercises || []).map(e => e.id));
+        this._purgedLegacyStorage = true;
+        try {
+          if (typeof indexedDB !== "undefined" && typeof indexedDB.deleteDatabase === "function") {
+            indexedDB.deleteDatabase("lmgs_omr_storage");
+          }
+        } catch (e) {}
+        const validIds = new Set();
+        ["lessonBook", "bonusWorkshop"].forEach(cat => {
+          (GUITAR_COURSES[cat] || []).forEach(s => {
+            (s.topics || []).forEach(t => {
+              (t.exercises || []).forEach(e => {
+                if (e && e.id) validIds.add(e.id);
+              });
+            });
+          });
+        });
 
         try {
           const rawCompleted = localStorage.getItem("guitar_completed_exercises");
@@ -150,13 +163,10 @@ export class GuitarMasterApp {
           "lmgs_admin_mode_unlocked",
           "lmgs_gemini_api_key",
           "lmgs_gemini_model_pref",
-          "lmgs_ai_extracted_pages_v1",
           "lmgs_github_pat",
           "lmgs_github_repo",
           "lmgs_github_branch",
-          "lmgs_github_path",
-          "lmgs_deleted_exercises",
-          "lmgs_deleted_topics"
+          "lmgs_github_path"
         ]);
         Object.keys(localStorage).forEach(k => {
           if (!preservedKeys.has(k) && (k.startsWith("guitar_") || k.startsWith("lmgs_"))) {
@@ -1159,12 +1169,10 @@ export class GuitarMasterApp {
 
   bookPageToPdfPage(bookPage, bookCategory = "lessonBook") {
     const cleanBookPage = Math.max(1, parseInt(bookPage, 10) || 1);
-    // Lesson Book has 3 unnumbered front-matter pages (Sessions 1-4, p. 1-29 -> offset +3).
-    // Starting at Session 5 (p. 30+), an unnumbered section divider page adds +1 (offset +4),
-    // mapping Book p. 31 to PDF p. 35. Bonus Workshop Book has 2 front-matter pages (offset +2).
+    // Lesson Book has 3 unnumbered front-matter pages across all 109 PDF pages (offset +3).
+    // Bonus Workshop Book has 2 front-matter pages across all 189 PDF pages (offset +2).
     if (bookCategory === "bonusWorkshop") return cleanBookPage + 2;
-    const offset = cleanBookPage >= 30 ? 4 : 3;
-    return cleanBookPage + offset;
+    return cleanBookPage + 3;
   }
 
   resolveAssetUrl(relativePath, locationLike = null) {
@@ -1573,8 +1581,7 @@ export class GuitarMasterApp {
     const raw = Math.max(1, parseInt(pdfPage, 10) || 1);
     if (this.customPdfUrls && this.customPdfUrls[bookCategory]) return raw;
     if (bookCategory === "bonusWorkshop") return raw > 2 ? (raw - 2) : raw;
-    const offset = raw >= 34 ? 4 : 3;
-    return raw > offset ? (raw - offset) : raw;
+    return raw > 3 ? (raw - 3) : raw;
   }
 
   syncGeminiKeyUI() {
@@ -2406,7 +2413,7 @@ export class GuitarMasterApp {
   }
 
   async hydrateIndexedDbExtractions() {
-    if (!this.pdfAiExtractor) return;
+    if (this._purgedLegacyStorage || !this.pdfAiExtractor) return;
     try {
       const localKeys = new Set(Object.keys(this.pdfAiExtractor.loadExtractedStoreSync()));
       const fullStore = await this.pdfAiExtractor.loadExtractedStoreAsync();

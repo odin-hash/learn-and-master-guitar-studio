@@ -949,15 +949,13 @@ export const GUITAR_COURSES = {
     {
       sessionNumber: 5,
       sessionTitle: "Session 5: Basic Open Chords",
-      sessionSubtitle: "Open Chords & Exercises 1-7, Morning Has Broken, America the Beautiful (p. 32)",
+      sessionSubtitle: "Open Chords & Exercises 1-7, Morning Has Broken, America the Beautiful (p. 31)",
       topics: [
         {
-          topicTitle: "Open Chords & Chord Exercises 1-7 (Lesson Book p. 32-34)",
-          pdfPage: 32,
+          topicTitle: "Open Chords & Chord Exercises 1-7 (Lesson Book p. 31-34)",
           exercises: [
             {
   id: 'lb-s5-ch-c-g', title: 'Chord Exercise 1: C, Am, Dm, G7 Progression',
-  pdfPage: 32,
   description: 'Instructions: Strum down cleanly across all indicated strings. Keep fingertips upright so they don\'t mute adjacent open strings. Transition smoothly on beat 1 without hesitating.',
   timeSignature: [4, 4], defaultBpm: 65, concepts: ['Chords', 'Rhythm Strumming', 'Smooth Transitions'],
   tabData: [
@@ -973,7 +971,6 @@ export const GUITAR_COURSES = {
 },
             {
   id: 'lb-s5-ch-g-d7', title: 'Chord Exercise 2: G, Em, C, D7 Progression',
-  pdfPage: 32,
   description: 'Instructions: Strum down cleanly across all indicated strings. Keep fingertips upright so they don\'t mute adjacent open strings. Transition smoothly on beat 1 without hesitating.',
   timeSignature: [4, 4], defaultBpm: 68, concepts: ['Chords', 'Rhythm Strumming', 'Smooth Transitions'],
   tabData: [
@@ -989,7 +986,6 @@ export const GUITAR_COURSES = {
 },
             {
   id: 'lb-s5-ch-d-a7', title: 'Chord Exercise 3: D, G, A, A7 Progression',
-  pdfPage: 33,
   description: 'Instructions: Strum down cleanly across all indicated strings. Keep fingertips upright so they don\'t mute adjacent open strings. Transition smoothly on beat 1 without hesitating.',
   timeSignature: [4, 4], defaultBpm: 70, concepts: ['Chords', 'Rhythm Strumming', 'Smooth Transitions'],
   tabData: [
@@ -1005,7 +1001,6 @@ export const GUITAR_COURSES = {
 },
             {
   id: 'lb-s5-ch-em-am', title: 'Chord Exercise 4: Em, Am, D7, G Progression',
-  pdfPage: 33,
   description: 'Instructions: Strum down cleanly across all indicated strings. Keep fingertips upright so they don\'t mute adjacent open strings. Transition smoothly on beat 1 without hesitating.',
   timeSignature: [4, 4], defaultBpm: 65, concepts: ['Chords', 'Rhythm Strumming', 'Smooth Transitions'],
   tabData: [
@@ -1021,7 +1016,6 @@ export const GUITAR_COURSES = {
 },
             {
   id: 'lb-s5-ch-e-a', title: 'Chord Exercise 5: A, D, E, E7 Progression',
-  pdfPage: 33,
   description: 'Instructions: Strum down cleanly across all indicated strings. Keep fingertips upright so they don\'t mute adjacent open strings. Transition smoothly on beat 1 without hesitating.',
   timeSignature: [4, 4], defaultBpm: 70, concepts: ['Chords', 'Rhythm Strumming', 'Smooth Transitions'],
   tabData: [
@@ -1037,7 +1031,6 @@ export const GUITAR_COURSES = {
 },
             {
   id: 'lb-s5-ch-dm-a7', title: 'Chord Exercise 6: Dm, Gm, A7 Progression',
-  pdfPage: 34,
   description: 'Instructions: Strum down cleanly across all indicated strings. Keep fingertips upright so they don\'t mute adjacent open strings. Transition smoothly on beat 1 without hesitating.',
   timeSignature: [4, 4], defaultBpm: 65, concepts: ['Chords', 'Rhythm Strumming', 'Smooth Transitions'],
   tabData: [
@@ -1049,7 +1042,6 @@ export const GUITAR_COURSES = {
 },
             {
   id: 'lb-s5-ch-all', title: 'Chord Exercise 7: All Open Chords Master Workout',
-  pdfPage: 34,
   description: 'Instructions: Strum down cleanly across all indicated strings. Keep fingertips upright so they don\'t mute adjacent open strings. Transition smoothly on beat 1 without hesitating.',
   timeSignature: [4, 4], defaultBpm: 72, concepts: ['Chords', 'Rhythm Strumming', 'Smooth Transitions'],
   tabData: [
@@ -1070,7 +1062,6 @@ export const GUITAR_COURSES = {
           exercises: [
             {
   id: 'lb-s5-song-morning-mel', title: 'Song: Morning Has Broken - Melody in C (3/4 Waltz, p. 35)',
-  pdfPage: 35,
   description: 'Instructions: Play through the single-note melody first with clean fretting and steady timing, then practice strumming the chord changes above each measure.',
   timeSignature: [3, 4], defaultBpm: 85, concepts: ['Repertoire Melody', 'Sight-Reading', 'Chord Accompaniment'],
   tabData: [
@@ -1096,7 +1087,6 @@ export const GUITAR_COURSES = {
 },
             {
   id: 'lb-s5-song-morning', title: 'Song: Morning Has Broken - Chords (CD #2 Tracks 2, 3, 4)',
-  pdfPage: 35,
   description: 'Instructions: Strum down cleanly across all indicated strings. Keep fingertips upright so they don\'t mute adjacent open strings. Transition smoothly on beat 1 without hesitating.',
   timeSignature: [3, 4], defaultBpm: 55, concepts: ['Chords', 'Rhythm Strumming', 'Smooth Transitions'],
   tabData: [
@@ -1121,7 +1111,6 @@ export const GUITAR_COURSES = {
 },
             {
   id: 'lb-s5-song-america-mel', title: 'Song: America the Beautiful - Melody in G (p. 36)',
-  pdfPage: 36,
   description: 'Instructions: Play through the single-note melody first with clean fretting and steady timing, then practice strumming the chord changes above each measure.',
   timeSignature: [4, 4], defaultBpm: 75, concepts: ['Repertoire Melody', 'Sight-Reading', 'Chord Accompaniment'],
   tabData: [
@@ -1145,7 +1134,6 @@ export const GUITAR_COURSES = {
 },
             {
   id: 'lb-s5-song-america', title: 'Song: America the Beautiful - Chords (CD #2 Tracks 5, 6, 7)',
-  pdfPage: 36,
   description: 'Instructions: Strum down cleanly across all indicated strings. Keep fingertips upright so they don\'t mute adjacent open strings. Transition smoothly on beat 1 without hesitating.',
   timeSignature: [4, 4], defaultBpm: 60, concepts: ['Chords', 'Rhythm Strumming', 'Smooth Transitions'],
   tabData: [
@@ -2611,10 +2599,10 @@ export const GUITAR_COURSES = {
           ]
         },
         {
-          topicTitle: "Repertoire Songs - Friend & Funky Groove (Lesson Book p. 106)",
+          topicTitle: "Repertoire Songs - Friend & Funky Groove (Lesson Book p. 105)",
           exercises: [
             {
-  id: 'lb-s20-song-friend', title: 'Song: Friend (CD #5 Track 17, p. 106)',
+  id: 'lb-s20-song-friend', title: 'Song: Friend (CD #5 Track 16, p. 105)',
   description: 'Instructions: Strum down cleanly across all indicated strings. Keep fingertips upright so they don\'t mute adjacent open strings. Transition smoothly on beat 1 without hesitating.',
   timeSignature: [4, 4], defaultBpm: 72, concepts: ['Chords', 'Rhythm Strumming', 'Smooth Transitions'],
   tabData: [
@@ -2630,7 +2618,7 @@ export const GUITAR_COURSES = {
   ]
 },
             {
-  id: 'lb-s20-song-funky', title: 'Song: Funky Groove (CD #5 Track 18, p. 106)',
+  id: 'lb-s20-song-funky', title: 'Song: Funky Groove (CD #5 Track 17, p. 105)',
   description: 'Instructions: Strum down cleanly across all indicated strings. Keep fingertips upright so they don\'t mute adjacent open strings. Transition smoothly on beat 1 without hesitating.',
   timeSignature: [4, 4], defaultBpm: 95, concepts: ['Chords', 'Rhythm Strumming', 'Smooth Transitions'],
   tabData: [
@@ -2763,10 +2751,10 @@ export const GUITAR_COURSES = {
           ]
         },
         {
-          topicTitle: "C & G7 Chord Exercise - Full Chords, 4-Note Chords & 3-Note Chords (Bonus Book p. 9)",
+          topicTitle: "C & G7 Chord Exercise - Full, 4-Note & 3-Note Forms (Bonus Book p. 9)",
           exercises: [
             {
-  id: 'bw-w1-ch-speed', title: 'C & G7 Chord Switching Exercise (Use Full Chords, 4-Note Chords, or 3-Note Chords, p. 9)',
+  id: 'bw-w1-ch-speed', title: 'C & G7 Chord Switching Exercise (Use Full, 4-Note, or 3-Note Mode, p. 9)',
   description: 'Instructions: Strum down cleanly across all indicated strings. Keep fingertips upright so they don\'t mute adjacent open strings. Transition smoothly on beat 1 without hesitating.',
   timeSignature: [4, 4], defaultBpm: 65, concepts: ['Chords', 'Rhythm Strumming', 'Smooth Transitions'],
   tabData: [
@@ -3119,7 +3107,7 @@ export const GUITAR_COURSES = {
   ]
 },
             {
-  id: 'bw-w4-ch-am-e', title: 'Am & E Chord Exercise (Use Full Chords, 4-Note Chords, or 3-Note Chords, p. 38)',
+  id: 'bw-w4-ch-am-e', title: 'Am & E Chord Exercise (Use Full, 4-Note, or 3-Note Mode, p. 38)',
   description: 'Instructions: Strum down cleanly across all indicated strings. Keep fingertips upright so they don\'t mute adjacent open strings. Transition smoothly on beat 1 without hesitating.',
   timeSignature: [4, 4], defaultBpm: 70, concepts: ['Chords', 'Rhythm Strumming', 'Smooth Transitions'],
   tabData: [
@@ -3765,9 +3753,10 @@ export const GUITAR_COURSES = {
   description: 'Instructions: Play through the single-note melody first with clean fretting and steady timing, then practice strumming the chord changes above each measure.',
   timeSignature: [4, 4], defaultBpm: 75, concepts: ['Repertoire Melody', 'Sight-Reading', 'Chord Accompaniment'],
   tabData: [
-    { measure: 1, beats: [ { beat: 1, note: 'Low E', symbol: '1/4', type: 'play', string: 6, fret: 1, finger: 1, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'Low E' }, { beat: 2, note: 'Low E', symbol: '1/4', type: 'play', string: 6, fret: 3, finger: 3, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'Low E' }, { beat: 3, note: 'Low E', symbol: '1/4', type: 'play', string: 6, fret: 5, finger: 1, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'Low E' }, { beat: 4, note: 'A', symbol: '1/4', type: 'play', string: 5, fret: 1, finger: 1, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'A' } ] },
-    { measure: 2, beats: [ { beat: 1, note: 'A', symbol: '1/4', type: 'play', string: 5, fret: 3, finger: 3, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'A' }, { beat: 2, note: 'A', symbol: '1/4', type: 'play', string: 5, fret: 5, finger: 1, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'A' }, { beat: 3, note: 'Low E', symbol: '1/1', type: 'play', string: 6, fret: 1, finger: 1, pick: 'Down', duration: 4, isStart: true, isSustain: false, tip: 'Low E' }, { beat: 4, note: 'Low E', symbol: '1/1', type: 'sustain', string: 6, fret: 1, finger: 1, pick: '-', duration: 4, isStart: false, isSustain: true, tip: 'Hold' } ] },
-    { measure: 3, beats: [ { beat: 1, note: 'Low E', symbol: '1/1', type: 'sustain', string: 6, fret: 1, finger: 1, pick: '-', duration: 4, isStart: false, isSustain: true, tip: 'Hold' }, { beat: 2, note: 'Low E', symbol: '1/1', type: 'sustain', string: 6, fret: 1, finger: 1, pick: '-', duration: 4, isStart: false, isSustain: true, tip: 'Hold' }, { beat: 3, note: 'REST', symbol: '1/4', type: 'rest', string: null, fret: null, finger: null, pick: '-', duration: 1, isStart: true, isSustain: false, tip: 'Rest' }, { beat: 4, note: 'REST', symbol: '1/4', type: 'rest', string: null, fret: null, finger: null, pick: '-', duration: 1, isStart: true, isSustain: false, tip: 'Rest' } ] }
+    { measure: 1, beats: [ { beat: 1, note: 'F', symbol: '1/4', type: 'play', string: 6, fret: 1, finger: 1, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'F' }, { beat: 2, note: 'G', symbol: '1/4', type: 'play', string: 6, fret: 3, finger: 3, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'G' }, { beat: 3, note: 'A', symbol: '1/4', type: 'play', string: 6, fret: 5, finger: 1, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'A' }, { beat: 4, note: 'Bb', symbol: '1/4', type: 'play', string: 5, fret: 1, finger: 1, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'Bb' } ] },
+    { measure: 2, beats: [ { beat: 1, note: 'C', symbol: '1/4', type: 'play', string: 5, fret: 3, finger: 3, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'C' }, { beat: 2, note: 'D', symbol: '1/4', type: 'play', string: 5, fret: 5, finger: 1, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'D' }, { beat: 3, note: 'E', symbol: '1/4', type: 'play', string: 4, fret: 2, finger: 2, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'E' }, { beat: 4, note: 'F', symbol: '1/4', type: 'play', string: 4, fret: 3, finger: 3, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'F' } ] },
+    { measure: 3, beats: [ { beat: 1, note: 'E', symbol: '1/4', type: 'play', string: 4, fret: 2, finger: 2, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'E' }, { beat: 2, note: 'D', symbol: '1/4', type: 'play', string: 5, fret: 5, finger: 1, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'D' }, { beat: 3, note: 'C', symbol: '1/4', type: 'play', string: 5, fret: 3, finger: 3, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'C' }, { beat: 4, note: 'Bb', symbol: '1/4', type: 'play', string: 5, fret: 1, finger: 1, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'Bb' } ] },
+    { measure: 4, beats: [ { beat: 1, note: 'A', symbol: '1/4', type: 'play', string: 6, fret: 5, finger: 1, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'A' }, { beat: 2, note: 'G', symbol: '1/4', type: 'play', string: 6, fret: 3, finger: 3, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'G' }, { beat: 3, note: 'F', symbol: '1/2', type: 'play', string: 6, fret: 1, finger: 1, pick: 'Down', duration: 2, isStart: true, isSustain: false, tip: 'F' }, { beat: 4, note: 'F', symbol: '1/2', type: 'sustain', string: 6, fret: 1, finger: 1, pick: '-', duration: 2, isStart: false, isSustain: true, tip: 'Hold' } ] }
   ]
 },
             {
@@ -3775,9 +3764,10 @@ export const GUITAR_COURSES = {
   description: 'Instructions: Play through the single-note melody first with clean fretting and steady timing, then practice strumming the chord changes above each measure.',
   timeSignature: [4, 4], defaultBpm: 75, concepts: ['Repertoire Melody', 'Sight-Reading', 'Chord Accompaniment'],
   tabData: [
-    { measure: 1, beats: [ { beat: 1, note: 'Low E', symbol: '1/4', type: 'play', string: 6, fret: 10, finger: 2, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'Low E' }, { beat: 2, note: 'Low E', symbol: '1/4', type: 'play', string: 6, fret: 12, finger: 4, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'Low E' }, { beat: 3, note: 'Low E', symbol: '1/4', type: 'play', string: 6, fret: 14, finger: 2, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'Low E' }, { beat: 4, note: 'A', symbol: '1/4', type: 'play', string: 5, fret: 10, finger: 2, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'A' } ] },
-    { measure: 2, beats: [ { beat: 1, note: 'A', symbol: '1/4', type: 'play', string: 5, fret: 12, finger: 4, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'A' }, { beat: 2, note: 'A', symbol: '1/4', type: 'play', string: 5, fret: 14, finger: 2, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'A' }, { beat: 3, note: 'Low E', symbol: '1/1', type: 'play', string: 6, fret: 10, finger: 2, pick: 'Down', duration: 4, isStart: true, isSustain: false, tip: 'Low E' }, { beat: 4, note: 'Low E', symbol: '1/1', type: 'sustain', string: 6, fret: 10, finger: 2, pick: '-', duration: 4, isStart: false, isSustain: true, tip: 'Hold' } ] },
-    { measure: 3, beats: [ { beat: 1, note: 'Low E', symbol: '1/1', type: 'sustain', string: 6, fret: 10, finger: 2, pick: '-', duration: 4, isStart: false, isSustain: true, tip: 'Hold' }, { beat: 2, note: 'Low E', symbol: '1/1', type: 'sustain', string: 6, fret: 10, finger: 2, pick: '-', duration: 4, isStart: false, isSustain: true, tip: 'Hold' }, { beat: 3, note: 'REST', symbol: '1/4', type: 'rest', string: null, fret: null, finger: null, pick: '-', duration: 1, isStart: true, isSustain: false, tip: 'Rest' }, { beat: 4, note: 'REST', symbol: '1/4', type: 'rest', string: null, fret: null, finger: null, pick: '-', duration: 1, isStart: true, isSustain: false, tip: 'Rest' } ] }
+    { measure: 1, beats: [ { beat: 1, note: 'D', symbol: '1/4', type: 'play', string: 6, fret: 10, finger: 2, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'D' }, { beat: 2, note: 'E', symbol: '1/4', type: 'play', string: 6, fret: 12, finger: 4, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'E' }, { beat: 3, note: 'F#', symbol: '1/4', type: 'play', string: 6, fret: 14, finger: 2, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'F#' }, { beat: 4, note: 'G', symbol: '1/4', type: 'play', string: 5, fret: 10, finger: 2, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'G' } ] },
+    { measure: 2, beats: [ { beat: 1, note: 'A', symbol: '1/4', type: 'play', string: 5, fret: 12, finger: 4, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'A' }, { beat: 2, note: 'B', symbol: '1/4', type: 'play', string: 5, fret: 14, finger: 2, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'B' }, { beat: 3, note: 'C#', symbol: '1/4', type: 'play', string: 4, fret: 11, finger: 3, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'C#' }, { beat: 4, note: 'D', symbol: '1/4', type: 'play', string: 4, fret: 12, finger: 4, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'D' } ] },
+    { measure: 3, beats: [ { beat: 1, note: 'C#', symbol: '1/4', type: 'play', string: 4, fret: 11, finger: 3, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'C#' }, { beat: 2, note: 'B', symbol: '1/4', type: 'play', string: 5, fret: 14, finger: 2, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'B' }, { beat: 3, note: 'A', symbol: '1/4', type: 'play', string: 5, fret: 12, finger: 4, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'A' }, { beat: 4, note: 'G', symbol: '1/4', type: 'play', string: 5, fret: 10, finger: 2, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'G' } ] },
+    { measure: 4, beats: [ { beat: 1, note: 'F#', symbol: '1/4', type: 'play', string: 6, fret: 14, finger: 2, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'F#' }, { beat: 2, note: 'E', symbol: '1/4', type: 'play', string: 6, fret: 12, finger: 4, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'E' }, { beat: 3, note: 'D', symbol: '1/2', type: 'play', string: 6, fret: 10, finger: 2, pick: 'Down', duration: 2, isStart: true, isSustain: false, tip: 'D' }, { beat: 4, note: 'D', symbol: '1/2', type: 'sustain', string: 6, fret: 10, finger: 2, pick: '-', duration: 2, isStart: false, isSustain: true, tip: 'Hold' } ] }
   ]
 },
             {
@@ -3884,20 +3874,19 @@ export const GUITAR_COURSES = {
   ],
   freeMetronome: {
     id: 'free-metronome',
-    title: 'Practice Metronome',
+    title: 'Guitar Studio Free Metronome',
     timeSignature: [4, 4],
     defaultBpm: 60,
-    isMetronomeOnly: true,
-    description: 'Continuous zero-drift percussive metronome (1200 Hz Beat 1 accent / 800 Hz Beats 2-4). Click any beat dot in the dock to mute/unmute beats.',
-    concepts: ['Continuous 1-2-3-4 Loop', '1200 Hz / 800 Hz Percussive Click', 'Click-to-Mute Beat Dots'],
+    description: 'Unrestricted studio metronome. All 4 beats play by default. Click any beat cell to toggle between Play and Rest.',
+    concepts: ['Unrestricted Tempo (30-240 BPM)', 'Click-to-Toggle Rest Beats', 'Green Note / Red Rest Alerts', 'Precision Practice HUD'],
     tabData: [
       {
         measure: 1,
         beats: [
-          { beat: 1, note: 'Beat 1 (Accent)', symbol: '1/4', type: 'metronome', string: null, fret: null, finger: null, pick: '-', duration: 1, isStart: true, isSustain: false, tip: 'Downbeat Accent (1200 Hz Click)' },
-          { beat: 2, note: 'Beat 2', symbol: '1/4', type: 'metronome', string: null, fret: null, finger: null, pick: '-', duration: 1, isStart: true, isSustain: false, tip: 'Steady Pulse (800 Hz Click)' },
-          { beat: 3, note: 'Beat 3', symbol: '1/4', type: 'metronome', string: null, fret: null, finger: null, pick: '-', duration: 1, isStart: true, isSustain: false, tip: 'Steady Pulse (800 Hz Click)' },
-          { beat: 4, note: 'Beat 4', symbol: '1/4', type: 'metronome', string: null, fret: null, finger: null, pick: '-', duration: 1, isStart: true, isSustain: false, tip: 'Steady Pulse (800 Hz Click)' }
+          { beat: 1, note: 'Beat 1', symbol: '1/4', type: 'play', string: 6, fret: 0, finger: 0, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'Primary Downbeat' },
+          { beat: 2, note: 'Beat 2', symbol: '1/4', type: 'play', string: 5, fret: 0, finger: 0, pick: 'Up', duration: 1, isStart: true, isSustain: false, tip: 'Upbeat pulse' },
+          { beat: 3, note: 'Beat 3', symbol: '1/4', type: 'play', string: 4, fret: 0, finger: 0, pick: 'Down', duration: 1, isStart: true, isSustain: false, tip: 'Secondary downbeat' },
+          { beat: 4, note: 'Beat 4', symbol: '1/4', type: 'play', string: 3, fret: 0, finger: 0, pick: 'Up', duration: 1, isStart: true, isSustain: false, tip: 'Pickup pulse' }
         ]
       }
     ]

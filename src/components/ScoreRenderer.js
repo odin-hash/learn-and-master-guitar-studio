@@ -779,7 +779,10 @@ export class ScoreRenderer {
 
           events.forEach((ev, evIdx) => {
             const rawDur = (ev.duration || "q").replace(/[^0-9a-z]/gi, "").replace(/r$/i, "").toLowerCase();
-            const safeDur = rawDur === "e" ? "8" : rawDur;
+            const normalizedDur = rawDur === "e" ? "8" : rawDur;
+            const safeDur = (normalizedDur === "w" || normalizedDur === "h" || normalizedDur === "q" || normalizedDur === "8" || normalizedDur === "16" || normalizedDur === "32")
+              ? normalizedDur
+              : "q";
             const durCode = ev.isRest ? `${safeDur}r` : safeDur;
 
             let sn = null;

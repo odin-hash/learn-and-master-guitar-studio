@@ -1311,12 +1311,12 @@ public class MasterCourseGenerator {
         sb.AppendLine("          ]");
         sb.AppendLine("        },");
         sb.AppendLine("        {");
-        sb.AppendLine("          topicTitle: \"Repertoire Songs - Friend & Funky Groove (Lesson Book p. 106)\",");
+        sb.AppendLine("          topicTitle: \"Repertoire Songs - Friend & Funky Groove (Lesson Book p. 105)\",");
         sb.AppendLine("          exercises: [");
-        sb.AppendLine("            " + MakeChordEx("lb-s20-song-friend", "Song: Friend (CD #5 Track 17, p. 106)", 72, new string[]{
+        sb.AppendLine("            " + MakeChordEx("lb-s20-song-friend", "Song: Friend (CD #5 Track 16, p. 105)", 72, new string[]{
             "E:all","Aadd9:5-1","B7:5-1","Aadd9:5-1","E:all","C#m7:5-1","F#m7:all","B7:5-1","E:all"
         }) + ",");
-        sb.AppendLine("            " + MakeChordEx("lb-s20-song-funky", "Song: Funky Groove (CD #5 Track 18, p. 106)", 95, new string[]{
+        sb.AppendLine("            " + MakeChordEx("lb-s20-song-funky", "Song: Funky Groove (CD #5 Track 17, p. 105)", 95, new string[]{
             "E9:5-1","A13:all","E9:5-1","B7#9:5-1","E9:5-1","A13:all","E9:5-1","B7#9:5-1"
         }));
         sb.AppendLine("          ]");
@@ -1668,14 +1668,16 @@ public class MasterCourseGenerator {
             sb.AppendLine("          topicTitle: \"Three Note on a String Scales & 7th Chords (Bonus Book p. 134-145)\",");
             sb.AppendLine("          exercises: [");
             sb.AppendLine("            " + MakeMultiStringMelody("bw-w17-scales-f", "Three Note on a String Scales in F (p. 134)", 75, new string[]{
-                "Low E:6:1:quarter","Low E:6:3:quarter","Low E:6:5:quarter",
-                "A:5:1:quarter","A:5:3:quarter","A:5:5:quarter",
-                "Low E:6:1:whole"
+                "F:6:1:quarter","G:6:3:quarter","A:6:5:quarter","Bb:5:1:quarter",
+                "C:5:3:quarter","D:5:5:quarter","E:4:2:quarter","F:4:3:quarter",
+                "E:4:2:quarter","D:5:5:quarter","C:5:3:quarter","Bb:5:1:quarter",
+                "A:6:5:quarter","G:6:3:quarter","F:6:1:half"
             }) + ",");
             sb.AppendLine("            " + MakeMultiStringMelody("bw-w17-scales-d", "Three Note on a String Scales in D (p. 137)", 75, new string[]{
-                "Low E:6:10:quarter","Low E:6:12:quarter","Low E:6:14:quarter",
-                "A:5:10:quarter","A:5:12:quarter","A:5:14:quarter",
-                "Low E:6:10:whole"
+                "D:6:10:quarter","E:6:12:quarter","F#:6:14:quarter","G:5:10:quarter",
+                "A:5:12:quarter","B:5:14:quarter","C#:4:11:quarter","D:4:12:quarter",
+                "C#:4:11:quarter","B:5:14:quarter","A:5:12:quarter","G:5:10:quarter",
+                "F#:6:14:quarter","E:6:12:quarter","D:6:10:half"
             }) + ",");
             sb.AppendLine("            " + MakeChordEx("bw-w17-7th-chords", "Seventh Chords Worksheet (Maj7, m7, 7, m7b5, dim7, p. 145)", 72, new string[]{"Cmaj7:5-1","Dm7:4-1","Em7:all","Fmaj7:4-1","G7:all","Am7:5-1"}));
             sb.AppendLine("          ]");
