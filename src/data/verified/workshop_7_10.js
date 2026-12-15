@@ -1120,13 +1120,13 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
               directions: "Bonus Book p. 93 #1: Quarter-note Pattern #2 (Thumb - 3rd - 2nd - 1st), two bars per chord.",
               measures: [
                 { chord: "C", notes: "C3/q@5:3, E4/q@1:0, C4/q@2:1, G3/q@3:0" },
-                { chord: "C", notes: "C3/q@5:3, E4/q@1:0, C4/q@2:1, G3/q@3:0" },
+                { notes: "%" },
                 { chord: "A7", notes: "A2/q@5:0, E4/q@1:0, C#4/q@2:2, G3/q@3:0" },
-                { chord: "A7", notes: "A2/q@5:0, E4/q@1:0, C#4/q@2:2, G3/q@3:0" },
+                { notes: "%" },
                 { chord: "D7", notes: "D3/q@4:0, F#4/q@1:2, C4/q@2:1, A3/q@3:2" },
-                { chord: "D7", notes: "D3/q@4:0, F#4/q@1:2, C4/q@2:1, A3/q@3:2" },
+                { notes: "%" },
                 { chord: "G7", notes: "G2/q@6:3, F4/q@1:1, B3/q@2:0, G3/q@3:0" },
-                { chord: "G7", notes: "G2/q@6:3, F4/q@1:1, B3/q@2:0, G3/q@3:0" },
+                { notes: "%", repeatEnd: true },
                 { chord: "C", notes: "CHORD:C/w@5:3+3:0+2:1+1:0!C" }
               ]
             }),
@@ -1146,7 +1146,7 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
                 { chord: "A", notes: "A2/8@5:0, E4/8@1:0, C#4/8@2:2, A3/8@3:2, A2/8@5:0, E4/8@1:0, C#4/8@2:2, A3/8@3:2" },
                 { chord: "F#m", notes: "F#2/8@6:2, F#4/8@1:2, C#4/8@2:2, A3/8@3:2, F#2/8@6:2, F#4/8@1:2, C#4/8@2:2, A3/8@3:2" },
                 { chord: "Bm7", notes: "B2/8@5:2, F#4/8@1:2, D4/8@2:3, A3/8@3:2, B2/8@5:2, F#4/8@1:2, D4/8@2:3, A3/8@3:2" },
-                { chord: "E", notes: "E2/8@6:0, E4/8@1:0, B3/8@2:0, G#3/8@3:1, E2/8@6:0, E4/8@1:0, B3/8@2:0, G#3/8@3:1" },
+                { chord: "E", notes: "E2/8@6:0, E4/8@1:0, B3/8@2:0, G#3/8@3:1, E2/8@6:0, E4/8@1:0, B3/8@2:0, G#3/8@3:1", repeatEnd: true },
                 { chord: "A", notes: "A2/8@5:0, E3/8@4:2, A3/8@3:2, C#4/8@2:2, E4/8@1:0, C#4/8@2:2, A3/8@3:2, E3/8@4:2" },
                 { chord: "A", notes: "A2/w@5:0" }
               ]
@@ -1167,7 +1167,7 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
                 { chord: "G", notes: "G2/8@6:3, D3/8@4:0, G3/8@3:0, B3/8@2:0, G3/8@3:0, D3/8@4:0" },
                 { chord: "Em", notes: "E2/8@6:0, E3/8@4:2, G3/8@3:0, B3/8@2:0, G3/8@3:0, E3/8@4:2" },
                 { chord: "Am7", notes: "A2/8@5:0, E3/8@4:2, G3/8@3:0, C4/8@2:1, G3/8@3:0, E3/8@4:2" },
-                { chord: "D7", notes: "D3/8@4:0, A3/8@3:2, C4/8@2:1, F#4/8@1:2, C4/8@2:1, A3/8@3:2" },
+                { chord: "D7", notes: "D3/8@4:0, A3/8@3:2, C4/8@2:1, F#4/8@1:2, C4/8@2:1, A3/8@3:2", repeatEnd: true },
                 { chord: "G", notes: "CHORD:G/h.@6:3+3:0+2:0+1:3!G" }
               ]
             })
@@ -1190,13 +1190,13 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
               directions: "Bonus Book p. 94 #1: Quarter-note Pattern #3 (Thumb - 2nd - 1st - 3rd), two bars per chord.",
               measures: [
                 { chord: "C", notes: "C3/q@5:3, C4/q@2:1, G3/q@3:0, E4/q@1:0" },
-                { chord: "C", notes: "C3/q@5:3, C4/q@2:1, G3/q@3:0, E4/q@1:0" },
+                { notes: "%" },
                 { chord: "Am7", notes: "A2/q@5:0, C4/q@2:1, G3/q@3:0, E4/q@1:0" },
-                { chord: "Am7", notes: "A2/q@5:0, C4/q@2:1, G3/q@3:0, E4/q@1:0" },
+                { notes: "%" },
                 { chord: "Dm", notes: "D3/q@4:0, D4/q@2:3, A3/q@3:2, F4/q@1:1" },
-                { chord: "Dm", notes: "D3/q@4:0, D4/q@2:3, A3/q@3:2, F4/q@1:1" },
+                { notes: "%" },
                 { chord: "G", notes: "G2/q@6:3, B3/q@2:0, G3/q@3:0, G4/q@1:3" },
-                { chord: "G", notes: "G2/q@6:3, B3/q@2:0, G3/q@3:0, G4/q@1:3" },
+                { notes: "%", repeatEnd: true },
                 { chord: "C", notes: "CHORD:C/w@5:3+3:0+2:1+1:0!C" }
               ]
             }),
@@ -1216,7 +1216,7 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
                 { chord: "A", notes: "A2/8@5:0, C#4/8@2:2, A3/8@3:2, E4/8@1:0, A2/8@5:0, C#4/8@2:2, A3/8@3:2, E4/8@1:0" },
                 { chord: "D", notes: "D3/8@4:0, D4/8@2:3, A3/8@3:2, F#4/8@1:2, D3/8@4:0, D4/8@2:3, A3/8@3:2, F#4/8@1:2" },
                 { chord: "Bm7", notes: "B2/8@5:2, D4/8@2:3, A3/8@3:2, F#4/8@1:2, B2/8@5:2, D4/8@2:3, A3/8@3:2, F#4/8@1:2" },
-                { chord: "Esus", notes: "E2/8@6:0, B3/8@2:0, A3/8@3:2, E4/8@1:0, E2/8@6:0, B3/8@2:0!E, G#3/8@3:1, E4/8@1:0" },
+                { chord: "Esus", notes: "E2/8@6:0, B3/8@2:0, A3/8@3:2, E4/8@1:0, E2/8@6:0, B3/8@2:0!E, G#3/8@3:1, E4/8@1:0", repeatEnd: true },
                 { chord: "A", notes: "A2/w@5:0" }
               ]
             }),
@@ -1236,7 +1236,7 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
                 { chord: "G", notes: "G2/8@6:3, B3/8@2:0, G3/8@3:0, E4/8@1:0, G2/8@6:3, B3/8@2:0, G3/8@3:0, E4/8@1:0" },
                 { chord: "B7", notes: "B2/8@5:2, B3/8@2:0, A3/8@3:2, F#4/8@1:2, B2/8@5:2, B3/8@2:0, A3/8@3:2, F#4/8@1:2" },
                 { chord: "Em", notes: "E2/8@6:0, B3/8@2:0, G3/8@3:0, E4/8@1:0, E2/8@6:0, B3/8@2:0, G3/8@3:0, E4/8@1:0" },
-                { chord: "C", notes: "C3/8@5:3, G3/8@3:0, E3/8@4:2, C4/8@2:1, C3/8@5:3, G3/8@3:0, E3/8@4:2, C4/8@2:1" },
+                { chord: "C", notes: "C3/8@5:3, G3/8@3:0, E3/8@4:2, C4/8@2:1, C3/8@5:3, G3/8@3:0, E3/8@4:2, C4/8@2:1", repeatEnd: true },
                 { chord: "G", notes: "CHORD:G/w@6:3+3:0+2:0+1:3!G" }
               ]
             })
@@ -1262,11 +1262,11 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
                 { chord: "Dm", notes: "D3/8@4:0, A3/8@3:2, D4/8@2:3, F4/8@1:1, D3/8@4:0, A3/8@3:2, D4/8@2:3, F4/8@1:1" },
                 { chord: "Dm", notes: "C3/8@5:3, A3/8@3:2, D4/8@2:3, F4/8@1:1, C3/8@5:3, A3/8@3:2, D4/8@2:3, F4/8@1:1" },
                 { chord: "Dm", notes: "B2/8@5:2, A3/8@3:2, D4/8@2:3, F4/8@1:1, B2/8@5:2, A3/8@3:2, D4/8@2:3, E4/8@1:0" },
-                { chord: "Dm", notes: "Bb2/8@5:1, A3/8@3:2, D4/8@2:3, E4/8@1:0, Bb2/8@5:1, A3/8@3:2, D4/8@2:3, E4/8@1:0" },
+                { chord: "Dm", notes: "Bb2/8@5:1, A3/8@3:2, D4/8@2:3, E4/8@1:0, Bb2/8@5:1, A3/8@3:2, D4/8@2:3, E4/8@1:0", repeatEnd: true },
                 { chord: "Dm", notes: "A2/8@5:0, A3/8@3:2, D4/8@2:3, E4/8@1:0, A2/8@5:0, A3/8@3:2, D4/8@2:3, E4/8@1:0" },
                 { chord: "Dm", notes: "Bb2/8@5:1, A3/8@3:2, D4/8@2:3, E4/8@1:0, Bb2/8@5:1, A3/8@3:2, D4/8@2:3, E4/8@1:0" },
                 { chord: "Dm", notes: "B2/8@5:2, A3/8@3:2, D4/8@2:3, E4/8@1:0, B2/8@5:2, A3/8@3:2, D4/8@2:3, E4/8@1:0" },
-                { chord: "Dm", notes: "Bb2/8@5:1, A3/8@3:2, D4/8@2:3, E4/8@1:0, Bb2/8@5:1, A3/8@3:2, D4/8@2:3, E4/8@1:0" },
+                { chord: "Dm", notes: "Bb2/8@5:1, A3/8@3:2, D4/8@2:3, E4/8@1:0, Bb2/8@5:1, A3/8@3:2, D4/8@2:3, E4/8@1:0", repeatEnd: true },
                 { chord: "Dm", notes: "A2/8@5:0, A3/8@3:2, D4/8@2:3, E4/8@1:0, A2/8@5:0, A3/8@3:2, D4/8@2:3, E4/8@1:0" },
                 { chord: "A7", notes: "A2/8@5:0, G3/8@3:0, C#4/8@2:2, E4/8@1:0, A2/8@5:0, G3/8@3:0, C#4/8@2:2, E4/8@1:0" },
                 { chord: "Dm", notes: "D3/8@4:0, A3/8@3:2, D4/8@2:3, E4/8@1:0, F4/8@1:1, E4/8@1:0, D4/8@2:3, A3/8@3:2" },
@@ -1287,17 +1287,17 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
               chordsUsed: ["D2", "D", "D2/C#", "Bm7", "G2", "Em9", "Em9/A", "Dsus"],
               directions: "Bonus Book p. 96: Steve Krenz's Session 10 acoustic fingerstyle intro (first & second endings).",
               measures: [
-                { chord: "D2", notes: "D3/8@4:0, A3/8@3:2, D4/8@2:3, E4/8@1:0!D, F#4/8@1:2, G4/16t@1:3, F#4/16t@1:2, E4/16t@1:0, D4/8@2:3, E4/8~@1:0" },
+                { chord: "D2", notes: "D3/8@4:0, A3/8@3:2, D4/8@2:3, E4/8@1:0!D, F#4/8@1:2, G4/16t@1:3, F#4/16t@1:2, E4/16t@1:0, D4/8@2:3, E4/8~@1:0", repeatStart: true },
                 { chord: "D2/C#", notes: "C#3/8@5:4, A3/8@3:2, D4/8@2:3, E4/8@1:0, C#3/8@5:4, D4/8@2:3, A3/8@3:2, A2/8@5:0" },
                 { chord: "Bm7", notes: "B2/8@5:2, A3/8@3:2, D4/8@2:3, E4/8@1:0, E4/8@1:0, F#4/16@1:2, E4/16@1:0, D4/8@2:3, E4/8~@1:0" },
                 { chord: "G2", notes: "G2/8@6:3, D3/8@4:0, G3/16@3:0, A3/16@3:2, E4/8@1:0, G2/8@6:3, A3/8@3:2, D3/8@4:0, F#2/8@6:2" },
                 { chord: "Em9", notes: "E2/8@6:0, E3/16@4:2, F#3/16@4:4, G3/8@3:0, E4/8@1:0, G4/8@1:3, G3/8@3:0, F#3/8@4:4, G4/8~@1:3" },
-                { chord: "Em9/A", notes: "A2/8@5:0, F#3/8@4:4, G3/8@3:0, D4/8@2:3, A2/q@5:0, C#4/8@2:2, E4/8@1:0!D" },
-                { chord: "D", notes: "F#4/8@1:2, D4/8@2:3, A3/8@3:2, D3/8@4:0, A3/8@3:2, D4/8@2:3, F#4/8@1:2, F#4/8@1:2!Dsus" },
-                { chord: "Dsus", notes: "G4/8@1:3, F#4/16t@1:2, G4/16t@1:3, F#4/16t@1:2, E4/8@1:0!D2, D4/8@2:3, A3/8@3:2, D3/8@4:0, A3/8@3:2, D4/8@2:3" },
-                { chord: "Em9/A", notes: "A2/8@5:0, F#3/8@4:4, G3/8@3:0, D4/8@2:3, A2/8@5:0, G3/8@3:0, F#3/8@4:4, A2/8@5:0!D" },
-                { chord: "D", notes: "D3/8@4:0, A3/8@3:2, D4/8@2:3, E4/8@1:0, F#4/8@1:2, G4/16t@1:3, F#4/16t@1:2, E4/16t@1:0, D4/8@2:3, A3/8@3:2!D2" },
-                { chord: "D2", notes: "CHORD:D2/8@4:0+3:2+2:3+1:0!D2, F#4/8~@1:2!D, ~F#4/h.@1:2!D" }
+                { chord: "Em9/A", notes: "A2/8@5:0, F#3/8@4:4, G3/8@3:0, D4/8@2:3, A2/q@5:0, C#4/8@2:2, E4/8@1:0!D", volta: "1" },
+                { chord: "D", notes: "F#4/8@1:2, D4/8@2:3, A3/8@3:2, D3/8@4:0, A3/8@3:2, D4/8@2:3, F#4/8@1:2, F#4/8@1:2!Dsus", volta: "1" },
+                { chord: "Dsus", notes: "G4/8@1:3, F#4/16t@1:2, G4/16t@1:3, F#4/16t@1:2, E4/8@1:0!D2, D4/8@2:3, A3/8@3:2, D3/8@4:0, A3/8@3:2, D4/8@2:3", volta: "1", repeatEnd: true },
+                { chord: "Em9/A", notes: "A2/8@5:0, F#3/8@4:4, G3/8@3:0, D4/8@2:3, A2/8@5:0, G3/8@3:0, F#3/8@4:4, A2/8@5:0!D", volta: "2" },
+                { chord: "D", notes: "D3/8@4:0, A3/8@3:2, D4/8@2:3, E4/8@1:0, F#4/8@1:2, G4/16t@1:3, F#4/16t@1:2, E4/16t@1:0, D4/8@2:3, A3/8@3:2!D2", volta: "2" },
+                { chord: "D2", notes: "CHORD:D2/8@4:0+3:2+2:3+1:0!D2, F#4/8~@1:2!D, ~F#4/h.@1:2!D", volta: "2" }
               ]
             })
           ]

@@ -113,6 +113,7 @@ export class ScoreRenderer {
     this.tabVisibilityMode = "both"; // "both" | "staff-only" | "blur"
     this.showRhythmGuide = true;
     this.showCoachBanner = true;
+    this.showChordDiagrams = true;
     this.showNoteNames = true;
     this.showTabNumbers = true;
     this.showFingerNumbers = false;
@@ -256,6 +257,7 @@ export class ScoreRenderer {
     const prevNoteMode = this.noteNameMode;
     const prevTabMode = this.tabVisibilityMode;
     const prevRhythm = this.showRhythmGuide;
+    const prevChordDiag = this.showChordDiagrams;
 
     if (opts.noteNameMode && ["off", "above", "inside"].includes(opts.noteNameMode)) {
       this.noteNameMode = opts.noteNameMode;
@@ -281,12 +283,16 @@ export class ScoreRenderer {
       this.showCoachBanner = Boolean(opts.showCoachBanner);
       if (!this.showCoachBanner) this.clearCoachBanner();
     }
+    if (opts.showChordDiagrams !== undefined) {
+      this.showChordDiagrams = Boolean(opts.showChordDiagrams);
+    }
 
     const needsRerender = Boolean(
       this.exercise && (
         prevNoteMode !== this.noteNameMode ||
         prevTabMode !== this.tabVisibilityMode ||
-        prevRhythm !== this.showRhythmGuide
+        prevRhythm !== this.showRhythmGuide ||
+        prevChordDiag !== this.showChordDiagrams
       )
     );
 
@@ -349,6 +355,9 @@ export class ScoreRenderer {
       }
       if (options.showCoachBanner !== undefined) {
         this.showCoachBanner = Boolean(options.showCoachBanner);
+      }
+      if (options.showChordDiagrams !== undefined) {
+        this.showChordDiagrams = Boolean(options.showChordDiagrams);
       }
     }
 
@@ -593,6 +602,7 @@ export class ScoreRenderer {
     const clefExtra = showTreble ? (86 + keyGlyphCount * 12) : 58;
 
     const getMeasureReqWidth = (m, mIdx) => {
+      if (m.isSimile) return 86;
       const evs = m.events || [];
       const evCount = Math.max(1, evs.length);
       const mKeyInfo = m.keySignature ? getKeySignatureInfo(m.keySignature) : exKeyInfo;
@@ -625,9 +635,10 @@ export class ScoreRenderer {
       });
       const perEv = evCount >= 12 ? 21 : (evCount >= 8 ? 20 : 19);
       const timeSigExtra = mIdx === 0 ? 18 : 0;
+      const repeatExtra = (m.repeatStart ? 14 : 0) + (m.repeatEnd ? 12 : 0);
       return Math.max(
         90,
-        40 + timeSigExtra + evCount * perEv + accCount * 15 + dotCount * 8 + bigFretCount * 5 + (hasTuplet ? 10 : 0)
+        40 + timeSigExtra + repeatExtra + evCount * perEv + accCount * 15 + dotCount * 8 + bigFretCount * 5 + (hasTuplet ? 10 : 0)
       );
     };
 
@@ -683,19 +694,31 @@ export class ScoreRenderer {
 
     let prevMeasureTail = null;
 
+    const hasAnyChordDiagrams = Boolean(
+      showTreble &&
+      this.showChordDiagrams &&
+      typeof window !== "undefined" &&
+      typeof window.lookupGuitarChordShape === "function" &&
+      this.measures.some(m => !m.isSimile && (m.chordName || (m.events || []).some(ev => ev.chordChange)))
+    );
+
     systems.forEach((sys, sysIdx) => {
       const sysEl = document.createElement("div");
       sysEl.className = "vf-system-block";
       sysEl.id = `score-system-${sysIdx}`;
       sheetWrap.appendChild(sysEl);
 
-      const topPad = 56;
+      const sysHasChords = hasAnyChordDiagrams && sys.items.some(m => !m.isSimile && (m.chordName || (m.events || []).some(ev => ev.chordChange)));
+      const sysHasVolta = sys.items.some(m => Boolean(m.volta));
+      const topPad = sysHasChords
+        ? (this.noteNameMode === "above" ? 90 : 80)
+        : (sysHasVolta ? 68 : 56);
       const trebleY = topPad;
       const tabY = showTreble ? (topPad + 128) : (topPad + 4);
       const tabLinesH = 5 * 10.5;
       const bottomMarkingsH = (this.showRhythmGuide ? 52 : 28) + 20;
       const rawSysH = showTab ? (tabY + tabLinesH + bottomMarkingsH) : (trebleY + 54 + bottomMarkingsH);
-      const sysH = Math.ceil(Math.max(rawSysH, (showTreble && showTab) ? 336 : 180));
+      const sysH = Math.ceil(Math.max(rawSysH, (showTreble && showTab) ? (topPad + 280) : 180));
 
       const renderer = new VF.Renderer(sysEl, VF.Renderer.Backends.SVG);
       renderer.resize(renderedW, Math.ceil(sysH * SCALE));
@@ -785,6 +808,7 @@ export class ScoreRenderer {
       }
 
       let curX = leftGutter;
+      const voltaRuns = [];
 
       sys.items.forEach((m, mInSysIdx) => {
         const mIdx = sys.startIdx + mInSysIdx;
@@ -795,6 +819,19 @@ export class ScoreRenderer {
         const tsStr = m.timeSignature || this.timeSignature || "4/4";
         const events = m.events || [];
         const beatLookup = this._buildBeatIndexLookup(mIdx);
+
+        if (m.volta) {
+          const prevRun = voltaRuns[voltaRuns.length - 1];
+          if (prevRun && prevRun.label === String(m.volta) && prevRun.endIdx === mIdx - 1) {
+            prevRun.endIdx = mIdx;
+            prevRun.endX = curX + mWidth;
+          } else {
+            voltaRuns.push({ label: String(m.volta), startIdx: mIdx, endIdx: mIdx, startX: curX, endX: curX + mWidth, hasRepeatEnd: Boolean(m.repeatEnd) });
+          }
+          if (m.repeatEnd && voltaRuns.length > 0) {
+            voltaRuns[voltaRuns.length - 1].hasRepeatEnd = true;
+          }
+        }
 
         let stave = null;
         let tabStave = null;
@@ -816,7 +853,14 @@ export class ScoreRenderer {
             }
             if (mIdx === 0) stave.addTimeSignature(tsStr);
           }
-          if (isLastOfPiece) {
+          if (m.repeatStart) {
+            stave.setBegBarType(VF.Barline.type.REPEAT_BEGIN);
+          }
+          if (m.repeatEnd) {
+            stave.setEndBarType(VF.Barline.type.REPEAT_END);
+          } else if (m.doubleBar) {
+            stave.setEndBarType(VF.Barline.type.DOUBLE);
+          } else if (isLastOfPiece) {
             stave.setEndBarType(VF.Barline.type.END);
           }
           stave.setContext(ctx);
@@ -833,7 +877,14 @@ export class ScoreRenderer {
             tabStave.addClef("tab");
             if (!showTreble && mIdx === 0) tabStave.addTimeSignature(tsStr);
           }
-          if (isLastOfPiece) {
+          if (m.repeatStart) {
+            tabStave.setBegBarType(VF.Barline.type.REPEAT_BEGIN);
+          }
+          if (m.repeatEnd) {
+            tabStave.setEndBarType(VF.Barline.type.REPEAT_END);
+          } else if (m.doubleBar) {
+            tabStave.setEndBarType(VF.Barline.type.DOUBLE);
+          } else if (isLastOfPiece) {
             tabStave.setEndBarType(VF.Barline.type.END);
           }
           tabStave.setContext(ctx);
@@ -842,7 +893,7 @@ export class ScoreRenderer {
         if (stave) stave.draw();
         if (tabStave) captureIntoTabLayer(() => tabStave.draw());
 
-        const extraBarStartPad = isFirstInSys ? 0 : 8;
+        const extraBarStartPad = isFirstInSys ? (m.repeatStart ? 10 : 0) : (m.repeatStart ? 12 : 8);
         const commonNoteStartX = (showTreble && showTab
           ? Math.max(stave.getNoteStartX(), tabStave.getNoteStartX()) + 6
           : (showTreble ? stave.getNoteStartX() : tabStave.getNoteStartX()) + 4) + extraBarStartPad;
@@ -862,7 +913,9 @@ export class ScoreRenderer {
 
           const rightConn = new VF.StaveConnector(stave, tabStave);
           rightConn.setType(
-            isLastOfPiece ? VF.StaveConnector.type.THIN_DOUBLE : VF.StaveConnector.type.SINGLE_RIGHT
+            m.repeatEnd
+              ? VF.StaveConnector.type.BOLD_DOUBLE_RIGHT
+              : (isLastOfPiece ? VF.StaveConnector.type.THIN_DOUBLE : VF.StaveConnector.type.SINGLE_RIGHT)
           );
           rightConn.setContext(ctx).draw();
         }
@@ -892,7 +945,81 @@ export class ScoreRenderer {
         loopBand.setAttribute("stroke", "none");
         backdropLayer.appendChild(loopBand);
 
-        if (events.length > 0) {
+        if (m.isSimile) {
+          const barLeft = commonNoteStartX;
+          const barRight = curX + mWidth - 10;
+          const simCenterX = (barLeft + barRight) / 2;
+          const simileEls = [];
+
+          if (showTreble) {
+            const trMidY = trebleY + 22;
+            const trG = this._drawSimileGlyph(SVG_NS, overlayLayer, simCenterX, trMidY);
+            simileEls.push(trG);
+          }
+          if (showTab) {
+            const tbMidY = tabY + 26.25;
+            const tbG = this._drawSimileGlyph(SVG_NS, tabLayer, simCenterX, tbMidY);
+            simileEls.push(tbG);
+          }
+
+          const evCountSim = Math.max(1, events.length);
+          const spanW = Math.max(24, barRight - barLeft);
+          const simSlotW = spanW / evCountSim;
+          let runB = 0;
+
+          events.forEach((ev, evIdx) => {
+            const startBeatIdx = beatLookup[evIdx] !== undefined ? beatLookup[evIdx] : evIdx;
+            const slotCenterX = barLeft + simSlotW * (evIdx + 0.5);
+            const bandRect = document.createElementNS(SVG_NS, "rect");
+            bandRect.setAttribute("class", "vf-cursor-band");
+            bandRect.setAttribute("id", `vf-cursor-${mIdx}-${evIdx}`);
+            bandRect.setAttribute("x", String(Math.round(simCenterX - 18)));
+            bandRect.setAttribute("y", String(topLineY - 8));
+            bandRect.setAttribute("width", "36");
+            bandRect.setAttribute("height", String(botLineY - topLineY + 16));
+            bandRect.setAttribute("rx", "6");
+            bandRect.setAttribute("ry", "6");
+            bandRect.setAttribute("stroke", "none");
+            backdropLayer.appendChild(bandRect);
+
+            const hitRect = document.createElementNS(SVG_NS, "rect");
+            hitRect.setAttribute("class", "vf-hit-target");
+            hitRect.setAttribute("x", String(Math.round(barLeft + simSlotW * evIdx)));
+            hitRect.setAttribute("y", String(topLineY - 12));
+            hitRect.setAttribute("width", String(Math.max(12, Math.round(simSlotW))));
+            hitRect.setAttribute("height", String(Math.max(24, botLineY - topLineY + 24)));
+            hitRect.setAttribute("fill", "transparent");
+            hitRect.setAttribute("stroke", "none");
+            hitRect.style.cursor = "pointer";
+            hitRect.addEventListener("click", (e) => {
+              e.stopPropagation();
+              if (this.onBeatClick) this.onBeatClick(mIdx, startBeatIdx, evIdx);
+            });
+            overlayLayer.appendChild(hitRect);
+
+            if (this.showRhythmGuide) {
+              const guideG = document.createElementNS(SVG_NS, "g");
+              guideG.setAttribute("class", "vf-rhythm-item is-normal");
+              const numText = document.createElementNS(SVG_NS, "text");
+              numText.setAttribute("class", "vf-rhythm-count");
+              numText.setAttribute("x", String(slotCenterX));
+              numText.setAttribute("y", String(botLineY + 20));
+              numText.setAttribute("text-anchor", "middle");
+              numText.textContent = String(Math.round(runB + 1));
+              guideG.appendChild(numText);
+              overlayLayer.appendChild(guideG);
+            }
+            runB += (ev.durationBeats || 1);
+
+            this._noteMap.set(`${mIdx}-${evIdx}`, {
+              bandEl: bandRect,
+              noteEls: simileEls,
+              textEls: [],
+              sysEl,
+              headX: simCenterX
+            });
+          });
+        } else if (events.length > 0) {
           const mKeyInfo = m.keySignature ? getKeySignatureInfo(m.keySignature) : exKeyInfo;
           const barAccState = Object.create(null);
           const vfStaveNotes = [];
@@ -966,7 +1093,7 @@ export class ScoreRenderer {
             }
 
             if (showTab) {
-              if (ev.isRest) {
+              if (ev.isRest || ev.isSlashRhythm) {
                 tn = new VF.GhostNote({ duration: safeDur });
               } else {
                 const pos = posDerived
@@ -1178,12 +1305,17 @@ export class ScoreRenderer {
             const chordLabel = rawChordLabel && rawChordLabel !== lastPrintedChord ? rawChordLabel : null;
             if (rawChordLabel) lastPrintedChord = rawChordLabel;
             if (chordLabel) {
+              const chTextY = this.noteNameMode === "above" ? (aboveNoteY - 13) : (topLineY - 18);
               const chText = document.createElementNS(SVG_NS, "text");
               chText.setAttribute("class", "vf-chord-label");
               chText.setAttribute("x", String(headX - 3));
-              chText.setAttribute("y", String(this.noteNameMode === "above" ? (aboveNoteY - 13) : (topLineY - 18)));
+              chText.setAttribute("y", String(chTextY));
               chText.textContent = chordLabel;
               overlayLayer.appendChild(chText);
+
+              if (showTreble && this.showChordDiagrams) {
+                this._drawChordDiagramSvg(SVG_NS, overlayLayer, headX + 4, chTextY - 11, chordLabel);
+              }
             }
 
             const textEls = [];
@@ -1207,7 +1339,24 @@ export class ScoreRenderer {
                 const isHollow = safeDur === "w" || safeDur === "h";
 
                 // Mask underlying Bravura notehead glyph path while preserving stems, dots, accidentals, and ledger lines
-                if (sn && typeof sn.getSVGElement === "function") {
+                if (ev.isSlashRhythm && showTab) {
+              const tabMidY = tabY + 26.25;
+              const slashG = document.createElementNS(SVG_NS, "g");
+              slashG.setAttribute("class", "vf-tab-slash");
+              const slashLn = document.createElementNS(SVG_NS, "line");
+              slashLn.setAttribute("x1", String(headX - 4));
+              slashLn.setAttribute("y1", String(tabMidY + 7));
+              slashLn.setAttribute("x2", String(headX + 4));
+              slashLn.setAttribute("y2", String(tabMidY - 7));
+              slashLn.setAttribute("stroke", "#18181B");
+              slashLn.setAttribute("stroke-width", "1.7");
+              slashLn.setAttribute("stroke-linecap", "round");
+              slashG.appendChild(slashLn);
+              tabLayer.appendChild(slashG);
+              noteEls.push(slashG);
+            }
+
+            if (sn && typeof sn.getSVGElement === "function") {
                   const snSvg = sn.getSVGElement();
                   const nhPath = snSvg ? snSvg.querySelector(".vf-notehead > path") : null;
                   if (nhPath) nhPath.classList.add("vf-alpha-head-hidden");
@@ -1415,6 +1564,23 @@ export class ScoreRenderer {
             });
             overlayLayer.appendChild(hitRect);
 
+            if (ev.isSlashRhythm && showTab) {
+              const tabMidY = tabY + 26.25;
+              const slashG = document.createElementNS(SVG_NS, "g");
+              slashG.setAttribute("class", "vf-tab-slash");
+              const slashLn = document.createElementNS(SVG_NS, "line");
+              slashLn.setAttribute("x1", String(headX - 4));
+              slashLn.setAttribute("y1", String(tabMidY + 7));
+              slashLn.setAttribute("x2", String(headX + 4));
+              slashLn.setAttribute("y2", String(tabMidY - 7));
+              slashLn.setAttribute("stroke", "#18181B");
+              slashLn.setAttribute("stroke-width", "1.7");
+              slashLn.setAttribute("stroke-linecap", "round");
+              slashG.appendChild(slashLn);
+              tabLayer.appendChild(slashG);
+              noteEls.push(slashG);
+            }
+
             if (sn && typeof sn.getSVGElement === "function") {
               const el = sn.getSVGElement();
               if (el) {
@@ -1455,11 +1621,173 @@ export class ScoreRenderer {
         curX += mWidth;
       });
 
+      // Render Volta brackets (1. / 2.) cleanly above the staff
+      if (voltaRuns.length > 0 && showTreble) {
+        const voltaY = trebleY - 12;
+        voltaRuns.forEach(vr => {
+          const vG = document.createElementNS(SVG_NS, "g");
+          vG.setAttribute("class", "vf-volta-bracket");
+          const endDrop = vr.hasRepeatEnd ? `L ${vr.endX - 4} ${voltaY + 10}` : "";
+          const path = document.createElementNS(SVG_NS, "path");
+          path.setAttribute("d", `M ${vr.startX + 2} ${voltaY + 10} L ${vr.startX + 2} ${voltaY} L ${vr.endX - 4} ${voltaY} ${endDrop}`);
+          path.setAttribute("fill", "none");
+          path.setAttribute("stroke", "#27272A");
+          path.setAttribute("stroke-width", "1.1");
+          vG.appendChild(path);
+
+          const vTxt = document.createElementNS(SVG_NS, "text");
+          vTxt.setAttribute("x", String(vr.startX + 6));
+          vTxt.setAttribute("y", String(voltaY + 9));
+          vTxt.setAttribute("font-family", "var(--font-sans)");
+          vTxt.setAttribute("font-size", "9.5");
+          vTxt.setAttribute("font-weight", "700");
+          vTxt.setAttribute("fill", "#27272A");
+          vTxt.textContent = `${vr.label}.`;
+          vG.appendChild(vTxt);
+          overlayLayer.appendChild(vG);
+        });
+      }
+
       // Ensure overlayLayer paints strictly ON TOP of all VexFlow staves, noteheads, stems, beams, and ties
       if (svgEl) {
         svgEl.appendChild(overlayLayer);
       }
     });
+  }
+
+  _drawSimileGlyph(SVG_NS, parentLayer, cx, cy) {
+    const g = document.createElementNS(SVG_NS, "g");
+    g.setAttribute("class", "vf-simile-glyph");
+    const slash = document.createElementNS(SVG_NS, "line");
+    slash.setAttribute("x1", String(cx - 7));
+    slash.setAttribute("y1", String(cy + 8));
+    slash.setAttribute("x2", String(cx + 7));
+    slash.setAttribute("y2", String(cy - 8));
+    slash.setAttribute("stroke", "#18181B");
+    slash.setAttribute("stroke-width", "2.6");
+    slash.setAttribute("stroke-linecap", "round");
+    g.appendChild(slash);
+
+    const dot1 = document.createElementNS(SVG_NS, "circle");
+    dot1.setAttribute("cx", String(cx - 6));
+    dot1.setAttribute("cy", String(cy - 4.5));
+    dot1.setAttribute("r", "2.1");
+    dot1.setAttribute("fill", "#18181B");
+    g.appendChild(dot1);
+
+    const dot2 = document.createElementNS(SVG_NS, "circle");
+    dot2.setAttribute("cx", String(cx + 6));
+    dot2.setAttribute("cy", String(cy + 4.5));
+    dot2.setAttribute("r", "2.1");
+    dot2.setAttribute("fill", "#18181B");
+    g.appendChild(dot2);
+
+    parentLayer.appendChild(g);
+    return g;
+  }
+
+  _drawChordDiagramSvg(SVG_NS, parentLayer, centerX, bottomY, chordName) {
+    if (typeof window === "undefined" || typeof window.lookupGuitarChordShape !== "function") return;
+    const shape = window.lookupGuitarChordShape(chordName, "full");
+    if (!shape || !Array.isArray(shape.notes) || shape.notes.length === 0) return;
+
+    const frets = shape.notes.map(n => n[1]).filter(f => f > 0);
+    const maxFret = frets.length > 0 ? Math.max(...frets) : 1;
+    const minFret = frets.length > 0 ? Math.min(...frets) : 1;
+    const baseFret = maxFret <= 4 ? 1 : Math.max(1, minFret);
+
+    const dx = 4.6;
+    const dy = 5.6;
+    const numFrets = 4;
+    const gridW = dx * 5;
+    const gridH = dy * numFrets;
+    const x0 = centerX - gridW / 2;
+    const y0 = bottomY - gridH;
+
+    const g = document.createElementNS(SVG_NS, "g");
+    g.setAttribute("class", "vf-chord-diagram");
+
+    for (let s = 0; s < 6; s++) {
+      const vx = x0 + s * dx;
+      const vLine = document.createElementNS(SVG_NS, "line");
+      vLine.setAttribute("x1", String(vx));
+      vLine.setAttribute("y1", String(y0));
+      vLine.setAttribute("x2", String(vx));
+      vLine.setAttribute("y2", String(y0 + gridH));
+      vLine.setAttribute("stroke", "#3F3F46");
+      vLine.setAttribute("stroke-width", "0.7");
+      g.appendChild(vLine);
+    }
+
+    for (let f = 0; f <= numFrets; f++) {
+      const hy = y0 + f * dy;
+      const hLine = document.createElementNS(SVG_NS, "line");
+      hLine.setAttribute("x1", String(x0));
+      hLine.setAttribute("y1", String(hy));
+      hLine.setAttribute("x2", String(x0 + gridW));
+      hLine.setAttribute("y2", String(hy));
+      hLine.setAttribute("stroke", f === 0 && baseFret === 1 ? "#18181B" : "#52525B");
+      hLine.setAttribute("stroke-width", f === 0 && baseFret === 1 ? "2.0" : "0.7");
+      g.appendChild(hLine);
+    }
+
+    if (baseFret > 1) {
+      const frTxt = document.createElementNS(SVG_NS, "text");
+      frTxt.setAttribute("x", String(x0 + gridW + 2));
+      frTxt.setAttribute("y", String(y0 + dy - 0.5));
+      frTxt.setAttribute("font-family", "var(--font-sans)");
+      frTxt.setAttribute("font-size", "6.8");
+      frTxt.setAttribute("font-weight", "600");
+      frTxt.setAttribute("fill", "#27272A");
+      frTxt.textContent = `${baseFret}fr.`;
+      g.appendChild(frTxt);
+    }
+
+    const mutedSet = new Set(shape.muted || []);
+    mutedSet.forEach(strNum => {
+      const col = 6 - strNum;
+      if (col < 0 || col > 5) return;
+      const mx = x0 + col * dx;
+      const my = y0 - 3.8;
+      const xt = document.createElementNS(SVG_NS, "text");
+      xt.setAttribute("x", String(mx));
+      xt.setAttribute("y", String(my + 1.5));
+      xt.setAttribute("text-anchor", "middle");
+      xt.setAttribute("font-family", "var(--font-sans)");
+      xt.setAttribute("font-size", "6.2");
+      xt.setAttribute("font-weight", "700");
+      xt.setAttribute("fill", "#52525B");
+      xt.textContent = "\u00d7";
+      g.appendChild(xt);
+    });
+
+    shape.notes.forEach(([strNum, fret]) => {
+      const col = 6 - strNum;
+      if (col < 0 || col > 5) return;
+      const nx = x0 + col * dx;
+      if (fret === 0) {
+        const oc = document.createElementNS(SVG_NS, "circle");
+        oc.setAttribute("cx", String(nx));
+        oc.setAttribute("cy", String(y0 - 3.6));
+        oc.setAttribute("r", "1.6");
+        oc.setAttribute("fill", "none");
+        oc.setAttribute("stroke", "#27272A");
+        oc.setAttribute("stroke-width", "0.8");
+        g.appendChild(oc);
+      } else {
+        const rel = fret - baseFret + 1;
+        if (rel >= 1 && rel <= numFrets) {
+          const dot = document.createElementNS(SVG_NS, "circle");
+          dot.setAttribute("cx", String(nx));
+          dot.setAttribute("cy", String(y0 + (rel - 0.5) * dy));
+          dot.setAttribute("r", "1.8");
+          dot.setAttribute("fill", "#18181B");
+          g.appendChild(dot);
+        }
+      }
+    });
+
+    parentLayer.appendChild(g);
   }
 
   updateCoachBanner(measureIdx, coachMeta, activeHeadX = null) {

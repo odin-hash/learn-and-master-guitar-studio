@@ -1438,10 +1438,12 @@ export function parseMeasureNotation(input, options = {}) {
         vexAccidentals = notesSorted.map(n => n.accidental);
         vexKey = vexKeys[0];
       }
+      const isSlashRhythm = !(explicitPositions && explicitPositions.length > 0);
       events.push({
         beat: beatCursor,
         isRest: false,
         isChord: true,
+        isSlashRhythm,
         type: "play",
         note: chordLabel,
         concertPitch: chordLabel,
@@ -1529,26 +1531,44 @@ export function buildCurriculumMeasures(rawMeasures, defaults = {}) {
   const measures = [];
   const tabData = [];
 
+  let prevRawSpec = "";
+  let prevChordName = null;
+
   rawMeasures.forEach((rawM, idx) => {
     const mNum = rawM.measure || (idx + 1);
-    const chordName = rawM.chord || rawM.chordName || null;
-    const mClef = rawM.clef || clef;
-    const mTs = rawM.timeSignature || timeSignature;
-    const notationSpec = typeof rawM === "string" ? rawM : rawM.notes;
+    const isSimile = Boolean(rawM && (rawM.simile || (typeof rawM.notes === "string" && rawM.notes.trim() === "%") || (typeof rawM === "string" && rawM.trim() === "%")));
+    const chordName = (rawM && (rawM.chord || rawM.chordName)) || (isSimile ? null : null);
+    const mClef = (rawM && rawM.clef) || clef;
+    const mTs = (rawM && rawM.timeSignature) || timeSignature;
+    let notationSpec = typeof rawM === "string" ? rawM : (rawM && rawM.notes) || "";
+    if (isSimile) {
+      notationSpec = prevRawSpec || "R/w";
+    } else {
+      prevRawSpec = notationSpec;
+      if (chordName) prevChordName = chordName;
+    }
 
     const parsed = parseMeasureNotation(notationSpec, {
       transposeOctave: mClef === "tab" ? 1 : transposeOctave,
-      defaultChord: chordName,
+      defaultChord: isSimile ? (chordName || prevChordName) : chordName,
       measureNumber: mNum
     });
+    if (isSimile && !chordName) {
+      parsed.events.forEach(ev => { ev.chordChange = null; });
+    }
 
     measures.push({
       measure: mNum,
       clef: mClef,
-      notationMode: rawM.notationMode || notationMode,
+      notationMode: (rawM && rawM.notationMode) || notationMode,
       timeSignature: mTs,
       chordName,
-      lyrics: rawM.lyrics || null,
+      lyrics: (rawM && rawM.lyrics) || null,
+      isSimile,
+      repeatStart: Boolean(rawM && rawM.repeatStart),
+      repeatEnd: Boolean(rawM && rawM.repeatEnd),
+      doubleBar: Boolean(rawM && rawM.doubleBar),
+      volta: (rawM && rawM.volta) || null,
       events: parsed.events
     });
 
@@ -1572,6 +1592,8 @@ export function buildCurriculumMeasures(rawMeasures, defaults = {}) {
         string: ev.string,
         fret: ev.fret,
         finger: ev.finger,
+        positions: ev.positions || [],
+        isSlashRhythm: Boolean(ev.isSlashRhythm),
         pick: isTieCont ? "-" : ev.pick,
         duration: ev.durationBeats,
         isDotted: Boolean(ev.isDotted),
@@ -4339,10 +4361,10 @@ export const CURRICULUM_EXERCISES = {
               goalBpm: 100,
               concepts: ["Key of D Chords", "Pattern #2"],
               measures: [
-                { chord: "D", notes: "CHORD:D/8@4-1[Down], CHORD:D/8@4-1[Up], CHORD:D/8@4-1[Down], CHORD:D/8~@4-1[Up], ~CHORD:D/8@4-1, CHORD:D/8@4-1[Up], CHORD:D/q@4-1[Down]" },
+                { chord: "D", notes: "CHORD:D/8@4-1[Down], CHORD:D/8@4-1[Up], CHORD:D/8@4-1[Down], CHORD:D/8~@4-1[Up], ~CHORD:D/8@4-1, CHORD:D/8@4-1[Up], CHORD:D/q@4-1[Down]", repeatStart: true },
                 { chord: "A7", notes: "CHORD:A7/8@5-1[Down], CHORD:A7/8@5-1[Up], CHORD:A7/8@5-1[Down], CHORD:A7/8~@5-1[Up], ~CHORD:A7/8@5-1, CHORD:A7/8@5-1[Up], CHORD:A7/q@5-1[Down]" },
                 { chord: "Em7", notes: "CHORD:Em7/8@all[Down], CHORD:Em7/8@all[Up], CHORD:Em7/8@all[Down], CHORD:Em7/8~@all[Up], ~CHORD:Em7/8@all, CHORD:Em7/8@all[Up], CHORD:Em7/q@all[Down]" },
-                { chord: "G", notes: "CHORD:G/8@all[Down], CHORD:G/8@all[Up], CHORD:G/8@all[Down], CHORD:G/8~@all[Up], ~CHORD:G/8@all, CHORD:G/8@all[Up], CHORD:G/q@all[Down]" }
+                { chord: "G", notes: "CHORD:G/8@all[Down], CHORD:G/8@all[Up], CHORD:G/8@all[Down], CHORD:G/8~@all[Up], ~CHORD:G/8@all, CHORD:G/8@all[Up], CHORD:G/q@all[Down]", repeatEnd: true }
               ]
             }),
             buildExerciseFromCurriculum({
@@ -4358,10 +4380,10 @@ export const CURRICULUM_EXERCISES = {
               goalBpm: 100,
               concepts: ["Key of D Chords", "Pattern #1"],
               measures: [
-                { chord: "Em", notes: "CHORD:Em/q@all[Down], CHORD:Em/8@all[Down], CHORD:Em/8~@all[Up], ~CHORD:Em/8@all, CHORD:Em/8@all[Up], CHORD:Em/q@all[Down]" },
+                { chord: "Em", notes: "CHORD:Em/q@all[Down], CHORD:Em/8@all[Down], CHORD:Em/8~@all[Up], ~CHORD:Em/8@all, CHORD:Em/8@all[Up], CHORD:Em/q@all[Down]", repeatStart: true },
                 { chord: "G", notes: "CHORD:G/q@all[Down], CHORD:G/8@all[Down], CHORD:G/8~@all[Up], ~CHORD:G/8@all, CHORD:G/8@all[Up], CHORD:G/q@all[Down]" },
                 { chord: "Asus", notes: "CHORD:Asus/q@5-1[Down], CHORD:Asus/8@5-1[Down], CHORD:Asus/8~@5-1[Up], ~CHORD:Asus/8@5-1, CHORD:Asus/8@5-1[Up], CHORD:Asus/q@5-1[Down]" },
-                { chord: "D", notes: "CHORD:D/q@4-1[Down], CHORD:D/8@4-1[Down], CHORD:D/8~@4-1[Up], ~CHORD:D/8@4-1, CHORD:D/8@4-1[Up], CHORD:D/q@4-1[Down]" }
+                { chord: "D", notes: "CHORD:D/q@4-1[Down], CHORD:D/8@4-1[Down], CHORD:D/8~@4-1[Up], ~CHORD:D/8@4-1, CHORD:D/8@4-1[Up], CHORD:D/q@4-1[Down]", repeatEnd: true }
               ]
             }),
             buildExerciseFromCurriculum({
@@ -4377,10 +4399,10 @@ export const CURRICULUM_EXERCISES = {
               goalBpm: 100,
               concepts: ["Key of D Chords", "Split-Bar Switching"],
               measures: [
-                { chord: "D", notes: "CHORD:D/8@4-1[Down], CHORD:D/8@4-1[Up], CHORD:D/q@4-1[Down], R/8, CHORD:G/8@all[Up]!G, CHORD:G/q@all[Down]" },
+                { chord: "D", notes: "CHORD:D/8@4-1[Down], CHORD:D/8@4-1[Up], CHORD:D/q@4-1[Down], R/8, CHORD:G/8@all[Up]!G, CHORD:G/q@all[Down]", repeatStart: true },
                 { chord: "A", notes: "CHORD:A/8@5-1[Down], CHORD:A/8@5-1[Up], CHORD:A/q@5-1[Down], R/8, CHORD:G/8@all[Up]!G, CHORD:G/q@all[Down]" },
                 { chord: "D", notes: "CHORD:D/8@4-1[Down], CHORD:D/8@4-1[Up], CHORD:D/q@4-1[Down], R/8, CHORD:G/8@all[Up]!G, CHORD:G/q@all[Down]" },
-                { chord: "A", notes: "CHORD:A/8@5-1[Down], CHORD:A/8@5-1[Up], CHORD:A/q@5-1[Down], R/8, CHORD:G/8@all[Up]!G, CHORD:G/q@all[Down]" }
+                { chord: "A", notes: "CHORD:A/8@5-1[Down], CHORD:A/8@5-1[Up], CHORD:A/q@5-1[Down], R/8, CHORD:G/8@all[Up]!G, CHORD:G/q@all[Down]", repeatEnd: true }
               ]
             })
           ]
@@ -4487,18 +4509,18 @@ export const CURRICULUM_EXERCISES = {
               goalBpm: 112,
               concepts: ["Tied Syncopation", "G & D7 Groove"],
               measures: [
-                { chord: "G", notes: "D4/8@2:3, D4/8@2:3, B3/8@2:0, D4/8~@2:3, ~D4/8@2:3, D4/8@2:3, B3/q@2:0" },
+                { chord: "G", notes: "D4/8@2:3, D4/8@2:3, B3/8@2:0, D4/8~@2:3, ~D4/8@2:3, D4/8@2:3, B3/q@2:0", repeatStart: true },
                 { chord: "D7", notes: "C4/8@2:1, A3/8@3:2, F#3/8@4:4, D3/8~@4:0, ~D3/h@4:0" },
                 { chord: "G", notes: "D4/8@2:3, D4/8@2:3, B3/8@2:0, D4/8~@2:3, ~D4/8@2:3, D4/8@2:3, B3/q@2:0" },
-                { chord: "D7", notes: "A3/8@3:2, G3/8@3:0, A3/q@3:2, G3/q@3:0!G, R/q" },
-                { chord: "G", notes: "G4/8@1:3, F#4/8@1:2, D4/8@2:3, D4/8~@2:3, ~D4/h@2:3" },
+                { chord: "D7", notes: "A3/8@3:2, G3/8@3:0, A3/q@3:2, G3/q@3:0!G, R/q", repeatEnd: true },
+                { chord: "G", notes: "G4/8@1:3, F#4/8@1:2, D4/8@2:3, D4/8~@2:3, ~D4/h@2:3", repeatStart: true },
                 { chord: "G", notes: "B3/8@2:0, A3/8@3:2, B3/8@2:0, D4/8~@2:3, ~D4/h@2:3" },
                 { chord: "G", notes: "G4/8@1:3, F#4/8@1:2, D4/8@2:3, D4/8~@2:3, ~D4/8@2:3, B3/8@2:0, G3/8@3:0, A3/8@3:2" },
-                { chord: "D7", notes: "C4/8@2:1, B3/8@2:0, A3/q@3:2, G3/q@3:0!G, R/q" },
-                { chord: "G", notes: "B3/8@2:0, D4/8@2:3, B3/8@2:0, G4/8~@1:3, ~G4/h@1:3" },
+                { chord: "D7", notes: "C4/8@2:1, B3/8@2:0, A3/q@3:2, G3/q@3:0!G, R/q", repeatEnd: true },
+                { chord: "G", notes: "B3/8@2:0, D4/8@2:3, B3/8@2:0, G4/8~@1:3, ~G4/h@1:3", repeatStart: true },
                 { chord: "G", notes: "E4/8@1:0, G4/8@1:3, D4/8@2:3, D4/8~@2:3, ~D4/h@2:3" },
                 { chord: "G", notes: "B3/8@2:0, B3/8~@2:0, ~B3/8@2:0, D4/8~@2:3, ~D4/8@2:3, E4/8~@1:0, ~E4/8@1:0, D4/8@2:3" },
-                { chord: "D7", notes: "F#4/8@1:2, D4/8@2:3, F#4/q@1:2, G4/q@1:3!G, R/q" }
+                { chord: "D7", notes: "F#4/8@1:2, D4/8@2:3, F#4/q@1:2, G4/q@1:3!G, R/q", repeatEnd: true }
               ]
             })
           ]

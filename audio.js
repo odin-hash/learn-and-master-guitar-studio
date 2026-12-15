@@ -488,6 +488,23 @@ export class MetronomeAudioEngine {
       return;
     }
 
+    // Explicit stacked chord / fingerpicked positions (e.g. CHORD:C/w@5:3+3:0+2:1+1:0)
+    if (Array.isArray(beatData.positions) && beatData.positions.length > 0 && !beatData.isSlashRhythm) {
+      const sorted = [...beatData.positions]
+        .filter(p => typeof p.str === "number" && p.fret !== null && p.fret !== undefined)
+        .sort((a, b) => b.str - a.str);
+      if (sorted.length > 0) {
+        const ordered = beatData.pick === "Up" ? [...sorted].reverse() : sorted;
+        ordered.forEach((p, idx) => {
+          const midi = (this.openStringMidi[p.str] || 64) + p.fret;
+          const strumOffset = idx * 0.015;
+          const stringLevel = p.str >= 5 ? 0.24 : 0.20;
+          this._playPluckedString(now + strumOffset, midi, holdDur, stringLevel, p.str >= 4);
+        });
+        return;
+      }
+    }
+
     // Chord strum staggered by 20ms (0.020s) per string low-to-high (or reversed on Up strum)
     const activeChord = beatData.chordChange || beatData.activeChord || chordName;
     if (activeChord) {

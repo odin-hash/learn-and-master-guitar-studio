@@ -72,6 +72,7 @@ export class GuitarMasterApp {
     this.tabVisibilityMode = "both"; // "both" | "staff-only" | "blur"
     this.showRhythmGuide = true;
     this.showCoachBanner = true;
+    this.showChordDiagrams = true;
     this.showNoteNames = true;
     this.showTabNumbers = true;
     this.activeTopicRenderers = new Map();
@@ -371,6 +372,8 @@ export class GuitarMasterApp {
     this.tutorRhythmState = document.getElementById("tutor-rhythm-state");
     this.btnTutorCoachBanner = document.getElementById("btn-tutor-coach-banner");
     this.tutorCoachState = document.getElementById("tutor-coach-state");
+    this.btnTutorChordDiagrams = document.getElementById("btn-tutor-chord-diagrams");
+    this.tutorChordDiagramsState = document.getElementById("tutor-chord-diagrams-state");
     this._glyphCache = new Map();
     this._pdfLoadSeq = 0;
     this.renderBookTempoGlyph();
@@ -579,7 +582,8 @@ export class GuitarMasterApp {
             noteNameMode: app.noteNameMode,
             tabVisibilityMode: app.tabVisibilityMode,
             showRhythmGuide: app.showRhythmGuide,
-            showCoachBanner: app.showCoachBanner
+            showCoachBanner: app.showCoachBanner,
+            showChordDiagrams: app.showChordDiagrams
           });
         }
       },
@@ -747,13 +751,17 @@ export class GuitarMasterApp {
     if (opts.showCoachBanner !== undefined) {
       this.showCoachBanner = Boolean(opts.showCoachBanner);
     }
+    if (opts.showChordDiagrams !== undefined) {
+      this.showChordDiagrams = Boolean(opts.showChordDiagrams);
+    }
 
     this.syncTutorToolbarUI();
     this.tabStaff.setTutorOptions({
       noteNameMode: this.noteNameMode,
       tabVisibilityMode: this.tabVisibilityMode,
       showRhythmGuide: this.showRhythmGuide,
-      showCoachBanner: this.showCoachBanner
+      showCoachBanner: this.showCoachBanner,
+      showChordDiagrams: this.showChordDiagrams
     });
     this.saveState();
   }
@@ -782,6 +790,13 @@ export class GuitarMasterApp {
     }
     if (this.tutorCoachState) {
       this.tutorCoachState.textContent = this.showCoachBanner ? "ON" : "OFF";
+    }
+    if (this.btnTutorChordDiagrams) {
+      this.btnTutorChordDiagrams.classList.toggle("active", this.showChordDiagrams);
+      this.btnTutorChordDiagrams.setAttribute("aria-pressed", this.showChordDiagrams ? "true" : "false");
+    }
+    if (this.tutorChordDiagramsState) {
+      this.tutorChordDiagramsState.textContent = this.showChordDiagrams ? "ON" : "OFF";
     }
   }
 
@@ -828,6 +843,11 @@ export class GuitarMasterApp {
     if (this.btnTutorCoachBanner) {
       this.btnTutorCoachBanner.addEventListener("click", () => {
         this.setTutorScaffolding({ showCoachBanner: !this.showCoachBanner });
+      });
+    }
+    if (this.btnTutorChordDiagrams) {
+      this.btnTutorChordDiagrams.addEventListener("click", () => {
+        this.setTutorScaffolding({ showChordDiagrams: !this.showChordDiagrams });
       });
     }
     this.syncTutorToolbarUI();
@@ -1811,6 +1831,8 @@ export class GuitarMasterApp {
       string: isRest ? null : ev.string,
       fret: isRest ? null : ev.fret,
       finger: isRest ? null : ev.finger,
+      positions: isRest ? [] : (ev.positions || []),
+      isSlashRhythm: Boolean(ev.isSlashRhythm),
       pick: isRest ? "-" : (ev.pick || "Down"),
       duration: ev.durationBeats || 1,
       isDotted: Boolean(ev.isDotted),
@@ -1840,7 +1862,8 @@ export class GuitarMasterApp {
         noteNameMode: this.noteNameMode,
         tabVisibilityMode: this.tabVisibilityMode,
         showRhythmGuide: this.showRhythmGuide,
-        showCoachBanner: this.showCoachBanner
+        showCoachBanner: this.showCoachBanner,
+        showChordDiagrams: this.showChordDiagrams
       });
       if (mIdx !== null && tabBeatIdx !== null) {
         const fb = this._buildFeedbackBeatFromMeasureEvent(updatedEx, mIdx, tabBeatIdx, evIdx);
@@ -3609,7 +3632,8 @@ export class GuitarMasterApp {
           noteNameMode: this.noteNameMode,
           tabVisibilityMode: this.tabVisibilityMode,
           showRhythmGuide: this.showRhythmGuide,
-          showCoachBanner: this.showCoachBanner
+          showCoachBanner: this.showCoachBanner,
+          showChordDiagrams: this.showChordDiagrams
         });
       }
 
@@ -3641,7 +3665,8 @@ export class GuitarMasterApp {
                 noteNameMode: this.noteNameMode,
                 tabVisibilityMode: this.tabVisibilityMode,
                 showRhythmGuide: this.showRhythmGuide,
-                showCoachBanner: this.showCoachBanner
+                showCoachBanner: this.showCoachBanner,
+                showChordDiagrams: this.showChordDiagrams
               });
               renderer.highlightBeat(0, 0, Boolean(fb0 && fb0.isRest), null, 0);
             }
@@ -5118,6 +5143,7 @@ export class GuitarMasterApp {
       tabVisibilityMode: this.tabVisibilityMode,
       showRhythmGuide: this.showRhythmGuide,
       showCoachBanner: this.showCoachBanner,
+      showChordDiagrams: this.showChordDiagrams,
       freeMetTs: this.freeMetTimeSignature,
       freeMetSubdiv: this.freeMetSubdivision
     };
@@ -5158,6 +5184,7 @@ export class GuitarMasterApp {
       tabVisibilityMode: "both",
       showRhythmGuide: true,
       showCoachBanner: true,
+      showChordDiagrams: true,
       ...(savedLocal || {})
     };
 
@@ -5168,20 +5195,23 @@ export class GuitarMasterApp {
     if (window.location.hash && window.location.hash.length > 1) {
       const params = new URLSearchParams(window.location.hash.substring(1));
       const paramMode = params.get("mode");
+      const paramBook = params.get("book");
       const paramExId = params.get("exId") || params.get("ex");
-      if (paramMode || params.get("pane") || params.get("view") || params.get("book") || paramExId) {
-        let inferredBook = params.get("book") || state.book;
-        if (paramExId && !params.get("book")) {
-          if (paramExId.startsWith("bw-")) inferredBook = "bonusWorkshop";
+      if (paramMode || params.get("pane") || params.get("view") || paramBook || paramExId) {
+        let inferredBook = paramBook || state.book;
+        if (paramExId && !paramBook) {
+          if (/^(?:bw-|w\d+-)/i.test(paramExId)) inferredBook = "bonusWorkshop";
           else if (paramExId.startsWith("fm-") || paramExId === "free-metronome") inferredBook = "freeMetronome";
-          else if (paramExId.startsWith("lb-")) inferredBook = "lessonBook";
+          else if (/^(?:lb-|l\d+-)/i.test(paramExId)) inferredBook = "lessonBook";
         }
         state = {
           ...state,
           appMode: paramMode || (paramExId === "free-metronome" || inferredBook === "freeMetronome" ? "metronome" : (paramExId || params.get("pane") ? "studio" : state.appMode)),
           paneMode: params.get("pane") || state.paneMode,
           book: inferredBook,
-          exId: paramExId || state.exId
+          exId: paramExId || state.exId,
+          curriculumBook: (inferredBook && inferredBook !== "freeMetronome" && inferredBook !== "freeMode") ? inferredBook : state.curriculumBook,
+          curriculumExId: (paramExId && paramExId !== "free-metronome") ? paramExId : state.curriculumExId
         };
       }
     }
@@ -5201,6 +5231,9 @@ export class GuitarMasterApp {
     }
     if (typeof state.showCoachBanner === "boolean") {
       this.showCoachBanner = state.showCoachBanner;
+    }
+    if (typeof state.showChordDiagrams === "boolean") {
+      this.showChordDiagrams = state.showChordDiagrams;
     }
     this.syncTutorToolbarUI();
 

@@ -84,6 +84,20 @@ export class FretboardVisualizer {
       return;
     }
 
+    // Priority 1.5: Stacked fingerstyle chord / multi-note explicit positions (e.g. 3 0 1 0)
+    if (beatData && Array.isArray(beatData.positions) && beatData.positions.length > 1 && !beatData.isSlashRhythm) {
+      const usedStrings = new Set();
+      beatData.positions.forEach(p => {
+        const s = Number(p.str);
+        const f = Number(p.fret);
+        if (!isNaN(s) && !isNaN(f)) {
+          usedStrings.add(s);
+          this._activate(s, f, f === 0 ? "0" : String(f), false);
+        }
+      });
+      return;
+    }
+
     // Priority 2: When Fretboard mode is "Melody Notes" (or chordName is null),
     // render ONLY the single melody note for the current beat on the Fretboard.
     if (beatData && typeof beatData.string === "number" && beatData.fret !== null && beatData.fret !== undefined) {
@@ -118,9 +132,34 @@ export class FretboardVisualizer {
 
   _highlightChord(chord, isGhost = false) {
     const rawUp = (chord || "").trim().toUpperCase();
-    const c = this._normalizeChordKey(chord);
+    const shape = FretboardVisualizer.lookupChordDiagram(chord, this.chordMode);
 
-    // Beginner 3-Note Chords & 4-Note Chords simplified shapes from Bonus Workshop Book (p. 9 & p. 38)
+    if (shape) {
+      shape.notes.forEach(([s, f, label]) => this._activate(s, f, label, isGhost));
+      if (!isGhost && shape.muted) {
+        shape.muted.forEach(s => this._markMutedString(s));
+      }
+    }
+  }
+
+  static _normalizeChordKeyStatic(chord) {
+    let c = (chord || "").trim().toUpperCase();
+    if (!c) return "";
+    c = c.replace(/\s+BARRE$/, "").replace(/\s+MAJOR$/, "");
+    c = c.replace(/[∆Δ\^]/g, "MAJ");
+    c = c.replace(/^([A-G][#B]?)-(?=\d|\/|$)/, "$1M");
+    c = c.replace(/^([A-G][#B]?)\+(\d*)(\/[A-G][#B]?)?$/, (_, root, ext, bass) => `${root}AUG${ext || ""}${bass || ""}`);
+    c = c.replace(/^([A-G][#B]?)[°O](7?)(\/[A-G][#B]?)?$/, (_, root, sev, bass) => `${root}DIM${sev || ""}${bass || ""}`);
+    c = c.replace(/^([A-G][#B]?)Ø(7?)(\/[A-G][#B]?)?$/, (_, root, sev, bass) => `${root}M7B5${bass || ""}`);
+    c = c.replace(/[(),]/g, "");
+    return c;
+  }
+
+  static lookupChordDiagram(chord, chordMode = "full") {
+    const rawUp = (chord || "").trim().toUpperCase();
+    if (!rawUp) return null;
+    const c = FretboardVisualizer._normalizeChordKeyStatic(chord);
+
     const EASY3_MAP = {
       "C": { notes: [[3,0,"0"],[2,1,"1"],[1,0,"0"]], muted: [6,5,4] },
       "C MAJOR": { notes: [[3,0,"0"],[2,1,"1"],[1,0,"0"]], muted: [6,5,4] },
@@ -353,33 +392,19 @@ export class FretboardVisualizer {
       "GB13": { notes: [[6,2,"1"],[4,2,"2"],[3,3,"3"],[2,4,"4"]], muted: [5,1] }
     };
 
-    let shape = null;
-    if (this.chordMode === "easy3") {
-      shape = EASY3_MAP[c] || EASY3_MAP[rawUp];
-      const baseShape = FULL_CHORD_MAP[c] || FULL_CHORD_MAP[rawUp];
-      if (!shape && baseShape) {
-        // Derive 3-note voicing: top 3 strings (1, 2, 3), mute strings 4, 5, 6
-        const notes = baseShape.notes.filter(([s]) => s <= 3);
-        shape = { notes, muted: [6, 5, 4] };
-      }
-    } else if (this.chordMode === "easy4") {
-      shape = EASY4_MAP[c] || EASY4_MAP[rawUp];
-      const baseShape = FULL_CHORD_MAP[c] || FULL_CHORD_MAP[rawUp];
-      if (!shape && baseShape) {
-        // Derive 4-note voicing: top 4 strings (1, 2, 3, 4), mute strings 5, 6
-        const notes = baseShape.notes.filter(([s]) => s <= 4);
-        shape = { notes, muted: [6, 5] };
-      }
-    } else {
-      shape = FULL_CHORD_MAP[c] || FULL_CHORD_MAP[rawUp];
+    if (chordMode === "easy3") {
+      const s3 = EASY3_MAP[c] || EASY3_MAP[rawUp];
+      if (s3) return s3;
+      const base = FULL_CHORD_MAP[c] || FULL_CHORD_MAP[rawUp];
+      return base ? { notes: base.notes.filter(([s]) => s <= 3), muted: [6, 5, 4] } : null;
     }
-
-    if (shape) {
-      shape.notes.forEach(([s, f, label]) => this._activate(s, f, label, isGhost));
-      if (!isGhost && shape.muted) {
-        shape.muted.forEach(s => this._markMutedString(s));
-      }
+    if (chordMode === "easy4") {
+      const s4 = EASY4_MAP[c] || EASY4_MAP[rawUp];
+      if (s4) return s4;
+      const base = FULL_CHORD_MAP[c] || FULL_CHORD_MAP[rawUp];
+      return base ? { notes: base.notes.filter(([s]) => s <= 4), muted: [6, 5] } : null;
     }
+    return FULL_CHORD_MAP[c] || FULL_CHORD_MAP[rawUp] || null;
   }
 
   _activate(s, f, label, isGhost = false) {
@@ -409,4 +434,8 @@ export class FretboardVisualizer {
     const overlay = this.container.querySelector("#mute-damp-overlay");
     if (overlay) overlay.style.display = "none";
   }
+}
+
+if (typeof window !== "undefined") {
+  window.lookupGuitarChordShape = (chord, mode = "full") => FretboardVisualizer.lookupChordDiagram(chord, mode);
 }

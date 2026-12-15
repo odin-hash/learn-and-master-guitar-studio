@@ -2133,7 +2133,10 @@ button.acc-topic-btn.is-active-topic {
 
 .vf-tracked-note.is-active path,
 .vf-tracked-note.is-active use,
-.vf-tracked-tabnote.is-active text {
+.vf-tracked-tabnote.is-active text,
+.vf-tab-slash.is-active line,
+.vf-simile-glyph.is-active line,
+.vf-simile-glyph.is-active circle {
   fill: var(--accent) !important;
   stroke: var(--accent) !important;
 }

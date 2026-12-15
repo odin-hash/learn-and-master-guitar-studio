@@ -282,6 +282,10 @@ $css
                 <span class="tutor-pill-dot"></span>
                 <span>Live Coach: <strong id="tutor-coach-state">ON</strong></span>
               </button>
+              <button type="button" class="tutor-toggle-pill active" id="btn-tutor-chord-diagrams" aria-pressed="true" title="Toggle miniature guitar chord diagrams above chord symbols">
+                <span class="tutor-pill-dot"></span>
+                <span>Chord Grids: <strong id="tutor-chord-diagrams-state">ON</strong></span>
+              </button>
             </div>
           </div>
 
