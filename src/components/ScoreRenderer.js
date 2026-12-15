@@ -43,11 +43,62 @@ export function deriveGuitarNoteFromPosition(strVal, fretVal, preferFlat = false
   };
 }
 
-export function isPreferFlatEvent(ev) {
-  if (!ev) return false;
+export const KEY_SIGNATURE_INFO = {
+  "C":   { vfKey: null, accs: {}, preferFlat: false },
+  "Am":  { vfKey: null, accs: {}, preferFlat: false },
+  "G":   { vfKey: "G",  accs: { F: "#" }, preferFlat: false },
+  "Em":  { vfKey: "G",  accs: { F: "#" }, preferFlat: false },
+  "D":   { vfKey: "D",  accs: { F: "#", C: "#" }, preferFlat: false },
+  "Bm":  { vfKey: "D",  accs: { F: "#", C: "#" }, preferFlat: false },
+  "A":   { vfKey: "A",  accs: { F: "#", C: "#", G: "#" }, preferFlat: false },
+  "F#m": { vfKey: "A",  accs: { F: "#", C: "#", G: "#" }, preferFlat: false },
+  "E":   { vfKey: "E",  accs: { F: "#", C: "#", G: "#", D: "#" }, preferFlat: false },
+  "C#m": { vfKey: "E",  accs: { F: "#", C: "#", G: "#", D: "#" }, preferFlat: false },
+  "B":   { vfKey: "B",  accs: { F: "#", C: "#", G: "#", D: "#", A: "#" }, preferFlat: false },
+  "F":   { vfKey: "F",  accs: { B: "b" }, preferFlat: true },
+  "Dm":  { vfKey: "F",  accs: { B: "b" }, preferFlat: true },
+  "Bb":  { vfKey: "Bb", accs: { B: "b", E: "b" }, preferFlat: true },
+  "Gm":  { vfKey: "Bb", accs: { B: "b", E: "b" }, preferFlat: true },
+  "Eb":  { vfKey: "Eb", accs: { B: "b", E: "b", A: "b" }, preferFlat: true },
+  "Cm":  { vfKey: "Eb", accs: { B: "b", E: "b", A: "b" }, preferFlat: true },
+  "Ab":  { vfKey: "Ab", accs: { B: "b", E: "b", A: "b", D: "b" }, preferFlat: true },
+  "Fm":  { vfKey: "Ab", accs: { B: "b", E: "b", A: "b", D: "b" }, preferFlat: true },
+  "Db":  { vfKey: "Db", accs: { B: "b", E: "b", A: "b", D: "b", G: "b" }, preferFlat: true }
+};
+
+export function getKeySignatureInfo(keyStr) {
+  const clean = String(keyStr || "C").trim();
+  return KEY_SIGNATURE_INFO[clean] || KEY_SIGNATURE_INFO["C"];
+}
+
+export function resolvePrintedAccidental(barAccState, keyAccs, vexKey, explicitAcc) {
+  const raw = String(vexKey || "b/4").trim();
+  const step = raw[0].toUpperCase();
+  const octPart = raw.split("/")[1] || "4";
+  const oct = octPart.replace(/[^0-9]/g, "") || "4";
+  const barKey = `${step}/${oct}`;
+  let targetAcc = (explicitAcc && explicitAcc !== "n") ? explicitAcc : null;
+  if (!targetAcc) {
+    const km = raw.match(/^[a-g](#|b)\//i);
+    if (km) targetAcc = km[1].toLowerCase();
+  }
+  const activeAcc = (barAccState[barKey] !== undefined) ? barAccState[barKey] : (keyAccs[step] || null);
+  if (targetAcc !== activeAcc) {
+    barAccState[barKey] = targetAcc;
+    return targetAcc || "n";
+  }
+  return null;
+}
+
+export function isPreferFlatEvent(ev, defaultPreferFlat = false) {
+  if (!ev) return Boolean(defaultPreferFlat);
   if (ev.preferFlat !== undefined && ev.preferFlat !== null) return Boolean(ev.preferFlat);
+  if (ev.accidental === "#") return false;
   if (ev.accidental === "b") return true;
-  return /^[A-G]b(?:\d+)?$/i.test(String(ev.concertPitch || ev.note || "").trim());
+  const label = String(ev.concertPitch || ev.note || "").trim();
+  if (/^[A-G]b(?:\d+)?$/i.test(label)) return true;
+  if (/^[A-G]#(?:\d+)?$/i.test(label)) return false;
+  return Boolean(defaultPreferFlat);
 }
 
 export class ScoreRenderer {
@@ -532,24 +583,39 @@ export class ScoreRenderer {
     const showTab = !isMetOnly && (!showTreble || this.tabVisibilityMode !== "staff-only");
     const isTabBlurred = showTab && this.tabVisibilityMode === "blur";
 
+    const exKeyInfo = getKeySignatureInfo(this.exercise && this.exercise.keySignature);
+    const keyGlyphCount = Object.keys(exKeyInfo.accs).length;
+
     const baseScale = availW < 540 ? 0.86 : 0.82;
     const mps = this._getMeasuresPerSystem(availW);
     const leftGutter = showTreble && showTab ? 18 : 6;
     const rightMargin = availW < 540 ? 18 : 16;
-    const clefExtra = showTreble ? 86 : 58;
+    const clefExtra = showTreble ? (86 + keyGlyphCount * 12) : 58;
 
     const getMeasureReqWidth = (m, mIdx) => {
       const evs = m.events || [];
       const evCount = Math.max(1, evs.length);
+      const mKeyInfo = m.keySignature ? getKeySignatureInfo(m.keySignature) : exKeyInfo;
+      const simAccState = Object.create(null);
       let accCount = 0;
       let dotCount = 0;
       let bigFretCount = 0;
       let hasTuplet = false;
       evs.forEach(ev => {
-        if (Array.isArray(ev.vexAccidentals)) {
-          accCount += ev.vexAccidentals.filter(Boolean).length;
-        } else if (ev.accidental || (ev.note && /[#b]/.test(ev.note))) {
-          accCount += 1;
+        if (!ev.isRest) {
+          if (ev.isChord && Array.isArray(ev.vexKeys) && ev.vexKeys.length > 0) {
+            ev.vexKeys.forEach((vk, kIdx) => {
+              const cAcc = Array.isArray(ev.vexAccidentals) ? ev.vexAccidentals[kIdx] : null;
+              if (resolvePrintedAccidental(simAccState, mKeyInfo.accs, vk, cAcc)) accCount += 1;
+            });
+          } else if (!ev.isChord) {
+            const posD = (typeof ev.string === "number" && ev.fret !== null && ev.fret !== undefined)
+              ? deriveGuitarNoteFromPosition(ev.string, ev.fret, isPreferFlatEvent(ev, mKeyInfo.preferFlat))
+              : null;
+            const vk = posD ? posD.vexKey : (ev.vexKey || "b/4");
+            const dAcc = posD ? posD.accidental : ev.accidental;
+            if (resolvePrintedAccidental(simAccState, mKeyInfo.accs, vk, dAcc)) accCount += 1;
+          }
         }
         if (ev.isDotted) dotCount += 1;
         if (ev.tuplet) hasTuplet = true;
@@ -742,6 +808,12 @@ export class ScoreRenderer {
 
           if (isFirstInSys) {
             stave.addClef("treble");
+            const sysKeyInfo = (sys.items[0] && sys.items[0].keySignature)
+              ? getKeySignatureInfo(sys.items[0].keySignature)
+              : exKeyInfo;
+            if (sysKeyInfo.vfKey) {
+              stave.addKeySignature(sysKeyInfo.vfKey);
+            }
             if (mIdx === 0) stave.addTimeSignature(tsStr);
           }
           if (isLastOfPiece) {
@@ -821,6 +893,8 @@ export class ScoreRenderer {
         backdropLayer.appendChild(loopBand);
 
         if (events.length > 0) {
+          const mKeyInfo = m.keySignature ? getKeySignatureInfo(m.keySignature) : exKeyInfo;
+          const barAccState = Object.create(null);
           const vfStaveNotes = [];
           const vfTabNotes = [];
           const beatMeta = [];
@@ -839,7 +913,7 @@ export class ScoreRenderer {
             let tn = null;
 
             const posDerived = (!ev.isRest && !ev.isChord && typeof ev.string === "number" && ev.fret !== null && ev.fret !== undefined)
-              ? deriveGuitarNoteFromPosition(ev.string, ev.fret, isPreferFlatEvent(ev))
+              ? deriveGuitarNoteFromPosition(ev.string, ev.fret, isPreferFlatEvent(ev, mKeyInfo.preferFlat))
               : null;
 
             if (showTreble) {
@@ -869,14 +943,19 @@ export class ScoreRenderer {
               if (ev.isDotted) {
                 VF.Dot.buildAndAttach([sn], { all: true });
               }
-              if (ev.isChord && Array.isArray(ev.vexAccidentals)) {
-                ev.vexAccidentals.forEach((cAcc, kIdx) => {
-                  if (cAcc && cAcc !== "n") {
-                    sn.addModifier(new VF.Accidental(cAcc), kIdx);
+              if (ev.isChord && Array.isArray(ev.vexKeys) && ev.vexKeys.length > 0) {
+                ev.vexKeys.forEach((vk, kIdx) => {
+                  const rawAcc = Array.isArray(ev.vexAccidentals) ? ev.vexAccidentals[kIdx] : null;
+                  const printedAcc = resolvePrintedAccidental(barAccState, mKeyInfo.accs, vk, rawAcc);
+                  if (printedAcc) {
+                    sn.addModifier(new VF.Accidental(printedAcc), kIdx);
                   }
                 });
-              } else if (derivedAcc && derivedAcc !== "n" && !ev.isRest) {
-                sn.addModifier(new VF.Accidental(derivedAcc), 0);
+              } else if (!ev.isChord && !ev.isRest) {
+                const printedAcc = resolvePrintedAccidental(barAccState, mKeyInfo.accs, keys[0], derivedAcc);
+                if (printedAcc) {
+                  sn.addModifier(new VF.Accidental(printedAcc), 0);
+                }
               }
               if (ev.isRest) {
                 sn.setStyle({ fillStyle: "#DC2626", strokeStyle: "#DC2626" });
@@ -1110,7 +1189,7 @@ export class ScoreRenderer {
             const textEls = [];
             const noteEls = [];
             const labelSrc = (!ev.isRest && !ev.isChord && typeof ev.string === "number" && ev.fret !== null && ev.fret !== undefined)
-              ? deriveGuitarNoteFromPosition(ev.string, ev.fret, isPreferFlatEvent(ev)).displayName
+              ? deriveGuitarNoteFromPosition(ev.string, ev.fret, isPreferFlatEvent(ev, mKeyInfo.preferFlat)).displayName
               : (ev.note || "");
             const shortPitch = String(labelSrc).replace(/^High\s+/i, "").replace(/^Low\s+/i, "").trim();
 

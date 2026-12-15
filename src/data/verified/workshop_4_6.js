@@ -614,6 +614,7 @@ export function getWorkshopSessions4to6(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "bw-w4-acc-6",
+              keySignature: "G",
               title: "Sharps, Flats & Naturals #6: Key Signature = F# Study (p. 35)",
               description: "Bonus Book p. 35 #6: Reading a 1-sharp key signature where every F in the piece is played as F#.",
               pdfPage: 35,
@@ -1229,6 +1230,7 @@ export function getWorkshopSessions4to6(buildExerciseFromCurriculum) {
           exercises: [
             buildExerciseFromCurriculum({
               id: "bw-w5-song-jolly",
+              keySignature: "G",
               title: "Song: He's a Jolly Good Fellow (3/4 Time, p. 45)",
               description: "Bonus Book p. 45: Classic 3/4 waltz melody in G starting on B3 with G, C, and D7 chords.",
               pdfPage: 45,
@@ -1260,6 +1262,7 @@ export function getWorkshopSessions4to6(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "bw-w5-song-turkey",
+              keySignature: "G",
               title: "Song: Turkey in the Straw (Key of G, p. 46)",
               description: "Bonus Book p. 46: Traditional fiddle tune in G (all Fs are F#, Beat 4 eighth-pair pickup) with G, D, C, D7 chords.",
               pdfPage: 46,

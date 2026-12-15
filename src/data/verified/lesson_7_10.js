@@ -371,6 +371,7 @@ export function getLessonSessions7to10(buildExerciseFromCurriculum) {
           exercises: [
             buildExerciseFromCurriculum({
               id: "l8-jamaica-f",
+              keySignature: "F",
               session: 8,
               title: "Song: Jamaica Farewell (in F)",
               page: "p. 51",
@@ -400,6 +401,7 @@ export function getLessonSessions7to10(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "l8-jamaica-g",
+              keySignature: "G",
               session: 8,
               title: "Song: Jamaica Farewell (in G)",
               page: "p. 51",
@@ -608,6 +610,7 @@ export function getLessonSessions7to10(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "l9-wabash",
+              keySignature: "G",
               session: 9,
               title: "Song: The Wabash Cannonball",
               page: "p. 56",
@@ -637,6 +640,7 @@ export function getLessonSessions7to10(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "l9-blues-e",
+              keySignature: "E",
               session: 9,
               title: "Song: Blues in E",
               page: "p. 56",
@@ -730,6 +734,7 @@ export function getLessonSessions7to10(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "l10-p1-4",
+              keySignature: "D",
               session: 10,
               title: "Finger Pattern 1 Ex. 4 (D - G - D - A)",
               page: "p. 58",
@@ -770,6 +775,7 @@ export function getLessonSessions7to10(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "l10-p2-2",
+              keySignature: "D",
               session: 10,
               title: "Finger Pattern 2 Ex. 2 (T-3-2-1 on D - G - D - A)",
               page: "p. 58",
@@ -804,6 +810,7 @@ export function getLessonSessions7to10(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "l10-p3-2",
+              keySignature: "D",
               session: 10,
               title: "Finger Pattern 3 Ex. 2 (T-2-1-3 Chord Study)",
               page: "p. 59",
@@ -970,6 +977,7 @@ export function getLessonSessions7to10(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "l10-canon",
+              keySignature: "D",
               session: 10,
               title: "Song: Canon in D (Pachelbel)",
               page: "p. 62",

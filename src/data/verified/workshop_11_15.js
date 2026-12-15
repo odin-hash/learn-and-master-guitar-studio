@@ -43,6 +43,7 @@ export function getWorkshopSessions11to15(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "w11-conn-fmab",
+              keySignature: "Fm",
               session: 11,
               title: "Connected Pentatonic Scales in Fm & Ab (pp. 106-107)",
               page: "Bonus p. 106",
@@ -85,6 +86,7 @@ export function getWorkshopSessions11to15(buildExerciseFromCurriculum) {
           exercises: [
             buildExerciseFromCurriculum({
               id: "w12-p110-1",
+              keySignature: "D",
               session: 12,
               title: "Two Chord Exercise #1: D - D2 - Dsus - D2 - D (p. 110)",
               page: "Bonus p. 110",
@@ -141,6 +143,7 @@ export function getWorkshopSessions11to15(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "w12-p110-4",
+              keySignature: "F",
               session: 12,
               title: "Two Chord Exercise #4 (Fingerstyle): F2 - Bb2 - C2 - F2 (p. 110)",
               page: "Bonus p. 110",
@@ -454,6 +457,7 @@ export function getWorkshopSessions11to15(buildExerciseFromCurriculum) {
           exercises: [
             buildExerciseFromCurriculum({
               id: "w15-p126-1",
+              keySignature: "G",
               session: 15,
               title: "Power Chord Exercise #1: D5 - C5 - G5 with Bass Turnaround (p. 126)",
               page: "Bonus p. 126",
@@ -490,6 +494,7 @@ export function getWorkshopSessions11to15(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "w15-p126-3",
+              keySignature: "Eb",
               session: 15,
               title: "Power Chord Exercise #3: Eb5 - Bb5 - Ab5 - Bb5 (p. 126)",
               page: "Bonus p. 126",
@@ -507,6 +512,7 @@ export function getWorkshopSessions11to15(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "w15-p126-4",
+              keySignature: "F",
               session: 15,
               title: "Power Chord Exercise #4: F5 - Dm7 - Eb5 - Bb5 - F5 (p. 126)",
               page: "Bonus p. 126",

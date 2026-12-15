@@ -1666,6 +1666,7 @@ export function buildExerciseFromCurriculum(exDef) {
   return {
     ...exDef,
     description: exDef.description || exDef.directions || "",
+    keySignature: exDef.keySignature || "C",
     pdfPage: resolvedPdfPage,
     clef: exDef.clef || "treble",
     notationMode: exDef.notationMode || "standard",
@@ -3260,6 +3261,7 @@ export const CURRICULUM_EXERCISES = {
             }),
             buildExerciseFromCurriculum({
               id: "lb-s4-song-simple-gifts",
+              keySignature: "G",
               title: "Song: Simple Gifts (p. 28, CD #1 Tracks 20-22)",
               description: "Lesson Book p. 28: Key of G (all F notes sharp: F# on 4th string 4th fret / 1st string 2nd fret). Starts on beat 4 pickup D.",
               pdfPage: 28,
@@ -3340,6 +3342,7 @@ export const CURRICULUM_EXERCISES = {
             }),
             buildExerciseFromCurriculum({
               id: "lb-s4-song-minuet-g",
+              keySignature: "G",
               title: "Song: Minuet in G (p. 30, CD #1 Tracks 26-28)",
               description: "Lesson Book p. 30: J.S. Bach's full 32-bar Minuet in G (Key of G: all F notes are F#, with explicit C# in bars 20–23).",
               pdfPage: 30,
@@ -3798,6 +3801,7 @@ export const CURRICULUM_EXERCISES = {
             }),
             buildExerciseFromCurriculum({
               id: "lb-s5-song-america-mel",
+              keySignature: "G",
               title: "Song: America The Beautiful - Full Arrangement (p. 36, CD #2 Tracks 5-7)",
               description: "Lesson Book p. 36: Key of G (all F notes are F#). Starts on Beat 4 pickup D3; includes G, D7, E7, A7, D, Am, C chords.",
               pdfPage: 36,
@@ -4387,6 +4391,7 @@ export const CURRICULUM_EXERCISES = {
           exercises: [
             buildExerciseFromCurriculum({
               id: "lb-s6-song-scarborough-mel",
+              keySignature: "G",
               title: "Song: Scarborough Fair - Full Arrangement (p. 41, CD #2 Tracks 8-10)",
               description: "Lesson Book p. 41: Full 20-bar 3/4 Dorian arrangement in E minor (F# throughout, C# in m. 8) with Em, Em7, D, G, A chords.",
               pdfPage: 41,
@@ -4470,6 +4475,7 @@ export const CURRICULUM_EXERCISES = {
             }),
             buildExerciseFromCurriculum({
               id: "lb-s6-song-wind-bound",
+              keySignature: "G",
               title: "Song: Island Groove (p. 42, CD #2 Tracks 14-16)",
               description: "Lesson Book p. 42: Upbeat tied 4/4 groove in G (F# in Key Signature; syncopated ties across Beat 2& to Beat 3) using G & D7.",
               pdfPage: 42,

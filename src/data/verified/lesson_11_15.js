@@ -133,6 +133,7 @@ export function getLessonSessions11to15(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "l11-jam-gmaj",
+              keySignature: "G",
               session: 11,
               title: "Jam Track: G Major Pentatonic",
               page: "p. 66",
@@ -383,6 +384,7 @@ export function getLessonSessions11to15(buildExerciseFromCurriculum) {
           exercises: [
             buildExerciseFromCurriculum({
               id: "l12-rockin",
+              keySignature: "D",
               session: 12,
               title: "Song: Rockin'",
               page: "p. 70",
@@ -529,6 +531,7 @@ export function getLessonSessions11to15(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "l13-johnnys-blues",
+              keySignature: "E",
               session: 13,
               title: "Song: Johnny's E Blues",
               page: "p. 75",
@@ -617,6 +620,7 @@ export function getLessonSessions11to15(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "l14-slide-riff-f",
+              keySignature: "F",
               session: 14,
               title: "Sliding Riff in F (6th String)",
               page: "p. 76",
@@ -673,6 +677,7 @@ export function getLessonSessions11to15(buildExerciseFromCurriculum) {
           exercises: [
             buildExerciseFromCurriculum({
               id: "l14-bending-blues",
+              keySignature: "A",
               session: 14,
               title: "Jam Track: Bending the Blues",
               page: "p. 78",
@@ -699,6 +704,7 @@ export function getLessonSessions11to15(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "l14-jazz-octaves",
+              keySignature: "Bb",
               session: 14,
               title: "Song: Jazz Octaves",
               page: "p. 79",
@@ -839,6 +845,7 @@ export function getLessonSessions11to15(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "l15-chicken-pickin",
+              keySignature: "A",
               session: 15,
               title: "Country Chicken Pickin' (In A)",
               page: "p. 81",
@@ -858,6 +865,7 @@ export function getLessonSessions11to15(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "l15-country-bends",
+              keySignature: "G",
               session: 15,
               title: "Country Bends Example (In G, p. 82)",
               page: "p. 82",
@@ -873,6 +881,7 @@ export function getLessonSessions11to15(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "l15-country-arp",
+              keySignature: "A",
               session: 15,
               title: "Country Arpeggio Example (In A, p. 82)",
               page: "p. 82",
@@ -889,6 +898,7 @@ export function getLessonSessions11to15(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "l15-sliding-4ths",
+              keySignature: "A",
               session: 15,
               title: "Sliding Fourths Example (In A)",
               page: "p. 83",
@@ -909,6 +919,7 @@ export function getLessonSessions11to15(buildExerciseFromCurriculum) {
           exercises: [
             buildExerciseFromCurriculum({
               id: "l15-pwr-rock",
+              keySignature: "G",
               session: 15,
               title: "Song: Power Chord Rock",
               page: "p. 84",

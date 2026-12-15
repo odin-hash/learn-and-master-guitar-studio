@@ -217,6 +217,7 @@ export function getWorkshopSessions16to20(buildExerciseFromCurriculum) {
           exercises: [
             buildExerciseFromCurriculum({
               id: "w17-3nps-f",
+              keySignature: "F",
               session: 17,
               title: "Three-Note-Per-String Scales in F (Forms 1 & 2, p. 134)",
               page: "Bonus p. 134",
@@ -234,6 +235,7 @@ export function getWorkshopSessions16to20(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "w17-3nps-d",
+              keySignature: "D",
               session: 17,
               title: "Three-Note-Per-String Scales in D (Forms 3 & 4, p. 137)",
               page: "Bonus p. 137",
@@ -251,6 +253,7 @@ export function getWorkshopSessions16to20(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "w17-3nps-bb-legato",
+              keySignature: "Bb",
               session: 17,
               title: "Three-Note-Per-String in Bb (Hammer-Ons & Pull-Offs, p. 140)",
               page: "Bonus p. 140",
@@ -302,6 +305,7 @@ export function getWorkshopSessions16to20(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "w18-chord-melody-2",
+              keySignature: "Cm",
               session: 18,
               title: "Chord Melody #2: Gm7 - Cm7 - F9 - Bb9 - Eb (p. 148)",
               page: "Bonus p. 148",
@@ -324,6 +328,7 @@ export function getWorkshopSessions16to20(buildExerciseFromCurriculum) {
           exercises: [
             buildExerciseFromCurriculum({
               id: "w18-color-1",
+              keySignature: "Bb",
               session: 18,
               title: "Adding Color Tones #1: Bb-Gm-Cm-F -> Bbmaj7-Gm7-Cm11-F9 (p. 149)",
               page: "Bonus p. 149",
@@ -342,6 +347,7 @@ export function getWorkshopSessions16to20(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "w18-color-2",
+              keySignature: "Eb",
               session: 18,
               title: "Adding Color Tones #2: Eb-Fm-Gm-Ab -> Ebmaj9-Fm9-Gm11-Abmaj13 (p. 149)",
               page: "Bonus p. 149",
@@ -360,6 +366,7 @@ export function getWorkshopSessions16to20(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "w18-color-3",
+              keySignature: "G",
               session: 18,
               title: "Adding Color Tones #3: G-Em-Am-D -> Gmaj7-Em9-Am9-D9 (p. 149)",
               page: "Bonus p. 149",
@@ -402,6 +409,7 @@ export function getWorkshopSessions16to20(buildExerciseFromCurriculum) {
           exercises: [
             buildExerciseFromCurriculum({
               id: "w18-iiv-1",
+              keySignature: "Bb",
               session: 18,
               title: "Adding ii-V #1: Bbmaj7 -> (Fm7-Bb7) -> Ebmaj7 -> (Cm7-F9) (p. 150)",
               page: "Bonus p. 150",
@@ -423,6 +431,7 @@ export function getWorkshopSessions16to20(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "w18-iiv-2",
+              keySignature: "G",
               session: 18,
               title: "Adding ii-V #2: Gmaj7 -> (F#ø-B7) -> Em7 -> (Am7-D7) (p. 150)",
               page: "Bonus p. 150",
@@ -627,6 +636,7 @@ export function getWorkshopSessions16to20(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "w20-acoustic",
+              keySignature: "E",
               session: 20,
               title: "Chord Bonus #4: Aggressive Acoustic (E2 - E/G# - Am9 - Bm11 - CΔ7 - D6/9 - E5, p. 161)",
               page: "Bonus p. 161",
@@ -645,6 +655,7 @@ export function getWorkshopSessions16to20(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "w20-tritone",
+              keySignature: "F",
               session: 20,
               title: "Chord Bonus #5: Tritone Augmented (Gm11 - C+/Gb - Fmaj7 - Cm11 - F+/B, p. 161)",
               page: "Bonus p. 161",

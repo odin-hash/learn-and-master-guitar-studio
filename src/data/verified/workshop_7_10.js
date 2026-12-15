@@ -1059,6 +1059,7 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "w10-p92-2",
+              keySignature: "Em",
               session: 10,
               title: "Finger Pattern #1 Ex. 2: Em - D - C - B7 - Em (p. 92)",
               page: "Bonus p. 92",
@@ -1078,6 +1079,7 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "w10-p92-3",
+              keySignature: "Cm",
               session: 10,
               title: "Finger Pattern #1 Ex. 3: Cm7 - Bb - Ab - G - Fm - Gsus (p. 92)",
               page: "Bonus p. 92",
@@ -1130,6 +1132,7 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "w10-p93-2",
+              keySignature: "A",
               session: 10,
               title: "Finger Pattern #2 Ex. 2: A - F#m - Bm7 - E - A (p. 93)",
               page: "Bonus p. 93",
@@ -1150,6 +1153,7 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "w10-p93-3",
+              keySignature: "G",
               session: 10,
               title: "Finger Pattern #2 Ex. 3: 3/4 Waltz G - Em - Am7 - D7 - G (p. 93)",
               page: "Bonus p. 93",
@@ -1198,6 +1202,7 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "w10-p94-2",
+              keySignature: "A",
               session: 10,
               title: "Finger Pattern #3 Ex. 2: A - D - Bm7 - Esus - E - A (p. 94)",
               page: "Bonus p. 94",
@@ -1217,6 +1222,7 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "w10-p94-3",
+              keySignature: "G",
               session: 10,
               title: "Finger Pattern #3 Ex. 3: G - B7 - Em - C - G (p. 94)",
               page: "Bonus p. 94",
@@ -1242,6 +1248,7 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
           exercises: [
             buildExerciseFromCurriculum({
               id: "w10-dm-etude",
+              keySignature: "Dm",
               session: 10,
               title: "Etude: Dm Etude (p. 95)",
               page: "Bonus p. 95",
@@ -1269,6 +1276,7 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "w10-intro",
+              keySignature: "D",
               session: 10,
               title: "Piece: Session 10 Intro (p. 96)",
               page: "Bonus p. 96",

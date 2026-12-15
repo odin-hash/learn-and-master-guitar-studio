@@ -198,6 +198,7 @@ export function getLessonSessions16to20(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "l16-little-rocky",
+              keySignature: "D",
               session: 16,
               title: "Song: A Little Bit Rocky",
               page: "p. 88",
@@ -263,6 +264,7 @@ export function getLessonSessions16to20(buildExerciseFromCurriculum) {
           exercises: [
             buildExerciseFromCurriculum({
               id: "l17-3nps-all",
+              keySignature: "F",
               session: 17,
               title: "Triplet Scale Practice (F Major Forms 1-7)",
               page: "p. 91",
@@ -495,6 +497,7 @@ export function getLessonSessions16to20(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "l18-jazz-blues",
+              keySignature: "F",
               session: 18,
               title: "Song: Jazz Blues (In F)",
               page: "p. 97",
@@ -667,6 +670,7 @@ export function getLessonSessions16to20(buildExerciseFromCurriculum) {
           exercises: [
             buildExerciseFromCurriculum({
               id: "l20-chord-1",
+              keySignature: "G",
               session: 20,
               title: "Chord Exercise 1 (Walking Slash-Bass in G)",
               page: "p. 104",
@@ -732,6 +736,7 @@ export function getLessonSessions16to20(buildExerciseFromCurriculum) {
             }),
             buildExerciseFromCurriculum({
               id: "l20-funky-groove",
+              keySignature: "Eb",
               session: 20,
               title: "Song: Funky Groove (In Eb)",
               page: "p. 105",
