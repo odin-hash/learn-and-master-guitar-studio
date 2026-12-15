@@ -2059,6 +2059,10 @@ button.acc-topic-btn.is-active-topic {
   overflow: visible !important;
 }
 
+.vf-system-svg.is-wide-scroll {
+  max-width: none !important;
+}
+
 /* Crisp #FFFEFC paper halo behind TAB numbers so string lines break cleanly */
 .vf-system-svg .vf-tabnote rect {
   fill: var(--bg-book-page, #FFFEFC) !important;

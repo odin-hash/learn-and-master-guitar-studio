@@ -1054,7 +1054,7 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
                 { chord: "Am7", notes: "A2/q@5:0, G3/q@3:0, C4/q@2:1, E4/q@1:0" },
                 { chord: "Dm7", notes: "D3/q@4:0, A3/q@3:2, C4/q@2:1, F4/q@1:1" },
                 { chord: "G7", notes: "G2/q@6:3, G3/q@3:0, B3/q@2:0, F4/q@1:1" },
-                { chord: "C", notes: "CHORD:C/w@all!C" }
+                { chord: "C", notes: "CHORD:C/w@5:3+4:2+3:0+2:1+1:0!C" }
               ]
             }),
             buildExerciseFromCurriculum({
@@ -1073,7 +1073,7 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
                 { chord: "D", notes: "D3/8@4:0, A3/8@3:2, D4/8@2:3, F#4/8@1:2, D3/8@4:0, A3/8@3:2, D4/8@2:3, F#4/8@1:2" },
                 { chord: "C", notes: "C3/8@5:3, G3/8@3:0, C4/8@2:1, E4/8@1:0, C3/8@5:3, G3/8@3:0, C4/8@2:1, E4/8@1:0" },
                 { chord: "B7", notes: "B2/8@5:2, A3/8@3:2, D#4/8@2:4, F#4/8@1:2, B2/8@5:2, A3/8@3:2, D#4/8@2:4, F#4/8@1:2" },
-                { chord: "Em", notes: "CHORD:Em/w@all!Em" }
+                { chord: "Em", notes: "CHORD:Em/w@6:0+3:0+2:0+1:0!Em" }
               ]
             }),
             buildExerciseFromCurriculum({
@@ -1096,7 +1096,7 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
                 { chord: "Ab", notes: "Ab2/16@6:4, C4/16@3:5, Eb4/16@2:4, Ab4/16@1:4, CHORD:Ab/q@all!Ab, CHORD:Ab/q@all!Ab, CHORD:Ab/q@all!Ab" },
                 { chord: "Gsus", notes: "G2/16@6:3, C4/16@3:5, D4/16@2:3, G4/16@1:3, CHORD:Gsus/q@all!Gsus, CHORD:Gsus/q@all!Gsus, CHORD:Gsus/q@all!Gsus" },
                 { chord: "G", notes: "G2/16@6:3, B3/16@3:4, D4/16@2:3, G4/16@1:3, CHORD:G/q@all!G, CHORD:G/q@all!G, CHORD:G/q@all!G" },
-                { chord: "Cm7", notes: "CHORD:Cm7/w@all!Cm7" }
+                { chord: "Cm7", notes: "CHORD:Cm7/w@5:3+3:3+2:4+1:3!Cm7" }
               ]
             })
           ]
@@ -1125,7 +1125,7 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
                 { chord: "D7", notes: "D3/q@4:0, F#4/q@1:2, C4/q@2:1, A3/q@3:2" },
                 { chord: "G7", notes: "G2/q@6:3, F4/q@1:1, B3/q@2:0, G3/q@3:0" },
                 { chord: "G7", notes: "G2/q@6:3, F4/q@1:1, B3/q@2:0, G3/q@3:0" },
-                { chord: "C", notes: "CHORD:C/w@all!C" }
+                { chord: "C", notes: "CHORD:C/w@5:3+3:0+2:1+1:0!C" }
               ]
             }),
             buildExerciseFromCurriculum({
@@ -1164,7 +1164,7 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
                 { chord: "Em", notes: "E2/8@6:0, E3/8@4:2, G3/8@3:0, B3/8@2:0, G3/8@3:0, E3/8@4:2" },
                 { chord: "Am7", notes: "A2/8@5:0, E3/8@4:2, G3/8@3:0, C4/8@2:1, G3/8@3:0, E3/8@4:2" },
                 { chord: "D7", notes: "D3/8@4:0, A3/8@3:2, C4/8@2:1, F#4/8@1:2, C4/8@2:1, A3/8@3:2" },
-                { chord: "G", notes: "CHORD:G/h.@all!G" }
+                { chord: "G", notes: "CHORD:G/h.@6:3+3:0+2:0+1:3!G" }
               ]
             })
           ]
@@ -1193,7 +1193,7 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
                 { chord: "Dm", notes: "D3/q@4:0, D4/q@2:3, A3/q@3:2, F4/q@1:1" },
                 { chord: "G", notes: "G2/q@6:3, B3/q@2:0, G3/q@3:0, G4/q@1:3" },
                 { chord: "G", notes: "G2/q@6:3, B3/q@2:0, G3/q@3:0, G4/q@1:3" },
-                { chord: "C", notes: "CHORD:C/w@all!C" }
+                { chord: "C", notes: "CHORD:C/w@5:3+3:0+2:1+1:0!C" }
               ]
             }),
             buildExerciseFromCurriculum({
@@ -1231,7 +1231,7 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
                 { chord: "B7", notes: "B2/8@5:2, B3/8@2:0, A3/8@3:2, F#4/8@1:2, B2/8@5:2, B3/8@2:0, A3/8@3:2, F#4/8@1:2" },
                 { chord: "Em", notes: "E2/8@6:0, B3/8@2:0, G3/8@3:0, E4/8@1:0, E2/8@6:0, B3/8@2:0, G3/8@3:0, E4/8@1:0" },
                 { chord: "C", notes: "C3/8@5:3, G3/8@3:0, E3/8@4:2, C4/8@2:1, C3/8@5:3, G3/8@3:0, E3/8@4:2, C4/8@2:1" },
-                { chord: "G", notes: "CHORD:G/w@all!G" }
+                { chord: "G", notes: "CHORD:G/w@6:3+3:0+2:0+1:3!G" }
               ]
             })
           ]
@@ -1256,15 +1256,15 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
                 { chord: "Dm", notes: "C3/8@5:3, A3/8@3:2, D4/8@2:3, F4/8@1:1, C3/8@5:3, A3/8@3:2, D4/8@2:3, F4/8@1:1" },
                 { chord: "Dm", notes: "B2/8@5:2, A3/8@3:2, D4/8@2:3, F4/8@1:1, B2/8@5:2, A3/8@3:2, D4/8@2:3, E4/8@1:0" },
                 { chord: "Dm", notes: "Bb2/8@5:1, A3/8@3:2, D4/8@2:3, E4/8@1:0, Bb2/8@5:1, A3/8@3:2, D4/8@2:3, E4/8@1:0" },
-                { chord: "Dm", notes: "D3/8@4:0, A3/8@3:2, D4/8@2:3, E4/8@1:0, D3/8@4:0, A3/8@3:2, D4/8@2:3, E4/8@1:0" },
+                { chord: "Dm", notes: "A2/8@5:0, A3/8@3:2, D4/8@2:3, E4/8@1:0, A2/8@5:0, A3/8@3:2, D4/8@2:3, E4/8@1:0" },
                 { chord: "Dm", notes: "Bb2/8@5:1, A3/8@3:2, D4/8@2:3, E4/8@1:0, Bb2/8@5:1, A3/8@3:2, D4/8@2:3, E4/8@1:0" },
                 { chord: "Dm", notes: "B2/8@5:2, A3/8@3:2, D4/8@2:3, E4/8@1:0, B2/8@5:2, A3/8@3:2, D4/8@2:3, E4/8@1:0" },
                 { chord: "Dm", notes: "Bb2/8@5:1, A3/8@3:2, D4/8@2:3, E4/8@1:0, Bb2/8@5:1, A3/8@3:2, D4/8@2:3, E4/8@1:0" },
-                { chord: "Dm", notes: "D3/8@4:0, A3/8@3:2, D4/8@2:3, E4/8@1:0, D3/8@4:0, A3/8@3:2, D4/8@2:3, E4/8@1:0" },
+                { chord: "Dm", notes: "A2/8@5:0, A3/8@3:2, D4/8@2:3, E4/8@1:0, A2/8@5:0, A3/8@3:2, D4/8@2:3, E4/8@1:0" },
                 { chord: "A7", notes: "A2/8@5:0, G3/8@3:0, C#4/8@2:2, E4/8@1:0, A2/8@5:0, G3/8@3:0, C#4/8@2:2, E4/8@1:0" },
                 { chord: "Dm", notes: "D3/8@4:0, A3/8@3:2, D4/8@2:3, E4/8@1:0, F4/8@1:1, E4/8@1:0, D4/8@2:3, A3/8@3:2" },
-                { chord: "Dm", notes: "D3/8@4:0, C3/8@5:3, B2/8@5:2, A2/8~@5:0, ~A2/h@5:0" },
-                { chord: "Dm", notes: "D5/w@1:10" }
+                { chord: "Dm", notes: "G3/8@3:0, F3/8@4:3, E3/8@4:2, A2/8~@5:0, ~A2/h@5:0" },
+                { chord: "Dm", notes: "CHORD:Dm/w@4:0+3:10+2:10+1:10!Dm" }
               ]
             }),
             buildExerciseFromCurriculum({
@@ -1280,16 +1280,16 @@ export function getWorkshopSessions7to10(buildExerciseFromCurriculum) {
               directions: "Bonus Book p. 96: Steve Krenz's Session 10 acoustic fingerstyle intro (first & second endings).",
               measures: [
                 { chord: "D2", notes: "D3/8@4:0, A3/8@3:2, D4/8@2:3, E4/8@1:0!D, F#4/8@1:2, G4/16t@1:3, F#4/16t@1:2, E4/16t@1:0, D4/8@2:3, E4/8~@1:0" },
-                { chord: "D2/C#", notes: "C#3/8@5:4, A3/8@3:2, D4/8@2:3, E4/8@1:0, A3/8@3:2, D4/8@2:3, C#3/8@5:4, A2/8@5:0" },
-                { chord: "Bm7", notes: "B2/8@5:2, A3/8@3:2, D4/8@2:3, E4/8@1:0, E4/16@1:0, F#4/16@1:2, E4/8@1:0, D4/8@2:3, E4/8~@1:0" },
-                { chord: "G2", notes: "G2/8@6:3, D3/8@4:0, G3/16@3:0, A3/16@3:2, B3/8@2:0, G2/8@6:3, A3/8@3:2, D3/8@4:0, B2/8@5:2" },
-                { chord: "Em9", notes: "E2/8@6:0, E3/16@4:2, F#3/16@4:4, G3/8@3:0, B3/8@2:0, G4/8@1:3, G3/8@3:0, F#3/8@4:4, G4/8~@1:3" },
+                { chord: "D2/C#", notes: "C#3/8@5:4, A3/8@3:2, D4/8@2:3, E4/8@1:0, C#3/8@5:4, D4/8@2:3, A3/8@3:2, A2/8@5:0" },
+                { chord: "Bm7", notes: "B2/8@5:2, A3/8@3:2, D4/8@2:3, E4/8@1:0, E4/8@1:0, F#4/16@1:2, E4/16@1:0, D4/8@2:3, E4/8~@1:0" },
+                { chord: "G2", notes: "G2/8@6:3, D3/8@4:0, G3/16@3:0, A3/16@3:2, E4/8@1:0, G2/8@6:3, A3/8@3:2, D3/8@4:0, F#2/8@6:2" },
+                { chord: "Em9", notes: "E2/8@6:0, E3/16@4:2, F#3/16@4:4, G3/8@3:0, E4/8@1:0, G4/8@1:3, G3/8@3:0, F#3/8@4:4, G4/8~@1:3" },
                 { chord: "Em9/A", notes: "A2/8@5:0, F#3/8@4:4, G3/8@3:0, D4/8@2:3, A2/q@5:0, C#4/8@2:2, E4/8@1:0!D" },
                 { chord: "D", notes: "F#4/8@1:2, D4/8@2:3, A3/8@3:2, D3/8@4:0, A3/8@3:2, D4/8@2:3, F#4/8@1:2, F#4/8@1:2!Dsus" },
                 { chord: "Dsus", notes: "G4/8@1:3, F#4/16t@1:2, G4/16t@1:3, F#4/16t@1:2, E4/8@1:0!D2, D4/8@2:3, A3/8@3:2, D3/8@4:0, A3/8@3:2, D4/8@2:3" },
-                { chord: "Em9/A", notes: "A2/8@5:0, F#3/8@4:4, B3/8@2:0, D4/8@2:3, A2/8@5:0, B3/8@2:0, F#3/8@4:4, A2/8@5:0!D" },
+                { chord: "Em9/A", notes: "A2/8@5:0, F#3/8@4:4, G3/8@3:0, D4/8@2:3, A2/8@5:0, G3/8@3:0, F#3/8@4:4, A2/8@5:0!D" },
                 { chord: "D", notes: "D3/8@4:0, A3/8@3:2, D4/8@2:3, E4/8@1:0, F#4/8@1:2, G4/16t@1:3, F#4/16t@1:2, E4/16t@1:0, D4/8@2:3, A3/8@3:2!D2" },
-                { chord: "D2", notes: "CHORD:D2/8@all!D2, F#4/8~@1:2!D, ~F#4/h.@1:2!D" }
+                { chord: "D2", notes: "CHORD:D2/8@4:0+3:2+2:3+1:0!D2, F#4/8~@1:2!D, ~F#4/h.@1:2!D" }
               ]
             })
           ]

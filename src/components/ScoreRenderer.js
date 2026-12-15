@@ -535,23 +535,57 @@ export class ScoreRenderer {
     const baseScale = availW < 540 ? 0.86 : 0.82;
     const mps = this._getMeasuresPerSystem(availW);
     const leftGutter = showTreble && showTab ? 18 : 6;
-    const clefExtra = showTreble ? 78 : 54;
-    const maxEvents = this.measures.reduce((mx, m) => Math.max(mx, (m.events || []).length), 1);
-    const minPerBar = maxEvents >= 8 ? 144 : (maxEvents >= 6 ? 130 : (maxEvents >= 4 ? 116 : 96));
-    const minLogicalW = leftGutter + clefExtra + mps * minPerBar + 16;
-    const logicalW = Math.max(Math.floor(availW / baseScale), minLogicalW);
+    const rightMargin = availW < 540 ? 18 : 16;
+    const clefExtra = showTreble ? 86 : 58;
+
+    const getMeasureReqWidth = (m, mIdx) => {
+      const evs = m.events || [];
+      const evCount = Math.max(1, evs.length);
+      let accCount = 0;
+      let dotCount = 0;
+      let bigFretCount = 0;
+      let hasTuplet = false;
+      evs.forEach(ev => {
+        if (Array.isArray(ev.vexAccidentals)) {
+          accCount += ev.vexAccidentals.filter(Boolean).length;
+        } else if (ev.accidental || (ev.note && /[#b]/.test(ev.note))) {
+          accCount += 1;
+        }
+        if (ev.isDotted) dotCount += 1;
+        if (ev.tuplet) hasTuplet = true;
+        if ((ev.fret >= 10) || (Array.isArray(ev.positions) && ev.positions.some(p => Number(p.fret) >= 10))) {
+          bigFretCount += 1;
+        }
+      });
+      const perEv = evCount >= 12 ? 21 : (evCount >= 8 ? 20 : 19);
+      const timeSigExtra = mIdx === 0 ? 18 : 0;
+      return Math.max(
+        90,
+        40 + timeSigExtra + evCount * perEv + accCount * 15 + dotCount * 8 + bigFretCount * 5 + (hasTuplet ? 10 : 0)
+      );
+    };
+
+    const measureReqWidths = this.measures.map((m, idx) => getMeasureReqWidth(m, idx));
+    const systems = [];
+    let maxSysMinLogicalW = 0;
+    for (let i = 0; i < totalMeasures; i += mps) {
+      const items = this.measures.slice(i, i + mps);
+      const reqSum = items.reduce((s, _, k) => s + measureReqWidths[i + k], 0);
+      const countInRow = items.length;
+      const barGridCols = countInRow === 1 && totalMeasures > 1 ? Math.min(2, mps) : countInRow;
+      const scaledReq = countInRow < barGridCols ? Math.ceil(reqSum * (barGridCols / countInRow)) : reqSum;
+      maxSysMinLogicalW = Math.max(maxSysMinLogicalW, leftGutter + clefExtra + scaledReq + rightMargin);
+      systems.push({ startIdx: i, items, reqWidths: measureReqWidths.slice(i, i + mps), reqSum });
+    }
+
+    const logicalW = Math.max(Math.floor(availW / baseScale), maxSysMinLogicalW);
 
     const naturalScale = availW / logicalW;
-    const minReadableScale = 0.65;
+    const minReadableScale = 0.58;
     const SCALE = Math.max(naturalScale, minReadableScale);
     this._activeScale = SCALE;
 
     const renderedW = Math.max(availW, Math.ceil(logicalW * SCALE));
-
-    const systems = [];
-    for (let i = 0; i < totalMeasures; i += mps) {
-      systems.push({ startIdx: i, items: this.measures.slice(i, i + mps) });
-    }
 
     const SVG_NS = "http://www.w3.org/2000/svg";
     const sheetWrap = document.createElement("div");
@@ -611,10 +645,12 @@ export class ScoreRenderer {
         svgEl.removeAttribute("width");
         svgEl.style.removeProperty("height");
         svgEl.style.removeProperty("max-height");
-        if (renderedW > availW) {
-          svgEl.style.width = `${renderedW}px`;
+        if (renderedW > availW + 2) {
+          svgEl.classList.add("is-wide-scroll");
+          svgEl.style.setProperty("width", `${renderedW}px`, "important");
           svgEl.style.minWidth = `${renderedW}px`;
         } else {
+          svgEl.classList.remove("is-wide-scroll");
           svgEl.style.width = "100%";
           svgEl.style.minWidth = "";
         }
@@ -657,12 +693,18 @@ export class ScoreRenderer {
         });
       };
 
-      const rightMargin = availW < 540 ? 14 : 6;
       const usableW = logicalW - leftGutter - rightMargin;
       const countInRow = sys.items.length;
       const barGridCols = countInRow === 1 && totalMeasures > 1 ? Math.min(2, mps) : countInRow;
       const remainingW = usableW - clefExtra;
-      const baseMeasureW = Math.floor(remainingW / barGridCols);
+      const targetContentW = countInRow < barGridCols
+        ? Math.max(sys.reqSum, Math.floor(remainingW * (countInRow / barGridCols)))
+        : remainingW;
+      const barContentWidths = sys.reqWidths.map(rw => Math.floor((targetContentW * rw) / Math.max(1, sys.reqSum)));
+      const allocDiff = targetContentW - barContentWidths.reduce((a, b) => a + b, 0);
+      if (barContentWidths.length > 0 && allocDiff !== 0) {
+        barContentWidths[barContentWidths.length - 1] += allocDiff;
+      }
 
       if (isTabBlurred && svgEl) {
         const hoverZone = document.createElementNS(SVG_NS, "rect");
@@ -682,7 +724,8 @@ export class ScoreRenderer {
         const mIdx = sys.startIdx + mInSysIdx;
         const isFirstInSys = mInSysIdx === 0;
         const isLastOfPiece = mIdx === totalMeasures - 1;
-        const mWidth = isFirstInSys ? (baseMeasureW + clefExtra) : baseMeasureW;
+        const contentW = barContentWidths[mInSysIdx] || Math.floor(remainingW / barGridCols);
+        const mWidth = isFirstInSys ? (contentW + clefExtra) : contentW;
         const tsStr = m.timeSignature || this.timeSignature || "4/4";
         const events = m.events || [];
         const beatLookup = this._buildBeatIndexLookup(mIdx);
@@ -808,7 +851,11 @@ export class ScoreRenderer {
                 keys = safeDur === "w" ? ["d/5"] : ["b/4"];
                 alignCenter = events.length === 1 && safeDur === "w";
               } else if (ev.isChord) {
-                keys = (safeDur === "w" || safeDur === "h") ? ["b/4"] : ["b/4/s"];
+                if (Array.isArray(ev.vexKeys) && ev.vexKeys.length > 0) {
+                  keys = ev.vexKeys;
+                } else {
+                  keys = (safeDur === "w" || safeDur === "h") ? ["b/4"] : ["b/4/s"];
+                }
               }
 
               sn = new VF.StaveNote({
@@ -822,7 +869,13 @@ export class ScoreRenderer {
               if (ev.isDotted) {
                 VF.Dot.buildAndAttach([sn], { all: true });
               }
-              if (derivedAcc && derivedAcc !== "n" && !ev.isRest) {
+              if (ev.isChord && Array.isArray(ev.vexAccidentals)) {
+                ev.vexAccidentals.forEach((cAcc, kIdx) => {
+                  if (cAcc && cAcc !== "n") {
+                    sn.addModifier(new VF.Accidental(cAcc), kIdx);
+                  }
+                });
+              } else if (derivedAcc && derivedAcc !== "n" && !ev.isRest) {
                 sn.addModifier(new VF.Accidental(derivedAcc), 0);
               }
               if (ev.isRest) {
@@ -897,7 +950,7 @@ export class ScoreRenderer {
 
             if (voices.length > 0) {
               const noteStartX = showTreble ? stave.getNoteStartX() : tabStave.getNoteStartX();
-              const noteEndX = curX + mWidth - (isLastOfPiece ? 18 : 10);
+              const noteEndX = curX + mWidth - (isLastOfPiece ? 22 : 16);
               const formatWidth = Math.max(40, noteEndX - noteStartX);
 
               new VF.Formatter().joinVoices(voices).format(voices, formatWidth);

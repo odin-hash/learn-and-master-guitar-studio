@@ -1328,17 +1328,27 @@ export function parseMeasureNotation(input, options = {}) {
       work = work.replace(chordMatch[0], "").trim();
     }
 
-    // Parse optional string:fret[:finger] "@1:0" or "@6:5:1" or "@5-1" or "@all"
+    // Parse optional explicit multi-string chord "@6:0+3:0+2:0+1:0" or single "@1:0" / "@6:5:1" / "@5-1" / "@all"
     let stringVal = null;
     let fretVal = null;
     let fingerOverride = null;
-    const locMatch = work.match(/@([0-9]+-[0-9]+|all|[0-9]+)(?::([0-9]+))?(?::([0-9]+))?/i);
-    if (locMatch) {
-      const sRaw = locMatch[1].toLowerCase();
-      stringVal = /^\d+$/.test(sRaw) ? parseInt(sRaw, 10) : sRaw;
-      fretVal = locMatch[2] !== undefined ? parseInt(locMatch[2], 10) : null;
-      fingerOverride = locMatch[3] !== undefined ? parseInt(locMatch[3], 10) : null;
-      work = work.replace(locMatch[0], "").trim();
+    let explicitPositions = null;
+    const multiLocMatch = work.match(/@([0-9]+:[0-9]+(?:\+[0-9]+:[0-9]+)+)/);
+    if (multiLocMatch) {
+      explicitPositions = multiLocMatch[1].split("+").map(pair => {
+        const [s, f] = pair.split(":").map(n => parseInt(n, 10));
+        return { str: s, fret: f };
+      });
+      work = work.replace(multiLocMatch[0], "").trim();
+    } else {
+      const locMatch = work.match(/@([0-9]+-[0-9]+|all|[0-9]+)(?::([0-9]+))?(?::([0-9]+))?/i);
+      if (locMatch) {
+        const sRaw = locMatch[1].toLowerCase();
+        stringVal = /^\d+$/.test(sRaw) ? parseInt(sRaw, 10) : sRaw;
+        fretVal = locMatch[2] !== undefined ? parseInt(locMatch[2], 10) : null;
+        fingerOverride = locMatch[3] !== undefined ? parseInt(locMatch[3], 10) : null;
+        work = work.replace(locMatch[0], "").trim();
+      }
     }
 
     if (work.endsWith("~")) {
@@ -1403,7 +1413,31 @@ export function parseMeasureNotation(input, options = {}) {
     if (/^CHORD:/i.test(head)) {
       const chordLabel = inlineChord || head.replace(/^CHORD:/i, "").trim() || defaultChord || "C";
       const keyNorm = normalizeChordLookupKey(chordLabel);
-      const positions = CHORD_POSITIONS[keyNorm] || CHORD_POSITIONS[chordLabel.toUpperCase()] || CHORD_POSITIONS["C"];
+      const positions = explicitPositions || CHORD_POSITIONS[keyNorm] || CHORD_POSITIONS[chordLabel.toUpperCase()] || CHORD_POSITIONS["C"];
+      let vexKey = "b/4";
+      let vexKeys = null;
+      let vexAccidentals = null;
+      if (explicitPositions && explicitPositions.length > 0) {
+        const openMidiMap = { 1: 64, 2: 59, 3: 55, 4: 50, 5: 45, 6: 40 };
+        const sharpN = ["c", "c#", "d", "d#", "e", "f", "f#", "g", "g#", "a", "a#", "b"];
+        const flatN = ["c", "db", "d", "eb", "e", "f", "gb", "g", "ab", "a", "bb", "b"];
+        const blackSet = new Set([1, 3, 6, 8, 10]);
+        const preferFlatChord = /^[A-G]b|^(F|Dm|Gm|Cm|Fm|Bbm|Ebm|Abm)(?:[^#]|$)/i.test(chordLabel.trim());
+        const notesSorted = explicitPositions
+          .map(p => {
+            const midi = (openMidiMap[p.str] || 64) + p.fret;
+            const oct = Math.floor(midi / 12) - 1 + transposeOctave;
+            const pc = ((midi % 12) + 12) % 12;
+            const isBlack = blackSet.has(pc);
+            const acc = isBlack ? (preferFlatChord ? "b" : "#") : null;
+            const rawName = (isBlack && preferFlatChord ? flatN : sharpN)[pc];
+            return { midi, vexKey: `${rawName[0]}${acc || ""}/${oct}`, accidental: acc };
+          })
+          .sort((a, b) => a.midi - b.midi);
+        vexKeys = notesSorted.map(n => n.vexKey);
+        vexAccidentals = notesSorted.map(n => n.accidental);
+        vexKey = vexKeys[0];
+      }
       events.push({
         beat: beatCursor,
         isRest: false,
@@ -1411,7 +1445,9 @@ export function parseMeasureNotation(input, options = {}) {
         type: "play",
         note: chordLabel,
         concertPitch: chordLabel,
-        vexKey: "b/4",
+        vexKey,
+        vexKeys,
+        vexAccidentals,
         accidental: null,
         duration: vexDuration,
         isDotted,
@@ -1419,7 +1455,7 @@ export function parseMeasureNotation(input, options = {}) {
         vexDuration,
         durationBeats,
         symbol,
-        string: stringVal || (keyNorm === "C" ? "5-1" : "all"),
+        string: explicitPositions ? "custom" : (stringVal || (keyNorm === "C" ? "5-1" : "all")),
         fret: null,
         finger: null,
         pick,
