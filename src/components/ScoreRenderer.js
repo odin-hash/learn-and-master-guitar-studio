@@ -43,6 +43,13 @@ export function deriveGuitarNoteFromPosition(strVal, fretVal, preferFlat = false
   };
 }
 
+export function isPreferFlatEvent(ev) {
+  if (!ev) return false;
+  if (ev.preferFlat !== undefined && ev.preferFlat !== null) return Boolean(ev.preferFlat);
+  if (ev.accidental === "b") return true;
+  return /^[A-G]b(?:\d+)?$/i.test(String(ev.concertPitch || ev.note || "").trim());
+}
+
 export class ScoreRenderer {
   constructor(containerElement, onBeatClick = null, onTabPeekToggle = null) {
     this.container = containerElement;
@@ -406,7 +413,7 @@ export class ScoreRenderer {
         let positions = [];
         let isChord = false;
         let noteName = b.note || "";
-        let preferFlat = Boolean(b.preferFlat) || /^[A-G]b\d?$/i.test(String(noteName).trim());
+        let preferFlat = isPreferFlatEvent(b);
 
         if (typeof b.string === "number" && b.fret !== null && b.fret !== undefined) {
           const derived = deriveGuitarNoteFromPosition(b.string, b.fret, preferFlat);
@@ -789,7 +796,7 @@ export class ScoreRenderer {
             let tn = null;
 
             const posDerived = (!ev.isRest && !ev.isChord && typeof ev.string === "number" && ev.fret !== null && ev.fret !== undefined)
-              ? deriveGuitarNoteFromPosition(ev.string, ev.fret, Boolean(ev.preferFlat))
+              ? deriveGuitarNoteFromPosition(ev.string, ev.fret, isPreferFlatEvent(ev))
               : null;
 
             if (showTreble) {
@@ -1050,7 +1057,7 @@ export class ScoreRenderer {
             const textEls = [];
             const noteEls = [];
             const labelSrc = (!ev.isRest && !ev.isChord && typeof ev.string === "number" && ev.fret !== null && ev.fret !== undefined)
-              ? deriveGuitarNoteFromPosition(ev.string, ev.fret, Boolean(ev.preferFlat)).displayName
+              ? deriveGuitarNoteFromPosition(ev.string, ev.fret, isPreferFlatEvent(ev)).displayName
               : (ev.note || "");
             const shortPitch = String(labelSrc).replace(/^High\s+/i, "").replace(/^Low\s+/i, "").trim();
 
