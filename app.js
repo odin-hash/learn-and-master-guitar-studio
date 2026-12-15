@@ -106,7 +106,7 @@ export class GuitarMasterApp {
   }
 
   ensureStorageVersion() {
-    const TARGET_VERSION = "3.0.1";
+    const TARGET_VERSION = "3.0.2";
     try {
       const storedVersion = localStorage.getItem("lmgs_app_version");
       if (storedVersion !== TARGET_VERSION) {
@@ -154,9 +154,10 @@ export class GuitarMasterApp {
           localStorage.removeItem("guitar_checked_goals");
         }
 
-        // Remove incompatible legacy v1 app state object & obsolete keys
+        // Remove incompatible legacy v1/v2 overrides & cached extractions while preserving user progress & UI prefs
         const preservedKeys = new Set([
           "lmgs_app_version",
+          "guitar_master_app_state",
           "guitar_completed_exercises",
           "guitar_checked_goals",
           "lmgs_admin_mode",
@@ -173,7 +174,6 @@ export class GuitarMasterApp {
             localStorage.removeItem(k);
           }
         });
-        localStorage.removeItem("guitar_master_app_state");
         localStorage.setItem("lmgs_app_version", TARGET_VERSION);
       }
     } catch (e) {}
