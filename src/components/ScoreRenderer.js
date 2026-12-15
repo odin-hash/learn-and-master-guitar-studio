@@ -634,12 +634,13 @@ export class ScoreRenderer {
           bigFretCount += 1;
         }
       });
-      const perEv = evCount >= 12 ? 21 : (evCount >= 8 ? 20 : 19);
+      const perEv = evCount >= 12 ? 21 : (evCount >= 8 ? ((accCount === 0 && !hasTuplet) ? 17 : 20) : 18);
       const timeSigExtra = mIdx === 0 ? 18 : 0;
       const repeatExtra = (m.repeatStart ? 14 : 0) + (m.repeatEnd ? 12 : 0);
+      const minBarW = evCount <= 2 ? 68 : 90;
       return Math.max(
-        90,
-        40 + timeSigExtra + repeatExtra + evCount * perEv + accCount * 15 + dotCount * 8 + bigFretCount * 5 + (hasTuplet ? 10 : 0)
+        minBarW,
+        40 + timeSigExtra + repeatExtra + evCount * perEv + accCount * 15 + dotCount * 8 + bigFretCount * 5 + (hasTuplet ? 26 : 0)
       );
     };
 
@@ -677,7 +678,7 @@ export class ScoreRenderer {
     const logicalW = Math.max(Math.floor(availW / baseScale), maxSysMinLogicalW);
 
     const naturalScale = availW / logicalW;
-    const minReadableScale = 0.54;
+    const minReadableScale = (customSizes && customSum === totalMeasures) ? 0.46 : 0.54;
     const SCALE = Math.max(naturalScale, minReadableScale);
     this._activeScale = SCALE;
 
@@ -828,6 +829,7 @@ export class ScoreRenderer {
 
       let curX = leftGutter;
       const voltaRuns = [];
+      let sysLastChordX = -Infinity;
 
       sys.items.forEach((m, mInSysIdx) => {
         const mIdx = sys.startIdx + mInSysIdx;
@@ -918,6 +920,12 @@ export class ScoreRenderer {
           : (showTreble ? stave.getNoteStartX() : tabStave.getNoteStartX()) + 4) + extraBarStartPad;
         if (stave) stave.setNoteStartX(commonNoteStartX);
         if (tabStave) tabStave.setNoteStartX(commonNoteStartX);
+        if (m.volta && isFirstInSys && voltaRuns.length > 0) {
+          const activeVolta = voltaRuns[voltaRuns.length - 1];
+          if (activeVolta.startIdx === mIdx) {
+            activeVolta.startX = Math.max(curX, commonNoteStartX - 14);
+          }
+        }
 
         if (showTreble && showTab) {
           if (isFirstInSys) {
@@ -1152,18 +1160,24 @@ export class ScoreRenderer {
 
             let beams = [];
             let tuplets = [];
+            for (let ti = 0; ti + 2 < beatMeta.length; ) {
+              if (beatMeta[ti].ev.tuplet === 3 && beatMeta[ti + 1].ev.tuplet === 3 && beatMeta[ti + 2].ev.tuplet === 3) {
+                if (showTreble && vfStaveNotes[ti] && vfStaveNotes[ti + 1] && vfStaveNotes[ti + 2]) {
+                  tuplets.push(new VF.Tuplet([vfStaveNotes[ti], vfStaveNotes[ti + 1], vfStaveNotes[ti + 2]], { location: VF.Tuplet.LOCATION_TOP }));
+                }
+                if (showTab && vfTabNotes[ti] && vfTabNotes[ti + 1] && vfTabNotes[ti + 2]) {
+                  new VF.Tuplet([vfTabNotes[ti], vfTabNotes[ti + 1], vfTabNotes[ti + 2]]);
+                }
+                ti += 3;
+              } else {
+                ti++;
+              }
+            }
+
             if (showTreble && vfStaveNotes.length > 0) {
               const stdVoice = new VF.Voice(voiceOpts).setMode(VF.Voice.Mode.SOFT);
               stdVoice.addTickables(vfStaveNotes);
               beams = VF.Beam.generateBeams(vfStaveNotes);
-              for (let ti = 0; ti + 2 < beatMeta.length; ) {
-                if (beatMeta[ti].ev.tuplet === 3 && beatMeta[ti + 1].ev.tuplet === 3 && beatMeta[ti + 2].ev.tuplet === 3) {
-                  tuplets.push(new VF.Tuplet([vfStaveNotes[ti], vfStaveNotes[ti + 1], vfStaveNotes[ti + 2]]));
-                  ti += 3;
-                } else {
-                  ti++;
-                }
-              }
               voices.push(stdVoice);
             }
 
@@ -1325,15 +1339,17 @@ export class ScoreRenderer {
             if (rawChordLabel) lastPrintedChord = rawChordLabel;
             if (chordLabel) {
               const chTextY = this.noteNameMode === "above" ? (aboveNoteY - 13) : (topLineY - 18);
+              const chordRenderX = Math.min(logicalW - 22, Math.max(headX, sysLastChordX + 30));
+              sysLastChordX = chordRenderX;
               const chText = document.createElementNS(SVG_NS, "text");
               chText.setAttribute("class", "vf-chord-label");
-              chText.setAttribute("x", String(headX - 3));
+              chText.setAttribute("x", String(chordRenderX - 3));
               chText.setAttribute("y", String(chTextY));
               chText.textContent = chordLabel;
               overlayLayer.appendChild(chText);
 
               if (showTreble && this.showChordDiagrams) {
-                this._drawChordDiagramSvg(SVG_NS, overlayLayer, headX + 4, chTextY - 11, chordLabel);
+                this._drawChordDiagramSvg(SVG_NS, overlayLayer, chordRenderX + 4, chTextY - 11, chordLabel);
               }
             }
 
