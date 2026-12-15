@@ -611,8 +611,8 @@ export function getLessonSessions11to15(buildExerciseFromCurriculum) {
               measures: [
                 { notes: "R/8, C3/8@5:3, E3/8@5:7, G3/8@4:5, A3/8@4:7, C4/8@3:5, E4/8@3:9, G4/8@2:8" },
                 { notes: "A4/8@2:10, C5/8@1:8~, ~C5/q@1:8, R/q., C5/8@1:8" },
-                { notes: "A4/8@2:10, G4/8@2:8, E4/8@3:7, D4/8@3:5, C4/8@4:7, A3/8@4:5, G3/8@5:5, E3/8@5:3" },
-                { notes: "C3/q@5:3~, ~C3/h.@5:3" }
+                { notes: "A4/8@2:10, G4/8@2:8, D4/8@3:7, C4/8@3:5, A3/8@4:7, G3/8@4:5, D3/8@5:5, C3/8~@5:3" },
+                { notes: "~C3/w@5:3" }
               ]
             }),
             buildExerciseFromCurriculum({
@@ -627,8 +627,8 @@ export function getLessonSessions11to15(buildExerciseFromCurriculum) {
               measures: [
                 { notes: "F2/8@6:1, A2/8@6:5, C3/8@5:3, D3/8@5:5, F3/8@4:3, A3/8@4:7, C4/8@3:5, D4/8@3:7" },
                 { notes: "F4/8@2:6, A4/8@2:10, C5/8@1:8~, ~C5/q@1:8, R/q, C5/8@1:8" },
-                { notes: "A4/8@2:8, G4/8@2:6, F4/8@3:7, D4/8@3:5, C4/8@4:5, A3/8@4:3, G3/8@5:5, F3/8@5:3" },
-                { notes: "D3/8@6:3, C3/8@6:1, F2/h.@6:1" }
+                { notes: "G4/8@2:8, F4/8@2:6, D4/8@3:7, C4/8@3:5, G3/8@4:5, F3/8@4:3, D3/8@5:5, C3/8@5:3" },
+                { notes: "G2/8@6:3, F2/8~@6:1, ~F2/h.@6:1" }
               ]
             }),
             buildExerciseFromCurriculum({
@@ -642,7 +642,7 @@ export function getLessonSessions11to15(buildExerciseFromCurriculum) {
               directions: "Practice whole-step bends in pitch using your 3rd finger reinforced by your 1st and 2nd fingers.",
               measures: [
                 { notes: "C4/8@3:5, D4/8@3:7, E4/8@3:9, F4/8@2:6, G4/8@2:8, A4/8@2:10, B4/8@1:7, C5/8@1:8" },
-                { notes: "D5/8@1:10, E5/8@1:12, D5/8@1:10, C5/8@1:8, B4/8@2:6, G4/8@3:7, A4/8@3:7, F4/8@3:5" }
+                { notes: "D5/8@1:10, E5/8@1:12, D5/8@1:10, C5/8@1:8, F4/8@2:6, D4/8@3:7, Eb4/8@3:8, C4/8@3:5" }
               ]
             }),
             buildExerciseFromCurriculum({
@@ -868,7 +868,7 @@ export function getLessonSessions11to15(buildExerciseFromCurriculum) {
               measures: [
                 { chord: "G", notes: "B4/8@2:12, D5/8@1:10, B4/8@2:12, A4/8@2:10, G4/8@2:8, E4/8@3:9, D4/q@4:12" },
                 { chord: "G", notes: "D5/8@2:15, D5/8@2:15, D5/8@2:15, D5/8@2:15, C5/8@2:13, B4/q.@2:12" },
-                { chord: "G", notes: "R/8, B5/8@1:19, A5/h@2:18, A5/q@2:18" }
+                { chord: "G", notes: "R/8, B5/8@1:19, F5/q@2:18, F#5/q@2:19, F5/q@2:18" }
               ]
             }),
             buildExerciseFromCurriculum({

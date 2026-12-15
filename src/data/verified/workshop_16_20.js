@@ -296,8 +296,8 @@ export function getWorkshopSessions16to20(buildExerciseFromCurriculum) {
               chordsUsed: ["Dm7", "G13", "F/G", "Cmaj7", "C6"],
               directions: "Bonus Book p. 148 #1: Harmonize the ii-V-I jazz melody using 5th-fret and 3rd-fret chord melody voicings.",
               measures: [
-                { chord: "Dm7", notes: "C5/q@1:8!Dm7, A4/q@1:5!Dm7, G4/8@2:8, F4/8@2:6, E4/8@3:5!G13, E4/8~@3:5" },
-                { chord: "F/G", notes: "~E4/q.@3:5!F/G, D4/8@2:3, G4/8@1:3!Cmaj7, A4/8@1:5, C5/8@1:8, G4/8@1:3!C6" }
+                { chord: "Dm7", notes: "C5/q@1:8!Dm7, A4/q@1:5!Dm7, G4/8@2:8, F4/8@2:6, E4/8@2:5!G13, E4/8~@2:5" },
+                { chord: "F/G", notes: "~E4/q.@2:5!F/G, D4/8@2:3, G4/8@1:3!Cmaj7, A4/8@1:5, C5/8@1:8, G4/8@1:3!C6" }
               ]
             }),
             buildExerciseFromCurriculum({

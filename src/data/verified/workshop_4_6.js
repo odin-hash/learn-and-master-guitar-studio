@@ -213,8 +213,8 @@ export function getWorkshopSessions4to6(buildExerciseFromCurriculum) {
               measures: [
                 "C3/8@5:3, B2/8@5:2, C3/8@5:3, B2/8@5:2, R/q, A2/q@5:0",
                 "C3/8@5:3, B2/8@5:2, C3/8@5:3, B2/8@5:2, R/8, A2/8@5:0, A2/q@5:0",
-                "A2/8@5:0, B2/8@5:2, A2/8@5:0, B2/8@5:2, R/q, A2/q@5:0",
-                "A2/8@5:0, B2/8@5:2, A2/8@5:0, B2/8@5:2, R/8, A2/8@5:0, A2/q@5:0"
+                "A2/8@5:0, C3/8@5:3, A2/8@5:0, C3/8@5:3, R/q, A2/q@5:0",
+                "A2/8@5:0, C3/8@5:3, A2/8@5:0, C3/8@5:3, R/8, A2/8@5:0, A2/q@5:0"
               ]
             }),
             buildExerciseFromCurriculum({
@@ -232,8 +232,8 @@ export function getWorkshopSessions4to6(buildExerciseFromCurriculum) {
               measures: [
                 "A2/8@5:0, C3/8@5:3, E3/q@4:2, A3/8@3:2, C4/8@2:1, E4/q@1:0",
                 "B2/8@5:2, D3/8@4:0, F3/q@4:3, B3/8@2:0, D4/8@2:3, F4/q@1:1",
-                "C3/8@5:3, A3/8@3:2, C3/q@5:3, E3/8@4:2, C4/8@2:1, E3/q@4:2",
-                "A2/8@5:0, E3/8@4:2, A3/8@3:2, C4/8@2:1, A3/8@3:2, E3/8@4:2, A2/q@5:0"
+                "B2/8@5:2, G3/8@3:0, B2/q@5:2, D3/8@4:0, B3/8@2:0, D3/q@4:0",
+                "A2/8@5:0, E3/8@4:2, A3/8@3:2, E4/8@1:0, C4/8@2:1, E3/8@4:2, A2/q@5:0"
               ]
             }),
             buildExerciseFromCurriculum({
@@ -251,8 +251,8 @@ export function getWorkshopSessions4to6(buildExerciseFromCurriculum) {
               measures: [
                 "A2/q@5:0, R/q, B2/8@5:2, C3/8@5:3, R/8, B2/8@5:2",
                 "A2/q@5:0, R/q, B2/8@5:2, C3/8@5:3, R/8, D3/8@4:0",
-                "E3/q@4:2, R/q, B3/8@2:0, E4/8@1:0, R/8, D4/8@2:3",
-                "E3/q@4:2, R/q, B3/8@2:0, D4/8@2:3, R/8, G3/8@3:0",
+                "G3/q@3:0, R/q, D4/8@2:3, G4/8@1:3, R/8, E4/8@1:0",
+                "G3/q@3:0, R/q, D4/8@2:3, G4/8@1:3, R/8, G3/8@3:0",
                 "A2/q@5:0, R/q, R/q, A2/q@5:0"
               ]
             }),
@@ -269,10 +269,10 @@ export function getWorkshopSessions4to6(buildExerciseFromCurriculum) {
               goalBpm: 88,
               concepts: ["2/4 Time", "String Crossings"],
               measures: [
-                "A2/8@5:0, B2/8@5:2, E3/8@4:2, A3/8@3:2",
-                "B3/8@2:0, G3/8@3:0, E3/8@4:2, C3/8@5:3",
-                "B2/8@5:2, D3/8@4:0, G3/8@3:0, B3/8@2:0",
-                "C4/8@2:1, A3/8@3:2, E3/8@4:2, B2/8@5:2"
+                "C3/8@5:3, E3/8@4:2, G3/8@3:0, C4/8@2:1",
+                "B3/8@2:0, G3/8@3:0, D3/8@4:0, C3/8@5:3",
+                "D3/8@4:0, F3/8@4:3, A3/8@3:2, D4/8@2:3",
+                "A3/8@3:2, G3/8@3:0, F3/8@4:3, B2/8@5:2"
               ]
             }),
             buildExerciseFromCurriculum({
@@ -288,10 +288,10 @@ export function getWorkshopSessions4to6(buildExerciseFromCurriculum) {
               goalBpm: 88,
               concepts: ["3/4 Meter", "Dotted Quarter + Eighth", "String Skips"],
               measures: [
-                "A2/q.@5:0, E3/8@4:2, A3/q@3:2",
-                "B2/q.@5:2, G3/8@3:0, B3/q@2:0",
-                "C3/q.@5:3, A3/8@3:2, D4/q@2:3",
-                "A2/q.@5:0, E3/8@4:2, A3/q@3:2"
+                "A2/q.@5:0, G3/8@3:0, B3/q@2:0",
+                "C3/q.@5:3, B3/8@2:0, D4/q@2:3",
+                "D3/q.@4:0, C4/8@2:1, E4/q@1:0",
+                "A2/q.@5:0, G3/8@3:0, B3/q@2:0"
               ]
             })
           ]
@@ -338,7 +338,7 @@ export function getWorkshopSessions4to6(buildExerciseFromCurriculum) {
                 "F2/8@6:1, G2/8@6:3, F2/8@6:1, G2/8@6:3, E2/q@6:0, R/q",
                 "E2/8@6:0, F2/8@6:1, G2/q@6:3, R/8, G2/8@6:3, R/8, G2/8@6:3",
                 "R/q, G2/8@6:3, G2/8@6:3, R/8, G2/8@6:3, R/8, F2/8@6:1",
-                "R/q, E2/8@6:0, E2/8@6:0, R/8, E2/8@6:0, E2/q@6:0"
+                "R/q, E2/8@6:0, E2/8@6:0, R/8, E2/8@6:0, R/8, E2/8@6:0"
               ]
             }),
             buildExerciseFromCurriculum({
@@ -360,7 +360,7 @@ export function getWorkshopSessions4to6(buildExerciseFromCurriculum) {
                 "D3/q@4:0, D4/q@2:3, E3/q@4:2, E4/q@1:0",
                 "F3/q@4:3, F4/q@1:1, G3/q@3:0, G4/q@1:3",
                 "F4/q@1:1, D4/q@2:3, B3/q@2:0, G3/q@3:0",
-                "R/q, G2/q@6:3, R/q, G2/q@6:3"
+                "R/q, C3/q@5:3, R/q, C3/q@5:3"
               ]
             }),
             buildExerciseFromCurriculum({
@@ -404,7 +404,7 @@ export function getWorkshopSessions4to6(buildExerciseFromCurriculum) {
                 "E2/q.@6:0, F2/8@6:1, E2/8@6:0, E2/8@6:0, R/q",
                 "F2/q.@6:1, G2/8@6:3, F2/8@6:1, F2/8@6:1, R/q",
                 "G2/q.@6:3, A2/8@5:0, G2/8@6:3, G2/8@6:3, R/q",
-                "C3/q.@5:3, G2/8@6:3, C3/8@5:3, C3/8@5:3, R/q"
+                "A2/q.@5:0, G2/8@6:3, A2/8@5:0, A2/8@5:0, R/q"
               ]
             }),
             buildExerciseFromCurriculum({
@@ -606,10 +606,10 @@ export function getWorkshopSessions4to6(buildExerciseFromCurriculum) {
               goalBpm: 84,
               concepts: ["Chromatic Passing Tones", "Eighth Rest Syncopation"],
               measures: [
-                "R/8, E2/8@6:0, F2/8@6:1, F#2/8@6:2, G2/q@6:3, B3/8@2:0, C4/8@2:1",
-                "R/8, A2/8@5:0, Bb2/8@5:1, B2/8@5:2, C3/q@5:3, Eb4/8@2:4, E4/8@1:0",
-                "R/8, E2/8@6:0, F2/8@6:1, F#2/8@6:2, G2/q@6:3, B3/8@2:0, C4/8@2:1",
-                "R/8, A2/8@5:0, Bb2/8@5:1, B2/8@5:2, C3/q@5:3, Eb4/8@2:4, E4/8@1:0"
+                "R/8, E2/8@6:0, F2/8@6:1, F#2/8@6:2, G2/q@6:3, F3/8@4:3, G3/8@3:0",
+                "R/8, A2/8@5:0, Bb2/8@5:1, B2/8@5:2, C3/q@5:3, Bb3/8@3:3, C4/8@2:1",
+                "R/8, E2/8@6:0, F2/8@6:1, F#2/8@6:2, G2/q@6:3, F3/8@4:3, G3/8@3:0",
+                "R/8, A2/8@5:0, Bb2/8@5:1, B2/8@5:2, C3/q@5:3, Bb3/8@3:3, C4/8@2:1"
               ]
             }),
             buildExerciseFromCurriculum({
@@ -1278,7 +1278,7 @@ export function getWorkshopSessions4to6(buildExerciseFromCurriculum) {
                 { chord: "D", notes: "B3/q@2:0, A3/q@3:2, A3/q@3:2, B3/8@2:0, A3/8@3:2" },
                 { chord: "G", notes: "G3/8@3:0, F#3/8@4:4, G3/8@3:0, A3/8@3:2, G3/8@3:0, D3/8@4:0, B2/8@5:2, C3/8@5:3" },
                 "D3/q@4:0, D3/q@4:0, D3/q@4:0, G3/8@3:0, A3/8@3:2",
-                "B3/q@2:0, D4/q@2:3, D4/8@2:3, A3/8@3:2, G3/8@3:0, A3/8@3:2",
+                "B3/q@2:0, D4/q@2:3, D4/8@2:3, B3/8@2:0, G3/8@3:0, A3/8@3:2",
                 { chord: "D", notes: "A3/8@3:2, F#3/8@4:4, G3/q@3:0!G, G3/q@3:0, R/q" },
                 { chord: "G", notes: "B3/8@2:0, D4/q@2:3, B3/8@2:0, D4/h@2:3" },
                 "B3/8@2:0, D4/q@2:3, B3/8@2:0, D4/h@2:3",
