@@ -866,10 +866,19 @@ export class ScoreRenderer {
             const voices = [];
 
             let beams = [];
+            let tuplets = [];
             if (showTreble && vfStaveNotes.length > 0) {
               const stdVoice = new VF.Voice(voiceOpts).setMode(VF.Voice.Mode.SOFT);
               stdVoice.addTickables(vfStaveNotes);
               beams = VF.Beam.generateBeams(vfStaveNotes);
+              for (let ti = 0; ti + 2 < beatMeta.length; ) {
+                if (beatMeta[ti].ev.tuplet === 3 && beatMeta[ti + 1].ev.tuplet === 3 && beatMeta[ti + 2].ev.tuplet === 3) {
+                  tuplets.push(new VF.Tuplet([vfStaveNotes[ti], vfStaveNotes[ti + 1], vfStaveNotes[ti + 2]]));
+                  ti += 3;
+                } else {
+                  ti++;
+                }
+              }
               voices.push(stdVoice);
             }
 
@@ -889,6 +898,7 @@ export class ScoreRenderer {
               if (showTreble && voices[0]) {
                 voices[0].draw(ctx, stave);
                 beams.forEach(b => b.setContext(ctx).draw());
+                tuplets.forEach(tp => tp.setContext(ctx).draw());
               }
               const tabVoice = showTreble ? voices[1] : voices[0];
               if (showTab && tabVoice) {
@@ -987,6 +997,7 @@ export class ScoreRenderer {
           const aboveNoteY = Math.min(topLineY - 17, measureNoteTopY - 8);
 
           // Overlay labels, Note Names (Above/Inside), Rhythm Counting Guide, Cursors & Hit Targets
+          let lastPrintedChord = null;
           beatMeta.forEach((meta, idx) => {
             const { ev, evIdx, safeDur, sn, tn, startBeatIdx } = meta;
             const refNote = sn || tn;
@@ -1024,7 +1035,9 @@ export class ScoreRenderer {
               } catch (e) {}
             }
 
-            const chordLabel = ev.chordChange || (idx === 0 ? m.chordName : null);
+            const rawChordLabel = ev.chordChange || (idx === 0 ? m.chordName : null);
+            const chordLabel = rawChordLabel && rawChordLabel !== lastPrintedChord ? rawChordLabel : null;
+            if (rawChordLabel) lastPrintedChord = rawChordLabel;
             if (chordLabel) {
               const chText = document.createElementNS(SVG_NS, "text");
               chText.setAttribute("class", "vf-chord-label");

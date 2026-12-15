@@ -1,3 +1,11 @@
+import { getLessonSessions7to10 } from "./verified/lesson_7_10.js";
+import { getLessonSessions11to15 } from "./verified/lesson_11_15.js";
+import { getLessonSessions16to20 } from "./verified/lesson_16_20.js";
+import { getWorkshopSessions4to6 } from "./verified/workshop_4_6.js";
+import { getWorkshopSessions7to10 } from "./verified/workshop_7_10.js";
+import { getWorkshopSessions11to15 } from "./verified/workshop_11_15.js";
+import { getWorkshopSessions16to20 } from "./verified/workshop_16_20.js";
+
 /**
  * Authentic Learn & Master Guitar PDF Curriculum Schema & VexFlow Measure Parser
  * -----------------------------------------------------------------------------
@@ -262,6 +270,839 @@ const CHORD_POSITIONS = {
     { str: 3, fret: 2, finger: 2 },
     { str: 2, fret: 3, finger: 4 },
     { str: 1, fret: 1, finger: 1 }
+  ],
+  "F7": [
+    { str: 6, fret: 1, finger: 1 },
+    { str: 5, fret: 3, finger: 3 },
+    { str: 4, fret: 1, finger: 1 },
+    { str: 3, fret: 2, finger: 2 },
+    { str: 2, fret: 1, finger: 1 },
+    { str: 1, fret: 1, finger: 1 }
+  ],
+  "F#": [
+    { str: 6, fret: 2, finger: 1 },
+    { str: 5, fret: 4, finger: 3 },
+    { str: 4, fret: 4, finger: 4 },
+    { str: 3, fret: 3, finger: 2 },
+    { str: 2, fret: 2, finger: 1 },
+    { str: 1, fret: 2, finger: 1 }
+  ],
+  "F#M": [
+    { str: 6, fret: 2, finger: 1 },
+    { str: 5, fret: 4, finger: 3 },
+    { str: 4, fret: 4, finger: 4 },
+    { str: 3, fret: 2, finger: 1 },
+    { str: 2, fret: 2, finger: 1 },
+    { str: 1, fret: 2, finger: 1 }
+  ],
+  "F#7": [
+    { str: 6, fret: 2, finger: 1 },
+    { str: 5, fret: 4, finger: 3 },
+    { str: 4, fret: 2, finger: 1 },
+    { str: 3, fret: 3, finger: 2 },
+    { str: 2, fret: 2, finger: 1 },
+    { str: 1, fret: 2, finger: 1 }
+  ],
+  "F#M7": [
+    { str: 6, fret: 2, finger: 1 },
+    { str: 5, fret: 4, finger: 3 },
+    { str: 4, fret: 2, finger: 1 },
+    { str: 3, fret: 2, finger: 1 },
+    { str: 2, fret: 2, finger: 1 },
+    { str: 1, fret: 2, finger: 1 }
+  ],
+  "F#SUS": [
+    { str: 6, fret: 2, finger: 1 },
+    { str: 5, fret: 4, finger: 3 },
+    { str: 4, fret: 4, finger: 4 },
+    { str: 3, fret: 4, finger: 4 },
+    { str: 2, fret: 2, finger: 1 },
+    { str: 1, fret: 2, finger: 1 }
+  ],
+  "F#M11": [
+    { str: 6, fret: 2, finger: 1 },
+    { str: 5, fret: 4, finger: 3 },
+    { str: 4, fret: 4, finger: 4 },
+    { str: 3, fret: 2, finger: 1 },
+    { str: 2, fret: 0, finger: 0 },
+    { str: 1, fret: 0, finger: 0 }
+  ],
+  "F#M9": [
+    { str: 6, fret: 2, finger: 1 },
+    { str: 4, fret: 2, finger: 1 },
+    { str: 3, fret: 2, finger: 1 },
+    { str: 2, fret: 2, finger: 1 },
+    { str: 1, fret: 4, finger: 4 }
+  ],
+  "F#AUG": [
+    { str: 4, fret: 4, finger: 4 },
+    { str: 3, fret: 3, finger: 3 },
+    { str: 2, fret: 3, finger: 3 },
+    { str: 1, fret: 2, finger: 1 }
+  ],
+  "F#M7B5": [
+    { str: 5, fret: 9, finger: 1 },
+    { str: 4, fret: 10, finger: 3 },
+    { str: 3, fret: 9, finger: 2 },
+    { str: 2, fret: 10, finger: 4 }
+  ],
+  "FM": [
+    { str: 6, fret: 1, finger: 1 },
+    { str: 5, fret: 3, finger: 3 },
+    { str: 4, fret: 3, finger: 4 },
+    { str: 3, fret: 1, finger: 1 },
+    { str: 2, fret: 1, finger: 1 },
+    { str: 1, fret: 1, finger: 1 }
+  ],
+  "FM7": [
+    { str: 6, fret: 1, finger: 1 },
+    { str: 5, fret: 3, finger: 3 },
+    { str: 4, fret: 1, finger: 1 },
+    { str: 3, fret: 1, finger: 1 },
+    { str: 2, fret: 1, finger: 1 },
+    { str: 1, fret: 1, finger: 1 }
+  ],
+  "FM9": [
+    { str: 5, fret: 8, finger: 2 },
+    { str: 4, fret: 6, finger: 1 },
+    { str: 3, fret: 8, finger: 3 },
+    { str: 2, fret: 8, finger: 4 },
+    { str: 1, fret: 8, finger: 4 }
+  ],
+  "FSUS": [
+    { str: 6, fret: 1, finger: 1 },
+    { str: 5, fret: 3, finger: 3 },
+    { str: 4, fret: 3, finger: 4 },
+    { str: 3, fret: 3, finger: 4 },
+    { str: 2, fret: 1, finger: 1 },
+    { str: 1, fret: 1, finger: 1 }
+  ],
+  "F2": [
+    { str: 4, fret: 3, finger: 1 },
+    { str: 3, fret: 0, finger: 0 },
+    { str: 2, fret: 1, finger: 1 },
+    { str: 1, fret: 3, finger: 4 }
+  ],
+  "F5": [
+    { str: 6, fret: 1, finger: 1 },
+    { str: 5, fret: 3, finger: 3 },
+    { str: 4, fret: 3, finger: 4 }
+  ],
+  "F9": [
+    { str: 5, fret: 8, finger: 2 },
+    { str: 4, fret: 7, finger: 1 },
+    { str: 3, fret: 8, finger: 3 },
+    { str: 2, fret: 8, finger: 4 },
+    { str: 1, fret: 8, finger: 4 }
+  ],
+  "F13": [
+    { str: 6, fret: 1, finger: 1 },
+    { str: 4, fret: 1, finger: 2 },
+    { str: 3, fret: 2, finger: 3 },
+    { str: 2, fret: 3, finger: 4 }
+  ],
+  "F6/9": [
+    { str: 6, fret: 1, finger: 1 },
+    { str: 4, fret: 0, finger: 0 },
+    { str: 3, fret: 0, finger: 0 },
+    { str: 2, fret: 1, finger: 1 },
+    { str: 1, fret: 1, finger: 1 }
+  ],
+  "F/G": [
+    { str: 6, fret: 3, finger: 3 },
+    { str: 4, fret: 3, finger: 2 },
+    { str: 3, fret: 2, finger: 1 },
+    { str: 2, fret: 1, finger: 1 }
+  ],
+  "FAUG/B": [
+    { str: 5, fret: 2, finger: 2 },
+    { str: 4, fret: 3, finger: 3 },
+    { str: 3, fret: 2, finger: 1 },
+    { str: 2, fret: 2, finger: 1 }
+  ],
+  "GM": [
+    { str: 6, fret: 3, finger: 1 },
+    { str: 5, fret: 5, finger: 3 },
+    { str: 4, fret: 5, finger: 4 },
+    { str: 3, fret: 3, finger: 1 },
+    { str: 2, fret: 3, finger: 1 },
+    { str: 1, fret: 3, finger: 1 }
+  ],
+  "GM7": [
+    { str: 6, fret: 3, finger: 1 },
+    { str: 5, fret: 5, finger: 3 },
+    { str: 4, fret: 3, finger: 1 },
+    { str: 3, fret: 3, finger: 1 },
+    { str: 2, fret: 3, finger: 1 },
+    { str: 1, fret: 3, finger: 1 }
+  ],
+  "GM9": [
+    { str: 6, fret: 3, finger: 2 },
+    { str: 4, fret: 3, finger: 3 },
+    { str: 3, fret: 2, finger: 1 },
+    { str: 2, fret: 3, finger: 4 }
+  ],
+  "GM11": [
+    { str: 6, fret: 3, finger: 2 },
+    { str: 4, fret: 3, finger: 3 },
+    { str: 3, fret: 3, finger: 3 },
+    { str: 2, fret: 1, finger: 1 }
+  ],
+  "GSUS": [
+    { str: 6, fret: 3, finger: 1 },
+    { str: 5, fret: 5, finger: 3 },
+    { str: 4, fret: 5, finger: 4 },
+    { str: 3, fret: 5, finger: 4 },
+    { str: 2, fret: 3, finger: 1 },
+    { str: 1, fret: 3, finger: 1 }
+  ],
+  "G2": [
+    { str: 6, fret: 3, finger: 2 },
+    { str: 5, fret: 0, finger: 0 },
+    { str: 4, fret: 0, finger: 0 },
+    { str: 3, fret: 2, finger: 1 },
+    { str: 2, fret: 3, finger: 3 },
+    { str: 1, fret: 3, finger: 4 }
+  ],
+  "G5": [
+    { str: 6, fret: 3, finger: 1 },
+    { str: 5, fret: 5, finger: 3 },
+    { str: 4, fret: 5, finger: 4 }
+  ],
+  "G9": [
+    { str: 6, fret: 3, finger: 2 },
+    { str: 5, fret: 2, finger: 1 },
+    { str: 4, fret: 3, finger: 3 },
+    { str: 3, fret: 2, finger: 1 },
+    { str: 2, fret: 0, finger: 0 },
+    { str: 1, fret: 1, finger: 1 }
+  ],
+  "G13": [
+    { str: 6, fret: 3, finger: 1 },
+    { str: 4, fret: 3, finger: 2 },
+    { str: 3, fret: 4, finger: 3 },
+    { str: 2, fret: 5, finger: 4 }
+  ],
+  "GMAJ7": [
+    { str: 6, fret: 3, finger: 2 },
+    { str: 5, fret: 2, finger: 1 },
+    { str: 4, fret: 0, finger: 0 },
+    { str: 3, fret: 0, finger: 0 },
+    { str: 2, fret: 0, finger: 0 },
+    { str: 1, fret: 2, finger: 1 }
+  ],
+  "GMAJ9": [
+    { str: 6, fret: 3, finger: 2 },
+    { str: 4, fret: 4, finger: 3 },
+    { str: 3, fret: 2, finger: 1 },
+    { str: 2, fret: 3, finger: 4 }
+  ],
+  "GAUG7": [
+    { str: 6, fret: 3, finger: 1 },
+    { str: 4, fret: 3, finger: 2 },
+    { str: 3, fret: 4, finger: 3 },
+    { str: 2, fret: 4, finger: 4 }
+  ],
+  "G#M": [
+    { str: 6, fret: 4, finger: 1 },
+    { str: 5, fret: 6, finger: 3 },
+    { str: 4, fret: 6, finger: 4 },
+    { str: 3, fret: 4, finger: 1 },
+    { str: 2, fret: 4, finger: 1 },
+    { str: 1, fret: 4, finger: 1 }
+  ],
+  "G#M11": [
+    { str: 6, fret: 4, finger: 1 },
+    { str: 5, fret: 6, finger: 3 },
+    { str: 4, fret: 6, finger: 4 },
+    { str: 3, fret: 4, finger: 1 },
+    { str: 2, fret: 0, finger: 0 },
+    { str: 1, fret: 0, finger: 0 }
+  ],
+  "G#DIM7": [
+    { str: 6, fret: 4, finger: 2 },
+    { str: 4, fret: 3, finger: 1 },
+    { str: 3, fret: 4, finger: 3 },
+    { str: 2, fret: 3, finger: 1 }
+  ],
+  "G#M7B5": [
+    { str: 6, fret: 4, finger: 2 },
+    { str: 4, fret: 4, finger: 3 },
+    { str: 3, fret: 4, finger: 4 },
+    { str: 2, fret: 3, finger: 1 }
+  ],
+  "AB": [
+    { str: 6, fret: 4, finger: 1 },
+    { str: 5, fret: 6, finger: 3 },
+    { str: 4, fret: 6, finger: 4 },
+    { str: 3, fret: 5, finger: 2 },
+    { str: 2, fret: 4, finger: 1 },
+    { str: 1, fret: 4, finger: 1 }
+  ],
+  "ABSUS": [
+    { str: 6, fret: 4, finger: 1 },
+    { str: 5, fret: 6, finger: 3 },
+    { str: 4, fret: 6, finger: 4 },
+    { str: 3, fret: 6, finger: 4 },
+    { str: 2, fret: 4, finger: 1 },
+    { str: 1, fret: 4, finger: 1 }
+  ],
+  "AB5": [
+    { str: 6, fret: 4, finger: 1 },
+    { str: 5, fret: 6, finger: 3 },
+    { str: 4, fret: 6, finger: 4 }
+  ],
+  "ABMAJ7": [
+    { str: 6, fret: 4, finger: 1 },
+    { str: 4, fret: 5, finger: 3 },
+    { str: 3, fret: 5, finger: 4 },
+    { str: 2, fret: 4, finger: 2 }
+  ],
+  "ABMAJ13": [
+    { str: 6, fret: 4, finger: 1 },
+    { str: 4, fret: 5, finger: 2 },
+    { str: 3, fret: 5, finger: 3 },
+    { str: 2, fret: 6, finger: 4 }
+  ],
+  "AB13": [
+    { str: 6, fret: 4, finger: 1 },
+    { str: 4, fret: 4, finger: 2 },
+    { str: 3, fret: 5, finger: 3 },
+    { str: 2, fret: 6, finger: 4 }
+  ],
+  "AB/BB": [
+    { str: 5, fret: 1, finger: 1 },
+    { str: 4, fret: 1, finger: 1 },
+    { str: 3, fret: 1, finger: 1 },
+    { str: 2, fret: 1, finger: 1 },
+    { str: 1, fret: 4, finger: 4 }
+  ],
+  "A2": [
+    { str: 5, fret: 0, finger: 0 },
+    { str: 4, fret: 2, finger: 1 },
+    { str: 3, fret: 2, finger: 2 },
+    { str: 2, fret: 0, finger: 0 },
+    { str: 1, fret: 0, finger: 0 }
+  ],
+  "A5": [
+    { str: 5, fret: 0, finger: 0 },
+    { str: 4, fret: 2, finger: 1 },
+    { str: 3, fret: 2, finger: 2 }
+  ],
+  "A13": [
+    { str: 6, fret: 5, finger: 1 },
+    { str: 4, fret: 5, finger: 2 },
+    { str: 3, fret: 6, finger: 3 },
+    { str: 2, fret: 7, finger: 4 }
+  ],
+  "AMAJ7": [
+    { str: 5, fret: 0, finger: 0 },
+    { str: 4, fret: 2, finger: 2 },
+    { str: 3, fret: 1, finger: 1 },
+    { str: 2, fret: 2, finger: 3 },
+    { str: 1, fret: 0, finger: 0 }
+  ],
+  "AM9": [
+    { str: 5, fret: 0, finger: 0 },
+    { str: 4, fret: 5, finger: 3 },
+    { str: 3, fret: 5, finger: 4 },
+    { str: 2, fret: 5, finger: 4 },
+    { str: 1, fret: 0, finger: 0 }
+  ],
+  "AM11": [
+    { str: 5, fret: 0, finger: 0 },
+    { str: 4, fret: 5, finger: 2 },
+    { str: 3, fret: 5, finger: 3 },
+    { str: 2, fret: 3, finger: 1 },
+    { str: 1, fret: 3, finger: 1 }
+  ],
+  "AAUG/EB": [
+    { str: 5, fret: 6, finger: 3 },
+    { str: 4, fret: 7, finger: 4 },
+    { str: 3, fret: 6, finger: 1 },
+    { str: 2, fret: 6, finger: 2 }
+  ],
+  "BB": [
+    { str: 5, fret: 1, finger: 1 },
+    { str: 4, fret: 3, finger: 2 },
+    { str: 3, fret: 3, finger: 3 },
+    { str: 2, fret: 3, finger: 4 },
+    { str: 1, fret: 1, finger: 1 }
+  ],
+  "BB2": [
+    { str: 5, fret: 1, finger: 1 },
+    { str: 4, fret: 3, finger: 3 },
+    { str: 3, fret: 3, finger: 4 },
+    { str: 2, fret: 1, finger: 1 },
+    { str: 1, fret: 1, finger: 1 }
+  ],
+  "BB5": [
+    { str: 5, fret: 1, finger: 1 },
+    { str: 4, fret: 3, finger: 3 },
+    { str: 3, fret: 3, finger: 4 }
+  ],
+  "BB7": [
+    { str: 5, fret: 1, finger: 1 },
+    { str: 4, fret: 3, finger: 3 },
+    { str: 3, fret: 1, finger: 1 },
+    { str: 2, fret: 3, finger: 4 },
+    { str: 1, fret: 1, finger: 1 }
+  ],
+  "BB9": [
+    { str: 5, fret: 1, finger: 2 },
+    { str: 4, fret: 0, finger: 0 },
+    { str: 3, fret: 1, finger: 3 },
+    { str: 2, fret: 1, finger: 4 },
+    { str: 1, fret: 1, finger: 4 }
+  ],
+  "BBSUS": [
+    { str: 5, fret: 1, finger: 1 },
+    { str: 4, fret: 3, finger: 2 },
+    { str: 3, fret: 3, finger: 3 },
+    { str: 2, fret: 4, finger: 4 },
+    { str: 1, fret: 1, finger: 1 }
+  ],
+  "BBM": [
+    { str: 5, fret: 1, finger: 1 },
+    { str: 4, fret: 3, finger: 3 },
+    { str: 3, fret: 3, finger: 4 },
+    { str: 2, fret: 2, finger: 2 },
+    { str: 1, fret: 1, finger: 1 }
+  ],
+  "BBM6": [
+    { str: 6, fret: 6, finger: 2 },
+    { str: 4, fret: 5, finger: 1 },
+    { str: 3, fret: 6, finger: 3 },
+    { str: 2, fret: 6, finger: 4 }
+  ],
+  "BBM7": [
+    { str: 5, fret: 1, finger: 1 },
+    { str: 4, fret: 3, finger: 3 },
+    { str: 3, fret: 1, finger: 1 },
+    { str: 2, fret: 2, finger: 2 },
+    { str: 1, fret: 1, finger: 1 }
+  ],
+  "BBMAJ7": [
+    { str: 5, fret: 1, finger: 1 },
+    { str: 4, fret: 3, finger: 3 },
+    { str: 3, fret: 2, finger: 2 },
+    { str: 2, fret: 3, finger: 4 },
+    { str: 1, fret: 1, finger: 1 }
+  ],
+  "BBMAJ13": [
+    { str: 6, fret: 6, finger: 1 },
+    { str: 4, fret: 7, finger: 2 },
+    { str: 3, fret: 7, finger: 3 },
+    { str: 2, fret: 8, finger: 4 }
+  ],
+  "BBDIM7": [
+    { str: 6, fret: 6, finger: 2 },
+    { str: 4, fret: 5, finger: 1 },
+    { str: 3, fret: 6, finger: 3 },
+    { str: 2, fret: 5, finger: 1 }
+  ],
+  "B": [
+    { str: 5, fret: 2, finger: 1 },
+    { str: 4, fret: 4, finger: 2 },
+    { str: 3, fret: 4, finger: 3 },
+    { str: 2, fret: 4, finger: 4 },
+    { str: 1, fret: 2, finger: 1 }
+  ],
+  "BAUG": [
+    { str: 5, fret: 2, finger: 1 },
+    { str: 4, fret: 5, finger: 4 },
+    { str: 3, fret: 4, finger: 2 },
+    { str: 2, fret: 4, finger: 3 }
+  ],
+  "BM": [
+    { str: 5, fret: 2, finger: 1 },
+    { str: 4, fret: 4, finger: 3 },
+    { str: 3, fret: 4, finger: 4 },
+    { str: 2, fret: 3, finger: 2 },
+    { str: 1, fret: 2, finger: 1 }
+  ],
+  "BM9": [
+    { str: 6, fret: 7, finger: 1 },
+    { str: 4, fret: 7, finger: 2 },
+    { str: 3, fret: 6, finger: 1 },
+    { str: 2, fret: 7, finger: 3 },
+    { str: 1, fret: 9, finger: 4 }
+  ],
+  "BM11": [
+    { str: 5, fret: 2, finger: 1 },
+    { str: 4, fret: 0, finger: 0 },
+    { str: 3, fret: 2, finger: 2 },
+    { str: 2, fret: 3, finger: 3 },
+    { str: 1, fret: 0, finger: 0 }
+  ],
+  "BM7B5": [
+    { str: 5, fret: 2, finger: 1 },
+    { str: 4, fret: 3, finger: 3 },
+    { str: 3, fret: 2, finger: 2 },
+    { str: 2, fret: 3, finger: 4 }
+  ],
+  "BDIM": [
+    { str: 5, fret: 2, finger: 1 },
+    { str: 4, fret: 3, finger: 2 },
+    { str: 3, fret: 4, finger: 4 },
+    { str: 2, fret: 3, finger: 3 }
+  ],
+  "BSUS": [
+    { str: 5, fret: 2, finger: 1 },
+    { str: 4, fret: 4, finger: 3 },
+    { str: 3, fret: 4, finger: 4 },
+    { str: 2, fret: 0, finger: 0 },
+    { str: 1, fret: 0, finger: 0 }
+  ],
+  "C2": [
+    { str: 5, fret: 3, finger: 2 },
+    { str: 4, fret: 0, finger: 0 },
+    { str: 3, fret: 0, finger: 0 },
+    { str: 2, fret: 3, finger: 3 },
+    { str: 1, fret: 0, finger: 0 }
+  ],
+  "C5": [
+    { str: 5, fret: 3, finger: 1 },
+    { str: 4, fret: 5, finger: 3 },
+    { str: 3, fret: 5, finger: 4 }
+  ],
+  "C6": [
+    { str: 5, fret: 3, finger: 3 },
+    { str: 4, fret: 2, finger: 2 },
+    { str: 3, fret: 2, finger: 3 },
+    { str: 2, fret: 1, finger: 1 },
+    { str: 1, fret: 0, finger: 0 }
+  ],
+  "C9": [
+    { str: 5, fret: 3, finger: 2 },
+    { str: 4, fret: 2, finger: 1 },
+    { str: 3, fret: 3, finger: 3 },
+    { str: 2, fret: 3, finger: 4 },
+    { str: 1, fret: 3, finger: 4 }
+  ],
+  "C13": [
+    { str: 5, fret: 3, finger: 1 },
+    { str: 4, fret: 2, finger: 1 },
+    { str: 3, fret: 3, finger: 2 },
+    { str: 2, fret: 5, finger: 4 },
+    { str: 1, fret: 5, finger: 4 }
+  ],
+  "CAUG": [
+    { str: 5, fret: 3, finger: 4 },
+    { str: 4, fret: 2, finger: 2 },
+    { str: 3, fret: 1, finger: 1 },
+    { str: 2, fret: 1, finger: 1 }
+  ],
+  "CAUG/GB": [
+    { str: 6, fret: 2, finger: 1 },
+    { str: 4, fret: 2, finger: 2 },
+    { str: 3, fret: 1, finger: 1 },
+    { str: 2, fret: 1, finger: 1 }
+  ],
+  "CM": [
+    { str: 5, fret: 3, finger: 1 },
+    { str: 4, fret: 5, finger: 3 },
+    { str: 3, fret: 5, finger: 4 },
+    { str: 2, fret: 4, finger: 2 },
+    { str: 1, fret: 3, finger: 1 }
+  ],
+  "CM7": [
+    { str: 5, fret: 3, finger: 1 },
+    { str: 4, fret: 5, finger: 3 },
+    { str: 3, fret: 3, finger: 1 },
+    { str: 2, fret: 4, finger: 2 },
+    { str: 1, fret: 3, finger: 1 }
+  ],
+  "CM9": [
+    { str: 5, fret: 3, finger: 2 },
+    { str: 4, fret: 1, finger: 1 },
+    { str: 3, fret: 3, finger: 3 },
+    { str: 2, fret: 3, finger: 4 },
+    { str: 1, fret: 3, finger: 4 }
+  ],
+  "CM11": [
+    { str: 5, fret: 3, finger: 1 },
+    { str: 4, fret: 3, finger: 2 },
+    { str: 3, fret: 3, finger: 3 },
+    { str: 2, fret: 1, finger: 1 }
+  ],
+  "CMAJ9": [
+    { str: 5, fret: 3, finger: 2 },
+    { str: 4, fret: 2, finger: 1 },
+    { str: 3, fret: 4, finger: 4 },
+    { str: 2, fret: 3, finger: 3 }
+  ],
+  "CSUS": [
+    { str: 5, fret: 3, finger: 1 },
+    { str: 4, fret: 5, finger: 2 },
+    { str: 3, fret: 5, finger: 3 },
+    { str: 2, fret: 6, finger: 4 },
+    { str: 1, fret: 3, finger: 1 }
+  ],
+  "C/D": [
+    { str: 4, fret: 0, finger: 0 },
+    { str: 3, fret: 5, finger: 2 },
+    { str: 2, fret: 5, finger: 3 },
+    { str: 1, fret: 3, finger: 1 }
+  ],
+  "C#": [
+    { str: 5, fret: 4, finger: 1 },
+    { str: 4, fret: 6, finger: 2 },
+    { str: 3, fret: 6, finger: 3 },
+    { str: 2, fret: 6, finger: 4 },
+    { str: 1, fret: 4, finger: 1 }
+  ],
+  "DB": [
+    { str: 5, fret: 4, finger: 1 },
+    { str: 4, fret: 6, finger: 2 },
+    { str: 3, fret: 6, finger: 3 },
+    { str: 2, fret: 6, finger: 4 },
+    { str: 1, fret: 4, finger: 1 }
+  ],
+  "C#7": [
+    { str: 5, fret: 4, finger: 1 },
+    { str: 4, fret: 6, finger: 3 },
+    { str: 3, fret: 4, finger: 1 },
+    { str: 2, fret: 6, finger: 4 },
+    { str: 1, fret: 4, finger: 1 }
+  ],
+  "C#7#9": [
+    { str: 5, fret: 4, finger: 2 },
+    { str: 4, fret: 3, finger: 1 },
+    { str: 3, fret: 4, finger: 3 },
+    { str: 2, fret: 5, finger: 4 }
+  ],
+  "C#7B9": [
+    { str: 5, fret: 4, finger: 2 },
+    { str: 4, fret: 3, finger: 1 },
+    { str: 3, fret: 4, finger: 3 },
+    { str: 2, fret: 3, finger: 1 }
+  ],
+  "C#M": [
+    { str: 5, fret: 4, finger: 1 },
+    { str: 4, fret: 6, finger: 3 },
+    { str: 3, fret: 6, finger: 4 },
+    { str: 2, fret: 5, finger: 2 },
+    { str: 1, fret: 4, finger: 1 }
+  ],
+  "C#M7": [
+    { str: 5, fret: 4, finger: 1 },
+    { str: 4, fret: 6, finger: 3 },
+    { str: 3, fret: 4, finger: 1 },
+    { str: 2, fret: 5, finger: 2 },
+    { str: 1, fret: 4, finger: 1 }
+  ],
+  "C#M7B5": [
+    { str: 5, fret: 4, finger: 1 },
+    { str: 4, fret: 5, finger: 3 },
+    { str: 3, fret: 4, finger: 1 },
+    { str: 2, fret: 5, finger: 4 }
+  ],
+  "DB13": [
+    { str: 6, fret: 9, finger: 1 },
+    { str: 4, fret: 9, finger: 2 },
+    { str: 3, fret: 10, finger: 3 },
+    { str: 2, fret: 11, finger: 4 }
+  ],
+  "DB/EB": [
+    { str: 5, fret: 6, finger: 1 },
+    { str: 4, fret: 6, finger: 1 },
+    { str: 3, fret: 6, finger: 1 },
+    { str: 2, fret: 6, finger: 1 },
+    { str: 1, fret: 9, finger: 4 }
+  ],
+  "D2": [
+    { str: 4, fret: 0, finger: 0 },
+    { str: 3, fret: 2, finger: 1 },
+    { str: 2, fret: 3, finger: 3 },
+    { str: 1, fret: 0, finger: 0 }
+  ],
+  "D5": [
+    { str: 5, fret: 5, finger: 1 },
+    { str: 4, fret: 7, finger: 3 },
+    { str: 3, fret: 7, finger: 4 }
+  ],
+  "D9": [
+    { str: 5, fret: 5, finger: 2 },
+    { str: 4, fret: 4, finger: 1 },
+    { str: 3, fret: 5, finger: 3 },
+    { str: 2, fret: 5, finger: 4 },
+    { str: 1, fret: 5, finger: 4 }
+  ],
+  "D6/9": [
+    { str: 5, fret: 5, finger: 2 },
+    { str: 4, fret: 4, finger: 1 },
+    { str: 3, fret: 4, finger: 1 },
+    { str: 2, fret: 5, finger: 3 },
+    { str: 1, fret: 5, finger: 4 }
+  ],
+  "D7#9": [
+    { str: 5, fret: 5, finger: 2 },
+    { str: 4, fret: 4, finger: 1 },
+    { str: 3, fret: 5, finger: 3 },
+    { str: 2, fret: 6, finger: 4 }
+  ],
+  "DMAJ7": [
+    { str: 4, fret: 0, finger: 0 },
+    { str: 3, fret: 2, finger: 1 },
+    { str: 2, fret: 2, finger: 1 },
+    { str: 1, fret: 2, finger: 1 }
+  ],
+  "DMAJ9": [
+    { str: 5, fret: 5, finger: 2 },
+    { str: 4, fret: 4, finger: 1 },
+    { str: 3, fret: 6, finger: 4 },
+    { str: 2, fret: 5, finger: 3 }
+  ],
+  "DM9": [
+    { str: 5, fret: 5, finger: 2 },
+    { str: 4, fret: 3, finger: 1 },
+    { str: 3, fret: 5, finger: 3 },
+    { str: 2, fret: 5, finger: 4 },
+    { str: 1, fret: 5, finger: 4 }
+  ],
+  "DM11": [
+    { str: 4, fret: 0, finger: 0 },
+    { str: 3, fret: 0, finger: 0 },
+    { str: 2, fret: 1, finger: 1 },
+    { str: 1, fret: 0, finger: 0 }
+  ],
+  "D2/C#": [
+    { str: 5, fret: 4, finger: 3 },
+    { str: 4, fret: 0, finger: 0 },
+    { str: 3, fret: 2, finger: 1 },
+    { str: 2, fret: 3, finger: 2 },
+    { str: 1, fret: 0, finger: 0 }
+  ],
+  "DAUG/AB": [
+    { str: 6, fret: 4, finger: 1 },
+    { str: 4, fret: 4, finger: 2 },
+    { str: 3, fret: 3, finger: 1 },
+    { str: 2, fret: 3, finger: 1 }
+  ],
+  "EB": [
+    { str: 5, fret: 6, finger: 1 },
+    { str: 4, fret: 8, finger: 2 },
+    { str: 3, fret: 8, finger: 3 },
+    { str: 2, fret: 8, finger: 4 },
+    { str: 1, fret: 6, finger: 1 }
+  ],
+  "EB5": [
+    { str: 5, fret: 6, finger: 1 },
+    { str: 4, fret: 8, finger: 3 },
+    { str: 3, fret: 8, finger: 4 }
+  ],
+  "EBM": [
+    { str: 5, fret: 6, finger: 1 },
+    { str: 4, fret: 8, finger: 3 },
+    { str: 3, fret: 8, finger: 4 },
+    { str: 2, fret: 7, finger: 2 },
+    { str: 1, fret: 6, finger: 1 }
+  ],
+  "EBMAJ7": [
+    { str: 5, fret: 6, finger: 1 },
+    { str: 4, fret: 8, finger: 3 },
+    { str: 3, fret: 7, finger: 2 },
+    { str: 2, fret: 8, finger: 4 },
+    { str: 1, fret: 6, finger: 1 }
+  ],
+  "EBMAJ9": [
+    { str: 5, fret: 6, finger: 2 },
+    { str: 4, fret: 5, finger: 1 },
+    { str: 3, fret: 7, finger: 4 },
+    { str: 2, fret: 6, finger: 3 }
+  ],
+  "EBSUS": [
+    { str: 5, fret: 6, finger: 1 },
+    { str: 4, fret: 8, finger: 2 },
+    { str: 3, fret: 8, finger: 3 },
+    { str: 2, fret: 9, finger: 4 },
+    { str: 1, fret: 6, finger: 1 }
+  ],
+  "EB/G": [
+    { str: 6, fret: 3, finger: 2 },
+    { str: 4, fret: 5, finger: 4 },
+    { str: 3, fret: 3, finger: 1 },
+    { str: 2, fret: 4, finger: 3 }
+  ],
+  "E2": [
+    { str: 6, fret: 0, finger: 0 },
+    { str: 5, fret: 2, finger: 1 },
+    { str: 4, fret: 4, finger: 3 },
+    { str: 3, fret: 1, finger: 1 },
+    { str: 2, fret: 0, finger: 0 },
+    { str: 1, fret: 0, finger: 0 }
+  ],
+  "E5": [
+    { str: 6, fret: 0, finger: 0 },
+    { str: 5, fret: 2, finger: 2 },
+    { str: 4, fret: 2, finger: 3 }
+  ],
+  "E9": [
+    { str: 6, fret: 0, finger: 0 },
+    { str: 5, fret: 2, finger: 2 },
+    { str: 4, fret: 0, finger: 0 },
+    { str: 3, fret: 1, finger: 1 },
+    { str: 2, fret: 3, finger: 4 },
+    { str: 1, fret: 2, finger: 3 }
+  ],
+  "E13": [
+    { str: 6, fret: 0, finger: 0 },
+    { str: 5, fret: 2, finger: 2 },
+    { str: 4, fret: 0, finger: 0 },
+    { str: 3, fret: 1, finger: 1 },
+    { str: 2, fret: 2, finger: 3 },
+    { str: 1, fret: 0, finger: 0 }
+  ],
+  "E7B9": [
+    { str: 6, fret: 0, finger: 0 },
+    { str: 5, fret: 2, finger: 2 },
+    { str: 4, fret: 3, finger: 3 },
+    { str: 3, fret: 1, finger: 1 },
+    { str: 2, fret: 3, finger: 4 }
+  ],
+  "EM9": [
+    { str: 6, fret: 0, finger: 0 },
+    { str: 5, fret: 2, finger: 1 },
+    { str: 4, fret: 4, finger: 4 },
+    { str: 3, fret: 0, finger: 0 },
+    { str: 2, fret: 0, finger: 0 },
+    { str: 1, fret: 0, finger: 0 }
+  ],
+  "EM11": [
+    { str: 6, fret: 0, finger: 0 },
+    { str: 5, fret: 7, finger: 1 },
+    { str: 4, fret: 7, finger: 2 },
+    { str: 3, fret: 7, finger: 3 },
+    { str: 2, fret: 7, finger: 4 },
+    { str: 1, fret: 0, finger: 0 }
+  ],
+  "EM7B5": [
+    { str: 5, fret: 7, finger: 1 },
+    { str: 4, fret: 8, finger: 3 },
+    { str: 3, fret: 7, finger: 2 },
+    { str: 2, fret: 8, finger: 4 }
+  ],
+  "EM9/A": [
+    { str: 5, fret: 0, finger: 0 },
+    { str: 4, fret: 4, finger: 3 },
+    { str: 3, fret: 0, finger: 0 },
+    { str: 2, fret: 3, finger: 1 },
+    { str: 1, fret: 0, finger: 0 }
+  ],
+  "E/G#": [
+    { str: 6, fret: 4, finger: 3 },
+    { str: 5, fret: 2, finger: 1 },
+    { str: 4, fret: 2, finger: 2 },
+    { str: 3, fret: 1, finger: 1 },
+    { str: 2, fret: 0, finger: 0 },
+    { str: 1, fret: 0, finger: 0 }
+  ],
+  "GB13": [
+    { str: 6, fret: 2, finger: 1 },
+    { str: 4, fret: 2, finger: 2 },
+    { str: 3, fret: 3, finger: 3 },
+    { str: 2, fret: 4, finger: 4 }
   ]
 };
 
@@ -311,7 +1152,22 @@ const OPEN_POSITION_GUITAR_MAP = {
   "A#4": { string: 1, fret: 6, finger: 2 },
   "Bb4": { string: 1, fret: 6, finger: 2 },
   "B4": { string: 1, fret: 7, finger: 3 },
-  "C5": { string: 1, fret: 8, finger: 4 }
+  "C5": { string: 1, fret: 8, finger: 4 },
+  "C#5": { string: 1, fret: 9, finger: 1 },
+  "Db5": { string: 1, fret: 9, finger: 1 },
+  "D5": { string: 1, fret: 10, finger: 2 },
+  "D#5": { string: 1, fret: 11, finger: 3 },
+  "Eb5": { string: 1, fret: 11, finger: 3 },
+  "E5": { string: 1, fret: 12, finger: 4 },
+  "F5": { string: 1, fret: 13, finger: 1 },
+  "F#5": { string: 1, fret: 14, finger: 2 },
+  "Gb5": { string: 1, fret: 14, finger: 2 },
+  "G5": { string: 1, fret: 15, finger: 3 },
+  "G#5": { string: 1, fret: 16, finger: 4 },
+  "Ab5": { string: 1, fret: 16, finger: 4 },
+  "A5": { string: 1, fret: 17, finger: 3 },
+  "A#5": { string: 1, fret: 18, finger: 4 },
+  "Bb5": { string: 1, fret: 18, finger: 4 }
 };
 
 const DUR_TO_BEATS = {
@@ -324,7 +1180,12 @@ const DUR_TO_BEATS = {
   "q.": 1.5,
   qd: 1.5,
   "8": 0.5,
-  "16": 0.25
+  "8.": 0.75,
+  "8d": 0.75,
+  "8t": 1 / 3,
+  "qt": 2 / 3,
+  "16": 0.25,
+  "16.": 0.375
 };
 
 const DUR_TO_SYMBOL = {
@@ -337,7 +1198,12 @@ const DUR_TO_SYMBOL = {
   "q.": "3/8",
   qd: "3/8",
   "8": "1/8",
-  "16": "1/16"
+  "8.": "3/16",
+  "8d": "3/16",
+  "8t": "1/12",
+  "qt": "1/6",
+  "16": "1/16",
+  "16.": "3/32"
 };
 
 function pitchToVexKey(concertPitch, transposeOctave = 1) {
@@ -362,7 +1228,20 @@ function inferFingerFromFret(fret) {
   if (fret === null || fret === undefined) return null;
   if (fret === 0) return 0;
   if (fret >= 1 && fret <= 4) return fret;
-  return fret;
+  return null;
+}
+
+export function normalizeChordLookupKey(chordName) {
+  let c = String(chordName || "").trim().toUpperCase();
+  if (!c) return "";
+  c = c.replace(/\s+BARRE$/, "").replace(/\s+MAJOR$/, "");
+  c = c.replace(/[∆Δ\^]/g, "MAJ");
+  c = c.replace(/^([A-G][#B]?)-(?=\d|\/|$)/, "$1M");
+  c = c.replace(/^([A-G][#B]?)\+(\d*)(\/[A-G][#B]?)?$/, (_, root, ext, bass) => `${root}AUG${ext || ""}${bass || ""}`);
+  c = c.replace(/^([A-G][#B]?)[°O](7?)(\/[A-G][#B]?)?$/, (_, root, sev, bass) => `${root}DIM${sev || ""}${bass || ""}`);
+  c = c.replace(/^([A-G][#B]?)Ø(7?)(\/[A-G][#B]?)?$/, (_, root, sev, bass) => `${root}M7B5${bass || ""}`);
+  c = c.replace(/[(),]/g, "");
+  return c;
 }
 
 /**
@@ -417,22 +1296,24 @@ export function parseMeasureNotation(input, options = {}) {
       work = work.slice(0, -1).trim();
     }
 
-    // Parse optional inline chord symbol "!G7"
+    // Parse optional inline chord symbol "!G7", "!C-7", "!G+7", "!D/F#", "!C7(b9)"
     let inlineChord = null;
-    const chordMatch = work.match(/!([A-Za-z0-9#b/]+)/);
+    const chordMatch = work.match(/!([^\s,@~[\]]+)/);
     if (chordMatch) {
       inlineChord = chordMatch[1].trim();
       work = work.replace(chordMatch[0], "").trim();
     }
 
-    // Parse optional string:fret "@1:0" or "@5-1" or "@all"
+    // Parse optional string:fret[:finger] "@1:0" or "@6:5:1" or "@5-1" or "@all"
     let stringVal = null;
     let fretVal = null;
-    const locMatch = work.match(/@([0-9]+-[0-9]+|all|[0-9]+)(?::([0-9]+))?/i);
+    let fingerOverride = null;
+    const locMatch = work.match(/@([0-9]+-[0-9]+|all|[0-9]+)(?::([0-9]+))?(?::([0-9]+))?/i);
     if (locMatch) {
       const sRaw = locMatch[1].toLowerCase();
       stringVal = /^\d+$/.test(sRaw) ? parseInt(sRaw, 10) : sRaw;
       fretVal = locMatch[2] !== undefined ? parseInt(locMatch[2], 10) : null;
+      fingerOverride = locMatch[3] !== undefined ? parseInt(locMatch[3], 10) : null;
       work = work.replace(locMatch[0], "").trim();
     }
 
@@ -441,10 +1322,10 @@ export function parseMeasureNotation(input, options = {}) {
       work = work.slice(0, -1).trim();
     }
 
-    // Parse head/duration e.g. "E4/q", "R/h", "CHORD:C/w", "D4/h.", "D3/q~"
-    const slashParts = work.split("/");
-    const head = (slashParts[0] || "E4").trim();
-    let durRaw = (slashParts[1] || "q").trim().toLowerCase();
+    // Parse head/duration e.g. "E4/q", "R/h", "CHORD:Ab/Bb/w", "D4/h.", "D3/q~"
+    const lastSlash = work.lastIndexOf("/");
+    const head = (lastSlash >= 0 ? work.slice(0, lastSlash) : work || "E4").trim();
+    let durRaw = (lastSlash >= 0 ? work.slice(lastSlash + 1) : "q").trim().toLowerCase();
     if (durRaw.includes("~")) {
       tieToNext = true;
       durRaw = durRaw.replace(/~/g, "").trim();
@@ -452,7 +1333,15 @@ export function parseMeasureNotation(input, options = {}) {
     const isDotted = durRaw.endsWith(".");
     let vexDuration = durRaw.replace(".", "");
     if (vexDuration === "e" || vexDuration === "er") vexDuration = "8";
-    const durKey = isDotted ? `${vexDuration}.` : vexDuration;
+    let tuplet = null;
+    if (vexDuration === "8t") {
+      tuplet = 3;
+      vexDuration = "8";
+    } else if (vexDuration === "qt") {
+      tuplet = 3;
+      vexDuration = "q";
+    }
+    const durKey = isDotted ? `${vexDuration}.` : (tuplet === 3 ? `${vexDuration}t` : vexDuration);
     const durationBeats = DUR_TO_BEATS[durKey] || DUR_TO_BEATS[vexDuration] || 1;
     const symbol = DUR_TO_SYMBOL[durKey] || DUR_TO_SYMBOL[vexDuration] || "1/4";
 
@@ -468,6 +1357,7 @@ export function parseMeasureNotation(input, options = {}) {
         accidental: null,
         duration: vexDuration,
         isDotted,
+        tuplet,
         vexDuration: `${vexDuration}r`,
         durationBeats,
         symbol: "REST",
@@ -485,8 +1375,8 @@ export function parseMeasureNotation(input, options = {}) {
 
     if (/^CHORD:/i.test(head)) {
       const chordLabel = inlineChord || head.replace(/^CHORD:/i, "").trim() || defaultChord || "C";
-      const keyNorm = chordLabel.toUpperCase();
-      const positions = CHORD_POSITIONS[keyNorm] || CHORD_POSITIONS["C"];
+      const keyNorm = normalizeChordLookupKey(chordLabel);
+      const positions = CHORD_POSITIONS[keyNorm] || CHORD_POSITIONS[chordLabel.toUpperCase()] || CHORD_POSITIONS["C"];
       events.push({
         beat: beatCursor,
         isRest: false,
@@ -498,6 +1388,7 @@ export function parseMeasureNotation(input, options = {}) {
         accidental: null,
         duration: vexDuration,
         isDotted,
+        tuplet,
         vexDuration,
         durationBeats,
         symbol,
@@ -519,7 +1410,7 @@ export function parseMeasureNotation(input, options = {}) {
     const inferred = OPEN_POSITION_GUITAR_MAP[pitchInfo.concertPitch] || { string: 1, fret: 0, finger: 0 };
     const finalStr = stringVal !== null ? stringVal : inferred.string;
     const finalFret = fretVal !== null ? fretVal : inferred.fret;
-    const finalFinger = inferFingerFromFret(finalFret);
+    const finalFinger = fingerOverride !== null ? fingerOverride : (fretVal !== null ? inferFingerFromFret(finalFret) : inferred.finger);
 
     events.push({
       beat: beatCursor,
@@ -532,6 +1423,7 @@ export function parseMeasureNotation(input, options = {}) {
       accidental: pitchInfo.accidental,
       duration: vexDuration,
       isDotted,
+      tuplet,
       vexDuration,
       durationBeats,
       symbol,
@@ -687,17 +1579,32 @@ export function buildCurriculumMeasures(rawMeasures, defaults = {}) {
 }
 
 export function buildExerciseFromCurriculum(exDef) {
-  const tsStr = exDef.timeSignature || "4/4";
+  const tsStr = Array.isArray(exDef.timeSignature)
+    ? exDef.timeSignature.join("/")
+    : (exDef.timeSignature || "4/4");
   const tsArr = tsStr.split("/").map(n => parseInt(n, 10));
-  const { measures, tabData } = buildCurriculumMeasures(exDef.measures, {
+  const rawMeasures = exDef.measures || [];
+  const { measures, tabData } = buildCurriculumMeasures(rawMeasures, {
     clef: exDef.clef || "treble",
     notationMode: exDef.notationMode || "standard",
     timeSignature: tsStr,
     transposeOctave: exDef.transposeOctave !== undefined ? exDef.transposeOctave : 1
   });
+  const bpmObj = exDef.bpm && typeof exDef.bpm === "object" ? exDef.bpm : null;
+  const pageFromStr = inferPageNumFromStrings(exDef.page, exDef.title, exDef.description, exDef.directions);
+  const pageNumMatch = !pageFromStr && exDef.page ? String(exDef.page).match(/(\d+)/) : null;
+  const resolvedPdfPage = exDef.pdfPage || pageFromStr || (pageNumMatch ? parseInt(pageNumMatch[1], 10) : null);
 
   return {
     ...exDef,
+    description: exDef.description || exDef.directions || "",
+    pdfPage: resolvedPdfPage,
+    clef: exDef.clef || "treble",
+    notationMode: exDef.notationMode || "standard",
+    hasBookTab: exDef.hasBookTab !== undefined ? exDef.hasBookTab : rawMeasures.some(m => typeof m === "string" ? m.includes("@") : (m && m.notes && m.notes.includes("@") && !m.notes.includes("@all"))),
+    defaultBpm: exDef.defaultBpm || (bpmObj ? bpmObj.slow : 65),
+    medBpm: exDef.medBpm || (bpmObj ? bpmObj.med : undefined),
+    goalBpm: exDef.goalBpm || (bpmObj ? bpmObj.goal : 96),
     timeSignature: tsArr,
     timeSignatureString: tsStr,
     measures,
@@ -4120,22 +5027,7 @@ export const CURRICULUM_EXERCISES = {
    * Sessions 7–20 Page-by-Page Transcription Registry
    * Sessions 1–6 and Bonus Workshops 1–3 above are 100% transcribed from PDF.
    */
-  pendingSessionsTemplate: [
-    { sessionNumber: 7, pdfStartPage: 43, status: "pending-pdf-transcription" },
-    { sessionNumber: 8, pdfStartPage: 48, status: "pending-pdf-transcription" },
-    { sessionNumber: 9, pdfStartPage: 52, status: "pending-pdf-transcription" },
-    { sessionNumber: 10, pdfStartPage: 57, status: "pending-pdf-transcription" },
-    { sessionNumber: 11, pdfStartPage: 63, status: "pending-pdf-transcription" },
-    { sessionNumber: 12, pdfStartPage: 67, status: "pending-pdf-transcription" },
-    { sessionNumber: 13, pdfStartPage: 71, status: "pending-pdf-transcription" },
-    { sessionNumber: 14, pdfStartPage: 76, status: "pending-pdf-transcription" },
-    { sessionNumber: 15, pdfStartPage: 80, status: "pending-pdf-transcription" },
-    { sessionNumber: 16, pdfStartPage: 85, status: "pending-pdf-transcription" },
-    { sessionNumber: 17, pdfStartPage: 89, status: "pending-pdf-transcription" },
-    { sessionNumber: 18, pdfStartPage: 93, status: "pending-pdf-transcription" },
-    { sessionNumber: 19, pdfStartPage: 98, status: "pending-pdf-transcription" },
-    { sessionNumber: 20, pdfStartPage: 102, status: "pending-pdf-transcription" }
-  ]
+  pendingSessionsTemplate: []
 };
 
 function inferPageNumFromStrings(...texts) {
@@ -4181,8 +5073,15 @@ function normalizeBookTree(sessions, bookCategory) {
 export function mergeVerifiedCurriculumIntoCourses(legacyCourses) {
   if (!legacyCourses || !Array.isArray(legacyCourses.lessonBook)) return legacyCourses;
 
+  const allLessonSessions = [
+    ...CURRICULUM_EXERCISES.lessonBook,
+    ...getLessonSessions7to10(buildExerciseFromCurriculum),
+    ...getLessonSessions11to15(buildExerciseFromCurriculum),
+    ...getLessonSessions16to20(buildExerciseFromCurriculum)
+  ];
+
   const verifiedBySession = new Map(
-    CURRICULUM_EXERCISES.lessonBook.map(s => [s.sessionNumber, s])
+    allLessonSessions.map(s => [s.sessionNumber, s])
   );
 
   legacyCourses.lessonBook = normalizeBookTree(
@@ -4205,8 +5104,16 @@ export function mergeVerifiedCurriculumIntoCourses(legacyCourses) {
     "lessonBook"
   );
 
+  const allBonusSessions = [
+    ...CURRICULUM_EXERCISES.bonusWorkshop,
+    ...getWorkshopSessions4to6(buildExerciseFromCurriculum),
+    ...getWorkshopSessions7to10(buildExerciseFromCurriculum),
+    ...getWorkshopSessions11to15(buildExerciseFromCurriculum),
+    ...getWorkshopSessions16to20(buildExerciseFromCurriculum)
+  ];
+
   const bonusSessionsByNum = new Map(
-    (CURRICULUM_EXERCISES.bonusWorkshop || []).map(s => [s.sessionNumber, s])
+    allBonusSessions.map(s => [s.sessionNumber, s])
   );
 
   if (Array.isArray(legacyCourses.bonusWorkshop)) {

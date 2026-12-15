@@ -37,8 +37,31 @@ Write-Host "Reading exercises.js..."
 $exercisesJs = [System.IO.File]::ReadAllText((Join-Path $root "exercises.js"), [System.Text.Encoding]::UTF8)
 $exercisesJs = $exercisesJs -replace "export\s+const\s+GUITAR_COURSES", "const GUITAR_COURSES"
 
+Write-Host "Reading src/data/verified/*.js..."
+$verifiedFiles = @(
+    "src\data\verified\lesson_7_10.js",
+    "src\data\verified\lesson_11_15.js",
+    "src\data\verified\lesson_16_20.js",
+    "src\data\verified\workshop_4_6.js",
+    "src\data\verified\workshop_7_10.js",
+    "src\data\verified\workshop_11_15.js",
+    "src\data\verified\workshop_16_20.js"
+)
+$verifiedJsList = @()
+foreach ($vf in $verifiedFiles) {
+    $vfPath = Join-Path $root $vf
+    if (Test-Path $vfPath) {
+        $vfRaw = [System.IO.File]::ReadAllText($vfPath, [System.Text.Encoding]::UTF8)
+        $vfRaw = $vfRaw -replace 'import\s*\{[^}]+\}\s*from\s*["''][^"'']+["''];?', ''
+        $vfRaw = $vfRaw -replace "export\s+(const|function|class)\s+", '$1 '
+        $verifiedJsList += $vfRaw
+    }
+}
+$verifiedBundleJs = $verifiedJsList -join "`n"
+
 Write-Host "Reading src/data/curriculumExercises.js..."
 $curriculumJs = [System.IO.File]::ReadAllText((Join-Path $root "src\data\curriculumExercises.js"), [System.Text.Encoding]::UTF8)
+$curriculumJs = $curriculumJs -replace 'import\s*\{[^}]+\}\s*from\s*["''][^"'']+["''];?', ''
 $curriculumJs = $curriculumJs -replace "export\s+(const|function|class)\s+", '$1 '
 
 Write-Host "Reading src/components/ScoreRenderer.js..."
@@ -675,6 +698,7 @@ Write-Host "Assembling final bundle..."
 $sb = New-Object System.Text.StringBuilder
 [void]$sb.AppendLine($htmlHeader)
 [void]$sb.AppendLine($exercisesJs)
+[void]$sb.AppendLine($verifiedBundleJs)
 [void]$sb.AppendLine($curriculumJs)
 [void]$sb.AppendLine($scoreRendererJs)
 [void]$sb.AppendLine($audioJs)
