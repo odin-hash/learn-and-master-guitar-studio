@@ -224,7 +224,7 @@ export class GuitarMasterApp {
           list.push({
             ...ex,
             topicId,
-            topicPdfPage: topic.pdfPage || ex.pdfPage || 1,
+            topicPdfPage: ex.pdfPage || topic.pdfPage || 1,
             exerciseNumberInTopic: ex.exerciseNumberInTopic || (eIdx + 1),
             bookCategory: "lessonBook",
             bookName: "Lesson Book",
@@ -244,7 +244,7 @@ export class GuitarMasterApp {
           list.push({
             ...ex,
             topicId,
-            topicPdfPage: topic.pdfPage || ex.pdfPage || 1,
+            topicPdfPage: ex.pdfPage || topic.pdfPage || 1,
             exerciseNumberInTopic: ex.exerciseNumberInTopic || (eIdx + 1),
             bookCategory: "bonusWorkshop",
             bookName: "Bonus Workshop",

@@ -845,31 +845,46 @@ export function getLessonSessions11to15(buildExerciseFromCurriculum) {
               timeSignature: [4, 4],
               bpm: { slow: 70, med: 95, goal: 120 },
               chord: "A",
-              directions: "Key of A (F#, C#, G#): Pluck double-stops crisply while alternating open A bass notes and chromatic hammer-ons.",
+              directions: "Key of A (p. 81): Pluck double-stops crisply while alternating open A bass notes and chromatic hammer-ons.",
               measures: [
                 { chord: "A", notes: "R/h, A2/8@5:0, C3/8@5:3, C#3/q@5:4" },
                 { chord: "A", notes: "A2/q@5:0, A3/q@3:2, A2/q@5:0, E4/8@2:5, C#4/8@3:6" },
-                { chord: "A", notes: "G4/q@3:5, F#4/q@3:4, C3/8@5:3, C#3/8@5:4, E4/q@2:5" },
+                { chord: "A", notes: "C4/q@3:5, B3/q@3:4, C3/8@5:3, C#3/8@5:4, A3/q@3:2" },
                 { chord: "A", notes: "A2/q@5:0, A3/q@3:2, A2/q@5:0, E4/8@2:5, C#4/8@3:6" },
-                { chord: "A", notes: "G4/q@3:5, F#4/q@3:4, C3/8@5:3, C#3/8@5:4, E4/q@2:5" },
-                { chord: "A", notes: "A3/q@3:2, G#3/q@3:1, C3/8@5:3, C#3/8@5:4, E4/q@1:0" },
-                { chord: "A", notes: "G3/8t@4:5, F#3/8t@4:4, E3/8t@4:2, G3/8t@5:3, E3/8t@5:0, C#3/8t@5:4, CHORD:A/h@all!A" }
+                { chord: "A", notes: "C4/q@3:5, B3/q@3:4, C3/8@5:3, C#3/8@5:4, A3/q@3:2" },
+                { chord: "A", notes: "A3/q@3:2, G#3/q@3:1, C3/8@5:3, C#3/8@5:4, G3/q@3:0" },
+                { chord: "A", notes: "F3/8t@4:3, E3/8t@4:2, D3/8t@4:0, C3/8t@5:3, A2/8t@5:0, A2/8t@5:0, CHORD:A/h@all!A" }
               ]
             }),
             buildExerciseFromCurriculum({
-              id: "l15-country-bends-arp",
+              id: "l15-country-bends",
               session: 15,
-              title: "Country Bends & Arpeggio Example",
+              title: "Country Bends Example (In G, p. 82)",
+              page: "p. 82",
+              timeSignature: [4, 4],
+              bpm: { slow: 65, med: 88, goal: 112 },
+              chord: "G",
+              directions: "Lesson Book p. 82: Classic pedal-steel whole-step pre-bends and oblique double-stop bends in G (8va).",
+              measures: [
+                { chord: "G", notes: "B4/8@2:12, D5/8@1:10, B4/8@2:12, A4/8@2:10, G4/8@2:8, E4/8@3:9, D4/q@4:12" },
+                { chord: "G", notes: "D5/8@2:15, D5/8@2:15, D5/8@2:15, D5/8@2:15, C5/8@2:13, B4/q.@2:12" },
+                { chord: "G", notes: "R/8, B5/8@1:19, A5/h@2:18, A5/q@2:18" }
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "l15-country-arp",
+              session: 15,
+              title: "Country Arpeggio Example (In A, p. 82)",
               page: "p. 82",
               timeSignature: [4, 4],
               bpm: { slow: 65, med: 88, goal: 112 },
               chord: "A",
-              directions: "Practice the pedal-steel bend lick in G followed by the cascading Country Arpeggio in A.",
+              directions: "Lesson Book p. 82: Cascading open-string country blues arpeggio descending in A.",
               measures: [
-                { chord: "G", notes: "A4/8@2:10, B4/8@2:12, G5/q@1:15, A4/8@2:10, F#4/8@3:11, E4/8@4:9, D4/8@4:7" },
-                { chord: "G", notes: "C5/8@2:13, D5/8@2:15, B4/8@2:12, A4/8@2:10, G4/h@3:12" },
-                { chord: "A", notes: "A5/8@1:5, G5/8@2:8, E5/8@1:0, D#5/8@2:4, E5/8@3:7, C#5/8@2:2, A4/8@3:2, G4/8@3:0" },
-                { chord: "A", notes: "F#4/8@4:4, E4/8@4:2, C#4/8@5:4, B3/8@5:2, A3/8@5:0, E3/8@6:0, CHORD:A/q@all!A" }
+                { chord: "A", notes: "A4/8@1:5, G4/8@2:8, E4/8@1:0, Eb4/8@2:4, D4/8@3:7, C4/8@3:5, C#4/8@3:6, B3/8@3:4" },
+                { chord: "A", notes: "F#3/8@4:4, D4/8@3:7, G3/8@3:0, E3/8@4:2, B2/8@5:2, A2/8@5:0, C#3/8@5:4, CHORD:A/8@all!A" },
+                { chord: "A", notes: "E3/8@4:2, G3/8@3:0, D3/8@4:0, Bb2/8@5:1, A2/8@5:0, C3/8@5:3, C#3/8@5:4, A2/8@5:0" },
+                { chord: "A", notes: "CHORD:A/w@all!A" }
               ]
             }),
             buildExerciseFromCurriculum({

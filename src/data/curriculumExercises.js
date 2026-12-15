@@ -539,6 +539,14 @@ const CHORD_POSITIONS = {
     { str: 2, fret: 4, finger: 1 },
     { str: 1, fret: 4, finger: 1 }
   ],
+  "AB7": [
+    { str: 6, fret: 4, finger: 1 },
+    { str: 5, fret: 6, finger: 3 },
+    { str: 4, fret: 4, finger: 1 },
+    { str: 3, fret: 5, finger: 2 },
+    { str: 2, fret: 4, finger: 1 },
+    { str: 1, fret: 4, finger: 1 }
+  ],
   "ABSUS": [
     { str: 6, fret: 4, finger: 1 },
     { str: 5, fret: 6, finger: 3 },
@@ -707,6 +715,13 @@ const CHORD_POSITIONS = {
     { str: 3, fret: 4, finger: 3 },
     { str: 2, fret: 4, finger: 4 },
     { str: 1, fret: 2, finger: 1 }
+  ],
+  "B2": [
+    { str: 5, fret: 2, finger: 1 },
+    { str: 4, fret: 4, finger: 3 },
+    { str: 3, fret: 4, finger: 4 },
+    { str: 2, fret: 0, finger: 0 },
+    { str: 1, fret: 0, finger: 0 }
   ],
   "BAUG": [
     { str: 5, fret: 2, finger: 1 },
@@ -992,6 +1007,13 @@ const CHORD_POSITIONS = {
     { str: 4, fret: 8, finger: 3 },
     { str: 3, fret: 8, finger: 4 }
   ],
+  "EB7": [
+    { str: 5, fret: 6, finger: 1 },
+    { str: 4, fret: 8, finger: 3 },
+    { str: 3, fret: 6, finger: 1 },
+    { str: 2, fret: 8, finger: 4 },
+    { str: 1, fret: 6, finger: 1 }
+  ],
   "EBM": [
     { str: 5, fret: 6, finger: 1 },
     { str: 4, fret: 8, finger: 3 },
@@ -1185,6 +1207,7 @@ const DUR_TO_BEATS = {
   "8t": 1 / 3,
   "qt": 2 / 3,
   "16": 0.25,
+  "16t": 1 / 6,
   "16.": 0.375
 };
 
@@ -1203,6 +1226,7 @@ const DUR_TO_SYMBOL = {
   "8t": "1/12",
   "qt": "1/6",
   "16": "1/16",
+  "16t": "1/24",
   "16.": "3/32"
 };
 
@@ -1340,6 +1364,9 @@ export function parseMeasureNotation(input, options = {}) {
     } else if (vexDuration === "qt") {
       tuplet = 3;
       vexDuration = "q";
+    } else if (vexDuration === "16t") {
+      tuplet = 3;
+      vexDuration = "16";
     }
     const durKey = isDotted ? `${vexDuration}.` : (tuplet === 3 ? `${vexDuration}t` : vexDuration);
     const durationBeats = DUR_TO_BEATS[durKey] || DUR_TO_BEATS[vexDuration] || 1;
@@ -2579,10 +2606,10 @@ export const CURRICULUM_EXERCISES = {
               goalBpm: 88,
               concepts: ["Eighth Pairs", "Quarter Rests", "Strings 1 & 2"],
               measures: [
-                "C4/q@2:1[Down], C4/8@2:1[Down], C4/8@2:1[Up], D4/q@2:3[Down], D4/q@2:3[Down]",
+                "C4/q@2:1[Down], C4/8@2:1[Down], C4/8@2:1[Up], D4/q@2:3[Down], D4/8@2:3[Down], D4/8@2:3[Up]",
                 "E4/8@1:0[Down], E4/8@1:0[Up], E4/q@1:0[Down], C4/q@2:1[Down], R/q",
                 "G4/8@1:3[Down], G4/8@1:3[Up], F4/8@1:1[Down], F4/8@1:1[Up], E4/8@1:0[Down], E4/8@1:0[Up], D4/8@2:3[Down], D4/8@2:3[Up]",
-                "C4/q@2:1[Down], R/q, E4/h@1:0[Down]"
+                "C4/q@2:1[Down], R/q, D4/h@2:3[Down]"
               ]
             }),
             buildExerciseFromCurriculum({
@@ -2845,9 +2872,9 @@ export const CURRICULUM_EXERCISES = {
               concepts: ["Key of C", "C & G7 Chords", "Repertoire"],
               measures: [
                 { chord: "C", notes: "C4/q@2:1, C4/q@2:1, D4/q@2:3, E4/q@1:0" },
-                { chord: "C", notes: "C4/q@2:1, E4/q@1:0, D4/h@2:3" },
+                { chord: "C", notes: "C4/q@2:1, E4/q@1:0, D4/q@2:3, G3/q@3:0" },
                 { chord: "C", notes: "C4/q@2:1, C4/q@2:1, D4/q@2:3, E4/q@1:0" },
-                { chord: "C", notes: "C4/h@2:1, B3/h@2:0!G7" },
+                { chord: "C", notes: "C4/h@2:1, B3/q@2:0!G7, G3/q@3:0" },
                 { chord: "C", notes: "C4/q@2:1, C4/q@2:1, D4/q@2:3, E4/q@1:0" },
                 { chord: "C", notes: "F4/q@1:1, E4/q@1:0, D4/q@2:3, C4/q@2:1" },
                 { chord: "G7", notes: "B3/q@2:0, G3/q@3:0, A3/q@3:2, B3/q@2:0" },
@@ -2869,7 +2896,7 @@ export const CURRICULUM_EXERCISES = {
               measures: [
                 { chord: "G", notes: "R/q, G3/q@3:0, B3/q@2:0, C4/q@2:1" },
                 { chord: "G", notes: "D4/w~@2:3" },
-                { chord: "G", notes: "~D4/q@2:3, G3/q@3:0, B3/q@2:0, C4/q@2:1" },
+                { chord: "G", notes: "R/q, G3/q@3:0, B3/q@2:0, C4/q@2:1" },
                 { chord: "G", notes: "D4/w@2:3" },
                 { chord: "G", notes: "R/q, G3/q@3:0, B3/q@2:0, C4/q@2:1" },
                 { chord: "G", notes: "D4/h@2:3, B3/h@2:0" },
@@ -2878,8 +2905,8 @@ export const CURRICULUM_EXERCISES = {
                 { chord: "D7", notes: "~A3/h@3:2, B3/q@2:0, A3/q@3:2" },
                 { chord: "G", notes: "G3/h.@3:0, G3/q@3:0" },
                 { chord: "G", notes: "B3/h@2:0, D4/q@2:3, D4/q@2:3" },
-                { chord: "C", notes: "C4/w~@2:1" },
-                { chord: "C", notes: "~C4/h@2:1, R/q, B3/q@2:0" },
+                { chord: "C", notes: "D4/q@2:3, C4/h.~@2:1!C" },
+                { chord: "C", notes: "~C4/q@2:1, R/q, A3/q@3:2, B3/q@2:0" },
                 { chord: "G", notes: "D4/h@2:3, B3/h@2:0" },
                 { chord: "C", notes: "G3/h@3:0!C, A3/h@3:2!D" },
                 { chord: "G", notes: "G3/w~@3:0" },
@@ -3708,12 +3735,12 @@ export const CURRICULUM_EXERCISES = {
                 { chord: "C", notes: "C4/h.@2:1" },
                 { chord: "Dm", notes: "D4/h.@2:3" },
                 { chord: "G", notes: "B3/q@2:0, A3/q@3:2, G3/q@3:0" },
-                { chord: "Dm", notes: "A3/h@3:2, G3/q@3:0" },
+                { chord: "Dm", notes: "A3/q@3:2, B3/q@2:0, A3/q@3:2" },
                 { chord: "C", notes: "E3/h.@4:2" },
-                { chord: "C", notes: "C3/q@5:3, E3/q@4:2, G3/q@3:0" },
+                { chord: "C", notes: "C3/q@5:3, D3/q@4:0, E3/q@4:2" },
                 { chord: "Em", notes: "G3/h.@3:0" },
                 { chord: "Am", notes: "A3/h.@3:2" },
-                { chord: "D7", notes: "G3/q@3:0, E3/q@4:2, D3/q@4:0" },
+                { chord: "D7", notes: "G3/q@3:0, E3/q@4:2, C3/q@5:3" },
                 { chord: "G", notes: "D3/q@4:0, G3/h@3:0" },
                 { chord: "C", notes: "G3/q@3:0, E3/q@4:2, G3/q@3:0" },
                 { chord: "Dm", notes: "C4/h.@2:1" },
@@ -3721,17 +3748,17 @@ export const CURRICULUM_EXERCISES = {
                 { chord: "C", notes: "G3/q@3:0, E3/q@4:2, D3/q@4:0" },
                 { chord: "Am", notes: "C3/h.@5:3" },
                 { chord: "D", notes: "D3/h.@4:0" },
-                { chord: "G", notes: "D3/q@4:0, E3/q@4:2, G3/q@3:0" },
+                { chord: "G", notes: "E3/q@4:2, D3/q@4:0, E3/q@4:2" },
                 { chord: "C", notes: "G3/h.@3:0" },
                 { chord: "Dm", notes: "A3/h.@3:2" },
-                { chord: "G7", notes: "D3/q@4:0, G3/q@3:0, E3/q@4:2" },
+                { chord: "G7", notes: "D3/q@4:0, E3/q@4:2, D3/q@4:0" },
                 { chord: "C", notes: "C3/h.@5:3" }
               ]
             }),
             buildExerciseFromCurriculum({
               id: "lb-s5-song-america-mel",
               title: "Song: America The Beautiful - Full Arrangement (p. 36, CD #2 Tracks 5-7)",
-              description: "Lesson Book p. 36: Key of G (F#4 on 1st string 2nd fret). Starts on Beat 4 pickup D4; includes G, D7, E7, A7, D, Am, C chords.",
+              description: "Lesson Book p. 36: Key of G (all F notes are F#). Starts on Beat 4 pickup D3; includes G, D7, E7, A7, D, Am, C chords.",
               pdfPage: 36,
               clef: "treble",
               notationMode: "standard",
@@ -3741,23 +3768,23 @@ export const CURRICULUM_EXERCISES = {
               goalBpm: 96,
               concepts: ["Key of G (F#)", "Dotted Quarter-Eighth Rhythm", "Pickup Measure"],
               measures: [
-                "R/h., D4/q@2:3",
-                { chord: "G", notes: "D4/q.@2:3, B3/8@2:0, B3/q@2:0, D4/q@2:3" },
-                { chord: "D7", notes: "D4/q.@2:3, A3/8@3:2, A3/q@3:2, B3/q@2:0" },
-                { chord: "D7", notes: "C4/q@2:1, D4/q@2:3, E4/q@1:0, F#4/q@1:2" },
-                { chord: "G", notes: "D4/h.@2:3, D4/q@2:3" },
-                { chord: "G", notes: "D4/q.@2:3, B3/8@2:0, B3/q@2:0, D4/q@2:3" },
-                { chord: "D7", notes: "D4/q.@2:3, A3/8@3:2, A3/q@3:2, A4/q@1:5" },
-                { chord: "E7", notes: "G#4/q@1:4, A4/q@1:5!A7, E4/q@1:0, F#4/q@1:2" },
-                { chord: "D7", notes: "D4/h.@2:3, D4/q@2:3!G" },
-                { chord: "G", notes: "B4/q.@1:7, B4/8@1:7, A4/q@1:5, G4/q@1:3" },
-                { chord: "D", notes: "G4/q.@1:3, F#4/8@1:2!D7, F#4/q@1:2, G4/q@1:3" },
-                { chord: "Am", notes: "A4/q@1:5, F#4/q@1:2!D7, E4/q@1:0, D4/q@2:3" },
-                { chord: "G", notes: "G4/h.@1:3, G4/q@1:3" },
-                { chord: "C", notes: "G4/q.@1:3, E4/8@1:0, E4/q@1:0, G4/q@1:3" },
-                { chord: "G", notes: "G4/q.@1:3, D4/8@2:3, D4/q@2:3, D4/q@2:3" },
-                { chord: "Am", notes: "E4/q@1:0, G4/q@1:3!D7, D4/q@2:3, A4/q@1:5" },
-                { chord: "G", notes: "G4/h.@1:3, R/q" }
+                "R/h., D3/q@4:0",
+                { chord: "G", notes: "D3/q.@4:0, B2/8@5:2, B2/q@5:2, D3/q@4:0" },
+                { chord: "D7", notes: "D3/q.@4:0, A2/8@5:0, A2/q@5:0, B2/q@5:2" },
+                "C3/q@5:3, D3/q@4:0, E3/q@4:2, F#3/q@4:4",
+                { chord: "G", notes: "D3/h.@4:0, D3/q@4:0" },
+                "D3/q.@4:0, B2/8@5:2, B2/q@5:2, D3/q@4:0",
+                { chord: "D7", notes: "D3/q.@4:0, A2/8@5:0, A2/q@5:0, A3/q@3:2" },
+                { chord: "E7", notes: "G#3/q@3:1, A3/q@3:2!A7, B3/q@2:0, E3/q@4:2" },
+                { chord: "D7", notes: "A3/h.@3:2, D3/q@4:0" },
+                { chord: "G", notes: "B3/q.@2:0, B3/8@2:0, A3/q@3:2, G3/q@3:0" },
+                { chord: "D", notes: "G3/q.@3:0, F#3/8@4:4!D7, F#3/q@4:4, G3/q@3:0" },
+                { chord: "Am", notes: "A3/q@3:2, F#3/q@4:4!D7, E3/q@4:2, D3/q@4:0" },
+                { chord: "G", notes: "G3/h.@3:0, G3/q@3:0" },
+                { chord: "C", notes: "G3/q.@3:0, E3/8@4:2, E3/q@4:2, G3/q@3:0" },
+                { chord: "G", notes: "G3/q.@3:0, D3/8@4:0, D3/q@4:0, D3/q@4:0" },
+                { chord: "Am", notes: "E3/q@4:2, G3/q@3:0!D7, D3/q@4:0, A3/q@3:2" },
+                { chord: "G", notes: "G3/h.@3:0, R/q" }
               ]
             })
           ]
@@ -3895,6 +3922,57 @@ export const CURRICULUM_EXERCISES = {
               ]
             }),
             buildExerciseFromCurriculum({
+              id: "lb-s6-ties-1",
+              title: "Strumming with Ties #1: Without Tie vs With Tie (p. 38)",
+              description: "Lesson Book p. 38 Top #1: Bar 1 without tie (Down, Down-Up, Half-Diamond); Bar 2 ties Beat 2& Up-strum into Beat 3.",
+              pdfPage: 38,
+              clef: "treble",
+              notationMode: "chord-rhythm",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 68,
+              goalBpm: 96,
+              concepts: ["Tied Strumming Comparison", "Half Diamond"],
+              measures: [
+                { chord: "G", notes: "CHORD:G/q@all[Down], CHORD:G/8@all[Down], CHORD:G/8@all[Up], CHORD:G/h@all[Down]" },
+                { chord: "G", notes: "CHORD:G/q@all[Down], CHORD:G/8@all[Down], CHORD:G/8~@all[Up], ~CHORD:G/h@all" }
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "lb-s6-ties-2",
+              title: "Strumming with Ties #2: Pattern #1 Without Tie vs With Tie (p. 38)",
+              description: "Lesson Book p. 38 Top #2: Bar 1 without tie (D, D-U, D-U, D); Bar 2 ties Beat 2& across Beat 3 (D, D-U, tie U, D).",
+              pdfPage: 38,
+              clef: "treble",
+              notationMode: "chord-rhythm",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 68,
+              goalBpm: 96,
+              concepts: ["Tied Strumming Comparison", "Pattern #1"],
+              measures: [
+                { chord: "G", notes: "CHORD:G/q@all[Down], CHORD:G/8@all[Down], CHORD:G/8@all[Up], CHORD:G/8@all[Down], CHORD:G/8@all[Up], CHORD:G/q@all[Down]" },
+                { chord: "G", notes: "CHORD:G/q@all[Down], CHORD:G/8@all[Down], CHORD:G/8~@all[Up], ~CHORD:G/8@all, CHORD:G/8@all[Up], CHORD:G/q@all[Down]" }
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "lb-s6-ties-3",
+              title: "Strumming with Ties #3: Syncopated Up-Strum Comparison (p. 38)",
+              description: "Lesson Book p. 38 Top #3: Bar 1 D-U D-U Half-Diamond; Bar 2 ties Beat 2& Up-strum directly into Beat 3 Half-Diamond.",
+              pdfPage: 38,
+              clef: "treble",
+              notationMode: "chord-rhythm",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 68,
+              goalBpm: 96,
+              concepts: ["Tied Strumming Comparison", "Eighth Syncopation"],
+              measures: [
+                { chord: "G", notes: "CHORD:G/8@all[Down], CHORD:G/8@all[Up], CHORD:G/8@all[Down], CHORD:G/8@all[Up], CHORD:G/h@all[Down]" },
+                { chord: "G", notes: "CHORD:G/8@all[Down], CHORD:G/8@all[Up], CHORD:G/8@all[Down], CHORD:G/8~@all[Up], ~CHORD:G/h@all" }
+              ]
+            }),
+            buildExerciseFromCurriculum({
               id: "lb-s6-pat-1",
               title: "Three Basic Strumming Patterns (#1, #2, #3 Combined, p. 38)",
               description: "Lesson Book p. 38 bottom: Master the 3 foundational pop/rock strum patterns using G major: #1 D D U (tie) U D, #2 D U D U (tie) U D, #3 D U (tie) U (tie) U D.",
@@ -3938,9 +4016,28 @@ export const CURRICULUM_EXERCISES = {
               ]
             }),
             buildExerciseFromCurriculum({
+              id: "lb-s6-keyc-2",
+              title: "Key of C Chords #2: C - Am - G - Em (p. 39)",
+              description: "Lesson Book p. 39 Key of C #2: Eighth pairs + upbeat eighth + quarter rest across C, Am, G, Em.",
+              pdfPage: 39,
+              clef: "treble",
+              notationMode: "chord-rhythm",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 72,
+              goalBpm: 100,
+              concepts: ["Key of C Chords", "Upbeat Eighth Syncopation"],
+              measures: [
+                { chord: "C", notes: "CHORD:C/8@5-1[Down], CHORD:C/8@5-1[Up], CHORD:C/8@5-1[Down], CHORD:C/8@5-1[Up], R/8, CHORD:C/8@5-1[Up], R/q" },
+                { chord: "Am", notes: "CHORD:Am/8@5-1[Down], CHORD:Am/8@5-1[Up], CHORD:Am/8@5-1[Down], CHORD:Am/8@5-1[Up], R/8, CHORD:Am/8@5-1[Up], R/q" },
+                { chord: "G", notes: "CHORD:G/8@all[Down], CHORD:G/8@all[Up], CHORD:G/8@all[Down], CHORD:G/8@all[Up], R/8, CHORD:G/8@all[Up], R/q" },
+                { chord: "Em", notes: "CHORD:Em/8@all[Down], CHORD:Em/8@all[Up], CHORD:Em/8@all[Down], CHORD:Em/8@all[Up], R/8, CHORD:Em/8@all[Up], R/q" }
+              ]
+            }),
+            buildExerciseFromCurriculum({
               id: "lb-s6-keyc-3",
               title: "Key of C Chords #3: C - Am - Dm7 - G7 (p. 39)",
-              description: "Lesson Book p. 39 Key of C #3: Pattern #2 (I–vi–ii7–V7 turnaround in C).",
+              description: "Lesson Book p. 39 Key of C #3: Pattern #2 (I-vi-ii7-V7 turnaround in C).",
               pdfPage: 39,
               clef: "treble",
               notationMode: "chord-rhythm",
@@ -3954,6 +4051,63 @@ export const CURRICULUM_EXERCISES = {
                 { chord: "Am", notes: "CHORD:Am/8@5-1[Down], CHORD:Am/8@5-1[Up], CHORD:Am/8@5-1[Down], CHORD:Am/8~@5-1[Up], ~CHORD:Am/8@5-1, CHORD:Am/8@5-1[Up], CHORD:Am/q@5-1[Down]" },
                 { chord: "Dm7", notes: "CHORD:Dm7/8@4-1[Down], CHORD:Dm7/8@4-1[Up], CHORD:Dm7/8@4-1[Down], CHORD:Dm7/8~@4-1[Up], ~CHORD:Dm7/8@4-1, CHORD:Dm7/8@4-1[Up], CHORD:Dm7/q@4-1[Down]" },
                 { chord: "G7", notes: "CHORD:G7/8@all[Down], CHORD:G7/8@all[Up], CHORD:G7/8@all[Down], CHORD:G7/8~@all[Up], ~CHORD:G7/8@all, CHORD:G7/8@all[Up], CHORD:G7/q@all[Down]" }
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "lb-s6-keyc-4",
+              title: "Key of C Chords #4: Am7 - Em7 - G - C (p. 39)",
+              description: "Lesson Book p. 39 Key of C #4: Down-Up, (tie) Up + half rest through Am7, Em7, G, C.",
+              pdfPage: 39,
+              clef: "treble",
+              notationMode: "chord-rhythm",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 72,
+              goalBpm: 100,
+              concepts: ["Key of C Chords", "Half Rest Prep"],
+              measures: [
+                { chord: "Am7", notes: "CHORD:Am7/8@5-1[Down], CHORD:Am7/8~@5-1[Up], ~CHORD:Am7/8@5-1, CHORD:Am7/8@5-1[Up], R/h" },
+                { chord: "Em7", notes: "CHORD:Em7/8@all[Down], CHORD:Em7/8~@all[Up], ~CHORD:Em7/8@all, CHORD:Em7/8@all[Up], R/h" },
+                { chord: "G", notes: "CHORD:G/8@all[Down], CHORD:G/8~@all[Up], ~CHORD:G/8@all, CHORD:G/8@all[Up], R/h" },
+                { chord: "C", notes: "CHORD:C/8@5-1[Down], CHORD:C/8~@5-1[Up], ~CHORD:C/8@5-1, CHORD:C/8@5-1[Up], R/h" }
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "lb-s6-keyc-5",
+              title: "Key of C Chords #5: C - Em - Am - Dm (p. 39)",
+              description: "Lesson Book p. 39 Key of C #5: Strumming Pattern #1 through C, Em, Am, Dm.",
+              pdfPage: 39,
+              clef: "treble",
+              notationMode: "chord-rhythm",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 72,
+              goalBpm: 100,
+              concepts: ["Key of C Chords", "Pattern #1"],
+              measures: [
+                { chord: "C", notes: "CHORD:C/q@5-1[Down], CHORD:C/8@5-1[Down], CHORD:C/8~@5-1[Up], ~CHORD:C/8@5-1, CHORD:C/8@5-1[Up], CHORD:C/q@5-1[Down]" },
+                { chord: "Em", notes: "CHORD:Em/q@all[Down], CHORD:Em/8@all[Down], CHORD:Em/8~@all[Up], ~CHORD:Em/8@all, CHORD:Em/8@all[Up], CHORD:Em/q@all[Down]" },
+                { chord: "Am", notes: "CHORD:Am/q@5-1[Down], CHORD:Am/8@5-1[Down], CHORD:Am/8~@5-1[Up], ~CHORD:Am/8@5-1, CHORD:Am/8@5-1[Up], CHORD:Am/q@5-1[Down]" },
+                { chord: "Dm", notes: "CHORD:Dm/q@4-1[Down], CHORD:Dm/8@4-1[Down], CHORD:Dm/8~@4-1[Up], ~CHORD:Dm/8@4-1, CHORD:Dm/8@4-1[Up], CHORD:Dm/q@4-1[Down]" }
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "lb-s6-keyc-6",
+              title: "Key of C Chords #6: C - Am7 - G - G7 (p. 39)",
+              description: "Lesson Book p. 39 Key of C #6: Syncopated eighth-rest upbeat feel through C, Am7, G, G7.",
+              pdfPage: 39,
+              clef: "treble",
+              notationMode: "chord-rhythm",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 72,
+              goalBpm: 100,
+              concepts: ["Key of C Chords", "Rest Syncopation"],
+              measures: [
+                { chord: "C", notes: "CHORD:C/q@5-1[Down], R/8, CHORD:C/8@5-1[Up], R/h" },
+                { chord: "Am7", notes: "CHORD:Am7/q@5-1[Down], R/8, CHORD:Am7/8@5-1[Up], R/h" },
+                { chord: "G", notes: "CHORD:G/8@all[Down], CHORD:G/8@all[Up], R/q, CHORD:G/8@all[Down], CHORD:G/8@all[Up], R/q" },
+                { chord: "G7", notes: "CHORD:G7/q@all[Down], R/8, CHORD:G7/8@all[Up], R/h" }
               ]
             }),
             buildExerciseFromCurriculum({
@@ -3976,9 +4130,9 @@ export const CURRICULUM_EXERCISES = {
               ]
             }),
             buildExerciseFromCurriculum({
-              id: "lb-s6-keyd-1",
-              title: "Key of D Chords #1 & #3: D - Em - G - A & Asus (p. 40)",
-              description: "Lesson Book p. 40 Key of D: Pattern #1 through D, G, Asus, A.",
+              id: "lb-s6-keyg-2",
+              title: "Key of G Chords #2: G - Em - Am7 - Dsus (p. 40)",
+              description: "Lesson Book p. 40 Key of G #2: Four eighths, R/8 + 8[Up], R/q across G, Em, Am7, Dsus.",
               pdfPage: 40,
               clef: "treble",
               notationMode: "chord-rhythm",
@@ -3986,12 +4140,202 @@ export const CURRICULUM_EXERCISES = {
               timeSignature: "4/4",
               defaultBpm: 72,
               goalBpm: 100,
-              concepts: ["Key of D Chords", "Asus"],
+              concepts: ["Key of G Chords", "Upbeat Eighth Syncopation"],
+              measures: [
+                { chord: "G", notes: "CHORD:G/8@all[Down], CHORD:G/8@all[Up], CHORD:G/8@all[Down], CHORD:G/8@all[Up], R/8, CHORD:G/8@all[Up], R/q" },
+                { chord: "Em", notes: "CHORD:Em/8@all[Down], CHORD:Em/8@all[Up], CHORD:Em/8@all[Down], CHORD:Em/8@all[Up], R/8, CHORD:Em/8@all[Up], R/q" },
+                { chord: "Am7", notes: "CHORD:Am7/8@5-1[Down], CHORD:Am7/8@5-1[Up], CHORD:Am7/8@5-1[Down], CHORD:Am7/8@5-1[Up], R/8, CHORD:Am7/8@5-1[Up], R/q" },
+                { chord: "Dsus", notes: "CHORD:Dsus/8@4-1[Down], CHORD:Dsus/8@4-1[Up], CHORD:Dsus/8@4-1[Down], CHORD:Dsus/8@4-1[Up], R/8, CHORD:Dsus/8@4-1[Up], R/q" }
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "lb-s6-keyg-3",
+              title: "Key of G Chords #3: G - Em7 - Am - D (p. 40)",
+              description: "Lesson Book p. 40 Key of G #3: Strumming Pattern #2 across G, Em7, Am, D.",
+              pdfPage: 40,
+              clef: "treble",
+              notationMode: "chord-rhythm",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 72,
+              goalBpm: 100,
+              concepts: ["Key of G Chords", "Pattern #2"],
+              measures: [
+                { chord: "G", notes: "CHORD:G/8@all[Down], CHORD:G/8@all[Up], CHORD:G/8@all[Down], CHORD:G/8~@all[Up], ~CHORD:G/8@all, CHORD:G/8@all[Up], CHORD:G/q@all[Down]" },
+                { chord: "Em7", notes: "CHORD:Em7/8@all[Down], CHORD:Em7/8@all[Up], CHORD:Em7/8@all[Down], CHORD:Em7/8~@all[Up], ~CHORD:Em7/8@all, CHORD:Em7/8@all[Up], CHORD:Em7/q@all[Down]" },
+                { chord: "Am", notes: "CHORD:Am/8@5-1[Down], CHORD:Am/8@5-1[Up], CHORD:Am/8@5-1[Down], CHORD:Am/8~@5-1[Up], ~CHORD:Am/8@5-1, CHORD:Am/8@5-1[Up], CHORD:Am/q@5-1[Down]" },
+                { chord: "D", notes: "CHORD:D/8@4-1[Down], CHORD:D/8@4-1[Up], CHORD:D/8@4-1[Down], CHORD:D/8~@4-1[Up], ~CHORD:D/8@4-1, CHORD:D/8@4-1[Up], CHORD:D/q@4-1[Down]" }
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "lb-s6-keyg-4",
+              title: "Key of G Chords #4: Em - Am7 - Dsus - D7 (p. 40)",
+              description: "Lesson Book p. 40 Key of G #4: Down-Up, (tie) Up + half rest through Em, Am7, Dsus, D7.",
+              pdfPage: 40,
+              clef: "treble",
+              notationMode: "chord-rhythm",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 72,
+              goalBpm: 100,
+              concepts: ["Key of G Chords", "Half Rest Prep"],
+              measures: [
+                { chord: "Em", notes: "CHORD:Em/8@all[Down], CHORD:Em/8~@all[Up], ~CHORD:Em/8@all, CHORD:Em/8@all[Up], R/h" },
+                { chord: "Am7", notes: "CHORD:Am7/8@5-1[Down], CHORD:Am7/8~@5-1[Up], ~CHORD:Am7/8@5-1, CHORD:Am7/8@5-1[Up], R/h" },
+                { chord: "Dsus", notes: "CHORD:Dsus/8@4-1[Down], CHORD:Dsus/8~@4-1[Up], ~CHORD:Dsus/8@4-1, CHORD:Dsus/8@4-1[Up], R/h" },
+                { chord: "D7", notes: "CHORD:D7/8@4-1[Down], CHORD:D7/8~@4-1[Up], ~CHORD:D7/8@4-1, CHORD:D7/8@4-1[Up], R/h" }
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "lb-s6-keyg-5",
+              title: "Key of G Chords #5: G - D - Em - C (p. 40)",
+              description: "Lesson Book p. 40 Key of G #5: Classic pop/rock I-V-vi-IV progression with Pattern #1.",
+              pdfPage: 40,
+              clef: "treble",
+              notationMode: "chord-rhythm",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 72,
+              goalBpm: 100,
+              concepts: ["I-V-vi-IV", "Pattern #1"],
+              measures: [
+                { chord: "G", notes: "CHORD:G/q@all[Down], CHORD:G/8@all[Down], CHORD:G/8~@all[Up], ~CHORD:G/8@all, CHORD:G/8@all[Up], CHORD:G/q@all[Down]" },
+                { chord: "D", notes: "CHORD:D/q@4-1[Down], CHORD:D/8@4-1[Down], CHORD:D/8~@4-1[Up], ~CHORD:D/8@4-1, CHORD:D/8@4-1[Up], CHORD:D/q@4-1[Down]" },
+                { chord: "Em", notes: "CHORD:Em/q@all[Down], CHORD:Em/8@all[Down], CHORD:Em/8~@all[Up], ~CHORD:Em/8@all, CHORD:Em/8@all[Up], CHORD:Em/q@all[Down]" },
+                { chord: "C", notes: "CHORD:C/q@5-1[Down], CHORD:C/8@5-1[Down], CHORD:C/8~@5-1[Up], ~CHORD:C/8@5-1, CHORD:C/8@5-1[Up], CHORD:C/q@5-1[Down]" }
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "lb-s6-keyg-6",
+              title: "Key of G Chords #6: G - Em7 - Am7/D7 - G (p. 40)",
+              description: "Lesson Book p. 40 Key of G #6: Syncopated rest entries plus rapid split-bar Am7 -> D7 cadence.",
+              pdfPage: 40,
+              clef: "treble",
+              notationMode: "chord-rhythm",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 72,
+              goalBpm: 100,
+              concepts: ["Key of G Chords", "Split-Bar Cadence"],
+              measures: [
+                { chord: "G", notes: "CHORD:G/q@all[Down], R/8, CHORD:G/8@all[Up], R/h" },
+                { chord: "Em7", notes: "CHORD:Em7/q@all[Down], R/8, CHORD:Em7/8@all[Up], R/h" },
+                { chord: "Am7", notes: "CHORD:Am7/8@5-1[Down], CHORD:Am7/8@5-1[Up], R/q, CHORD:D7/8@4-1[Down]!D7, CHORD:D7/8@4-1[Up], R/q" },
+                { chord: "G", notes: "CHORD:G/q@all[Down], R/8, CHORD:G/8@all[Up], R/h" }
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "lb-s6-keyd-1",
+              title: "Key of D Chords #1: D - Em - G - A (p. 40)",
+              description: "Lesson Book p. 40 Key of D #1: Strumming Pattern #1 through D, Em, G, A.",
+              pdfPage: 40,
+              clef: "treble",
+              notationMode: "chord-rhythm",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 72,
+              goalBpm: 100,
+              concepts: ["Key of D Chords", "Pattern #1"],
               measures: [
                 { chord: "D", notes: "CHORD:D/q@4-1[Down], CHORD:D/8@4-1[Down], CHORD:D/8~@4-1[Up], ~CHORD:D/8@4-1, CHORD:D/8@4-1[Up], CHORD:D/q@4-1[Down]" },
+                { chord: "Em", notes: "CHORD:Em/q@all[Down], CHORD:Em/8@all[Down], CHORD:Em/8~@all[Up], ~CHORD:Em/8@all, CHORD:Em/8@all[Up], CHORD:Em/q@all[Down]" },
+                { chord: "G", notes: "CHORD:G/q@all[Down], CHORD:G/8@all[Down], CHORD:G/8~@all[Up], ~CHORD:G/8@all, CHORD:G/8@all[Up], CHORD:G/q@all[Down]" },
+                { chord: "A", notes: "CHORD:A/q@5-1[Down], CHORD:A/8@5-1[Down], CHORD:A/8~@5-1[Up], ~CHORD:A/8@5-1, CHORD:A/8@5-1[Up], CHORD:A/q@5-1[Down]" }
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "lb-s6-keyd-2",
+              title: "Key of D Chords #2: D7 - Em7 - A7 - G7 (p. 40)",
+              description: "Lesson Book p. 40 Key of D #2: Quarter, Down-Up, tied Beat 2& into Half-Diamond across D7, Em7, A7, G7.",
+              pdfPage: 40,
+              clef: "treble",
+              notationMode: "chord-rhythm",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 72,
+              goalBpm: 100,
+              concepts: ["Key of D Chords", "Seventh Chords"],
+              measures: [
+                { chord: "D7", notes: "CHORD:D7/q@4-1[Down], CHORD:D7/8@4-1[Down], CHORD:D7/8~@4-1[Up], ~CHORD:D7/h@4-1" },
+                { chord: "Em7", notes: "CHORD:Em7/q@all[Down], CHORD:Em7/8@all[Down], CHORD:Em7/8~@all[Up], ~CHORD:Em7/h@all" },
+                { chord: "A7", notes: "CHORD:A7/q@5-1[Down], CHORD:A7/8@5-1[Down], CHORD:A7/8~@5-1[Up], ~CHORD:A7/h@5-1" },
+                { chord: "G7", notes: "CHORD:G7/q@all[Down], CHORD:G7/8@all[Down], CHORD:G7/8~@all[Up], ~CHORD:G7/h@all" }
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "lb-s6-keyd-3",
+              title: "Key of D Chords #3: D - G - Asus - A (p. 40)",
+              description: "Lesson Book p. 40 Key of D #3: Strumming Pattern #2 through D, G, Asus, A.",
+              pdfPage: 40,
+              clef: "treble",
+              notationMode: "chord-rhythm",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 72,
+              goalBpm: 100,
+              concepts: ["Key of D Chords", "Asus", "Pattern #2"],
+              measures: [
+                { chord: "D", notes: "CHORD:D/8@4-1[Down], CHORD:D/8@4-1[Up], CHORD:D/8@4-1[Down], CHORD:D/8~@4-1[Up], ~CHORD:D/8@4-1, CHORD:D/8@4-1[Up], CHORD:D/q@4-1[Down]" },
+                { chord: "G", notes: "CHORD:G/8@all[Down], CHORD:G/8@all[Up], CHORD:G/8@all[Down], CHORD:G/8~@all[Up], ~CHORD:G/8@all, CHORD:G/8@all[Up], CHORD:G/q@all[Down]" },
+                { chord: "Asus", notes: "CHORD:Asus/8@5-1[Down], CHORD:Asus/8@5-1[Up], CHORD:Asus/8@5-1[Down], CHORD:Asus/8~@5-1[Up], ~CHORD:Asus/8@5-1, CHORD:Asus/8@5-1[Up], CHORD:Asus/q@5-1[Down]" },
+                { chord: "A", notes: "CHORD:A/8@5-1[Down], CHORD:A/8@5-1[Up], CHORD:A/8@5-1[Down], CHORD:A/8~@5-1[Up], ~CHORD:A/8@5-1, CHORD:A/8@5-1[Up], CHORD:A/q@5-1[Down]" }
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "lb-s6-keyd-4",
+              title: "Key of D Chords #4: D - A7 - Em7 - G (p. 41)",
+              description: "Lesson Book p. 41 Key of D #4: Strumming Pattern #2 across D, A7, Em7, G.",
+              pdfPage: 41,
+              clef: "treble",
+              notationMode: "chord-rhythm",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 72,
+              goalBpm: 100,
+              concepts: ["Key of D Chords", "Pattern #2"],
+              measures: [
+                { chord: "D", notes: "CHORD:D/8@4-1[Down], CHORD:D/8@4-1[Up], CHORD:D/8@4-1[Down], CHORD:D/8~@4-1[Up], ~CHORD:D/8@4-1, CHORD:D/8@4-1[Up], CHORD:D/q@4-1[Down]" },
+                { chord: "A7", notes: "CHORD:A7/8@5-1[Down], CHORD:A7/8@5-1[Up], CHORD:A7/8@5-1[Down], CHORD:A7/8~@5-1[Up], ~CHORD:A7/8@5-1, CHORD:A7/8@5-1[Up], CHORD:A7/q@5-1[Down]" },
+                { chord: "Em7", notes: "CHORD:Em7/8@all[Down], CHORD:Em7/8@all[Up], CHORD:Em7/8@all[Down], CHORD:Em7/8~@all[Up], ~CHORD:Em7/8@all, CHORD:Em7/8@all[Up], CHORD:Em7/q@all[Down]" },
+                { chord: "G", notes: "CHORD:G/8@all[Down], CHORD:G/8@all[Up], CHORD:G/8@all[Down], CHORD:G/8~@all[Up], ~CHORD:G/8@all, CHORD:G/8@all[Up], CHORD:G/q@all[Down]" }
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "lb-s6-keyd-5",
+              title: "Key of D Chords #5: Em - G - Asus - D (p. 41)",
+              description: "Lesson Book p. 41 Key of D #5: Strumming Pattern #1 across Em, G, Asus, D.",
+              pdfPage: 41,
+              clef: "treble",
+              notationMode: "chord-rhythm",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 72,
+              goalBpm: 100,
+              concepts: ["Key of D Chords", "Pattern #1"],
+              measures: [
+                { chord: "Em", notes: "CHORD:Em/q@all[Down], CHORD:Em/8@all[Down], CHORD:Em/8~@all[Up], ~CHORD:Em/8@all, CHORD:Em/8@all[Up], CHORD:Em/q@all[Down]" },
                 { chord: "G", notes: "CHORD:G/q@all[Down], CHORD:G/8@all[Down], CHORD:G/8~@all[Up], ~CHORD:G/8@all, CHORD:G/8@all[Up], CHORD:G/q@all[Down]" },
                 { chord: "Asus", notes: "CHORD:Asus/q@5-1[Down], CHORD:Asus/8@5-1[Down], CHORD:Asus/8~@5-1[Up], ~CHORD:Asus/8@5-1, CHORD:Asus/8@5-1[Up], CHORD:Asus/q@5-1[Down]" },
-                { chord: "A", notes: "CHORD:A/q@5-1[Down], CHORD:A/8@5-1[Down], CHORD:A/8~@5-1[Up], ~CHORD:A/8@5-1, CHORD:A/8@5-1[Up], CHORD:A/q@5-1[Down]" }
+                { chord: "D", notes: "CHORD:D/q@4-1[Down], CHORD:D/8@4-1[Down], CHORD:D/8~@4-1[Up], ~CHORD:D/8@4-1, CHORD:D/8@4-1[Up], CHORD:D/q@4-1[Down]" }
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "lb-s6-keyd-6",
+              title: "Key of D Chords #6: D - G | A - G Quick Split-Bar Switches (p. 41)",
+              description: "Lesson Book p. 41 Key of D #6: Two chords per measure with eighth-rest syncopation (D-G | A-G | D-G | A-G).",
+              pdfPage: 41,
+              clef: "treble",
+              notationMode: "chord-rhythm",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 72,
+              goalBpm: 100,
+              concepts: ["Key of D Chords", "Split-Bar Switching"],
+              measures: [
+                { chord: "D", notes: "CHORD:D/8@4-1[Down], CHORD:D/8@4-1[Up], CHORD:D/q@4-1[Down], R/8, CHORD:G/8@all[Up]!G, CHORD:G/q@all[Down]" },
+                { chord: "A", notes: "CHORD:A/8@5-1[Down], CHORD:A/8@5-1[Up], CHORD:A/q@5-1[Down], R/8, CHORD:G/8@all[Up]!G, CHORD:G/q@all[Down]" },
+                { chord: "D", notes: "CHORD:D/8@4-1[Down], CHORD:D/8@4-1[Up], CHORD:D/q@4-1[Down], R/8, CHORD:G/8@all[Up]!G, CHORD:G/q@all[Down]" },
+                { chord: "A", notes: "CHORD:A/8@5-1[Down], CHORD:A/8@5-1[Up], CHORD:A/q@5-1[Down], R/8, CHORD:G/8@all[Up]!G, CHORD:G/q@all[Down]" }
               ]
             })
           ]
@@ -4317,13 +4661,17 @@ export const CURRICULUM_EXERCISES = {
                 "F4/q@1:1[Down], F4/q@1:1[Up], F4/q@1:1[Down], F4/q@1:1[Up]",
                 "G4/q@1:3[Down], G4/q@1:3[Up], G4/q@1:3[Down], G4/q@1:3[Up]",
                 "F#4/q@1:2[Down], F#4/q@1:2[Up], F#4/q@1:2[Down], F#4/q@1:2[Up]",
+                "G#4/q@1:4[Down], G#4/q@1:4[Up], G#4/q@1:4[Down], G#4/q@1:4[Up]",
+                "F4/q@1:1[Down], F4/q@1:1[Up], F4/q@1:1[Down], F4/q@1:1[Up]",
+                "G4/q@1:3[Down], G4/q@1:3[Up], G4/q@1:3[Down], G4/q@1:3[Up]",
+                "F#4/q@1:2[Down], F#4/q@1:2[Up], F#4/q@1:2[Down], F#4/q@1:2[Up]",
                 "G#4/q@1:4[Down], G#4/q@1:4[Up], G#4/q@1:4[Down], G#4/q@1:4[Up]"
               ]
             }),
             buildExerciseFromCurriculum({
               id: "bw-w1-alt-2",
-              title: "Alternating Finger Exercise: Two Times & One Time Each (1-3-2-4, p. 8)",
-              description: "Bonus Book p. 8 bottom: Bars 1–2 pick each finger twice (Down-Up); Bars 3–4 one time each (All Downstrokes).",
+              title: "Alternating Finger Exercise: Pick Each Two Times (1-3-2-4, p. 8)",
+              description: "Bonus Book p. 8 middle: Finger pattern 1-1 3-3 2-2 4-4 1-1 3-3 2-2 4-4 with Down-Up alternate picking across all strings.",
               pdfPage: 8,
               clef: "tab",
               notationMode: "tab",
@@ -4331,10 +4679,27 @@ export const CURRICULUM_EXERCISES = {
               timeSignature: "4/4",
               defaultBpm: 60,
               goalBpm: 92,
-              concepts: ["1-3-2-4 Dexterity", "Alternate vs Down Picking"],
+              concepts: ["1-3-2-4 Dexterity", "Down-Up Picking"],
               measures: [
                 "F4/q@1:1[Down], F4/q@1:1[Up], G4/q@1:3[Down], G4/q@1:3[Up]",
                 "F#4/q@1:2[Down], F#4/q@1:2[Up], G#4/q@1:4[Down], G#4/q@1:4[Up]",
+                "F4/q@1:1[Down], F4/q@1:1[Up], G4/q@1:3[Down], G4/q@1:3[Up]",
+                "F#4/q@1:2[Down], F#4/q@1:2[Up], G#4/q@1:4[Down], G#4/q@1:4[Up]"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w1-alt-3",
+              title: "Alternating Finger Exercise: One Time Each (1-3-2-4 All Down, p. 8)",
+              description: "Bonus Book p. 8 bottom: Pattern 1-3-2-4 1-3-2-4 with All Down Strokes across all strings.",
+              pdfPage: 8,
+              clef: "tab",
+              notationMode: "tab",
+              hasBookTab: true,
+              timeSignature: "4/4",
+              defaultBpm: 60,
+              goalBpm: 94,
+              concepts: ["1-3-2-4 Dexterity", "All Down Strokes"],
+              measures: [
                 "F4/q@1:1[Down], G4/q@1:3[Down], F#4/q@1:2[Down], G#4/q@1:4[Down]",
                 "F4/q@1:1[Down], G4/q@1:3[Down], F#4/q@1:2[Down], G#4/q@1:4[Down]"
               ]
@@ -4440,6 +4805,27 @@ export const CURRICULUM_EXERCISES = {
               ]
             }),
             buildExerciseFromCurriculum({
+              id: "bw-w2-s1-ex4",
+              title: "First String Exercise 4 (6 Bars, p. 12)",
+              description: "Bonus Book p. 12 #4: Rhythm mix on 1st String starting on half-note E4.",
+              pdfPage: 12,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: true,
+              timeSignature: "4/4",
+              defaultBpm: 65,
+              goalBpm: 92,
+              concepts: ["Mixed Note Values", "1st String"],
+              measures: [
+                "E4/h@1:0, G4/q@1:3, G4/q@1:3",
+                "F4/q@1:1, F4/q@1:1, E4/h@1:0",
+                "G4/q@1:3, E4/q@1:0, G4/h@1:3",
+                "F4/q@1:1, F4/q@1:1, E4/h@1:0",
+                "G4/q@1:3, F4/q@1:1, G4/q@1:3, F4/q@1:1",
+                "G4/q@1:3, E4/q@1:0, G4/h@1:3"
+              ]
+            }),
+            buildExerciseFromCurriculum({
               id: "bw-w2-s1-sr1",
               title: "More First String Exercise 1 (Sight-Reading, p. 13)",
               description: "Bonus Book p. 13 #1: Sight-reading without printed TAB on the 1st string (E, F, G).",
@@ -4458,6 +4844,104 @@ export const CURRICULUM_EXERCISES = {
                 "E4/h@1:0, E4/h@1:0",
                 "G4/q@1:3, E4/q@1:0, G4/q@1:3, E4/q@1:0",
                 "G4/q@1:3, F4/q@1:1, E4/h@1:0",
+                "E4/w@1:0"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w2-s1-sr2",
+              title: "More First String Exercise 2 (4 Bars, Sight-Reading, p. 13)",
+              description: "Bonus Book p. 13 #2: Sight-reading without TAB on E, F, and G.",
+              pdfPage: 13,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 65,
+              goalBpm: 92,
+              concepts: ["Sight-Reading", "1st String"],
+              measures: [
+                "F4/q@1:1, G4/q@1:3, E4/q@1:0, G4/q@1:3",
+                "F4/h@1:1, E4/h@1:0",
+                "F4/q@1:1, G4/h@1:3, F4/q@1:1",
+                "F4/q@1:1, F4/q@1:1, E4/h@1:0"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w2-s1-sr3",
+              title: "More First String Exercise 3 (5 Bars, Sight-Reading, p. 13)",
+              description: "Bonus Book p. 13 #3: Half & whole note sight-reading on the 1st string.",
+              pdfPage: 13,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 65,
+              goalBpm: 92,
+              concepts: ["Sight-Reading", "1st String"],
+              measures: [
+                "E4/q@1:0, F4/q@1:1, E4/h@1:0",
+                "E4/h@1:0, G4/h@1:3",
+                "G4/w@1:3",
+                "F4/q@1:1, F4/q@1:1, E4/h@1:0",
+                "E4/w@1:0"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w2-s1-sr4",
+              title: "More First String Exercise 4 (6 Bars, Sight-Reading, p. 13)",
+              description: "Bonus Book p. 13 #4: Quarter & half-note patterns on E, F, and G.",
+              pdfPage: 13,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 65,
+              goalBpm: 92,
+              concepts: ["Sight-Reading", "1st String"],
+              measures: [
+                "E4/q@1:0, F4/q@1:1, E4/q@1:0, G4/q@1:3",
+                "F4/q@1:1, E4/q@1:0, E4/h@1:0",
+                "G4/q@1:3, F4/q@1:1, G4/q@1:3, E4/q@1:0",
+                "G4/q@1:3, F4/q@1:1, G4/h@1:3",
+                "E4/q@1:0, F4/q@1:1, G4/q@1:3, F4/q@1:1",
+                "E4/w@1:0"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w2-s1-sr5",
+              title: "More First String Exercise 5 (6 Bars, Sight-Reading, p. 13)",
+              description: "Bonus Book p. 13 #5: Half notes alternating with quarters on E, F, and G.",
+              pdfPage: 13,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 65,
+              goalBpm: 92,
+              concepts: ["Sight-Reading", "1st String"],
+              measures: [
+                "E4/q@1:0, E4/h@1:0, E4/q@1:0",
+                "G4/q@1:3, G4/h@1:3, E4/q@1:0",
+                "G4/q@1:3, G4/q@1:3, F4/q@1:1, F4/q@1:1",
+                "E4/h@1:0, E4/h@1:0"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w2-s1-sr6",
+              title: "More First String Exercise 6 (4 Bars, Sight-Reading, p. 13)",
+              description: "Bonus Book p. 13 #6: Skips between E, F, and G ending on whole note E4.",
+              pdfPage: 13,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 65,
+              goalBpm: 92,
+              concepts: ["Sight-Reading", "1st String"],
+              measures: [
+                "E4/q@1:0, G4/q@1:3, F4/q@1:1, G4/q@1:3",
+                "E4/q@1:0, F4/q@1:1, E4/q@1:0, F4/q@1:1",
+                "G4/q@1:3, E4/q@1:0, G4/q@1:3, E4/q@1:0",
                 "E4/w@1:0"
               ]
             })
@@ -4529,6 +5013,27 @@ export const CURRICULUM_EXERCISES = {
               ]
             }),
             buildExerciseFromCurriculum({
+              id: "bw-w2-s2-ex4",
+              title: "Second String Exercise 4 (6 Bars, p. 14)",
+              description: "Bonus Book p. 14 #4: Quarter and half-note combinations across B, C, and D.",
+              pdfPage: 14,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: true,
+              timeSignature: "4/4",
+              defaultBpm: 65,
+              goalBpm: 92,
+              concepts: ["2nd String Mixed Rhythm"],
+              measures: [
+                "C4/q@2:1, D4/q@2:3, C4/q@2:1, B3/q@2:0",
+                "C4/q@2:1, D4/q@2:3, C4/q@2:1, B3/q@2:0",
+                "B3/q@2:0, D4/q@2:3, B3/q@2:0, D4/q@2:3",
+                "C4/q@2:1, C4/q@2:1, C4/h@2:1",
+                "D4/q@2:3, D4/q@2:3, B3/q@2:0, B3/q@2:0",
+                "C4/h@2:1, D4/q@2:3, C4/q@2:1"
+              ]
+            }),
+            buildExerciseFromCurriculum({
               id: "bw-w2-s2-sr1",
               title: "More Second String Exercise 1 (Sight-Reading, p. 15)",
               description: "Bonus Book p. 15 #1: Sight-reading without printed TAB on the 2nd string (B, C, D).",
@@ -4548,6 +5053,104 @@ export const CURRICULUM_EXERCISES = {
                 "D4/q@2:3, B3/q@2:0, D4/q@2:3, B3/q@2:0",
                 "D4/q@2:3, C4/q@2:1, B3/h@2:0",
                 "C4/w@2:1"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w2-s2-sr2",
+              title: "More Second String Exercise 2 (4 Bars, Sight-Reading, p. 15)",
+              description: "Bonus Book p. 15 #2: Sight-reading on 2nd string notes B, C, and D.",
+              pdfPage: 15,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 65,
+              goalBpm: 92,
+              concepts: ["Sight-Reading", "2nd String"],
+              measures: [
+                "C4/q@2:1, D4/q@2:3, B3/q@2:0, D4/q@2:3",
+                "C4/q@2:1, C4/q@2:1, B3/h@2:0",
+                "D4/h@2:3, B3/h@2:0",
+                "C4/q@2:1, D4/h@2:3, C4/q@2:1"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w2-s2-sr3",
+              title: "More Second String Exercise 3 (5 Bars, Sight-Reading, p. 15)",
+              description: "Bonus Book p. 15 #3: Quarter, half, and whole note sight-reading on String 2.",
+              pdfPage: 15,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 65,
+              goalBpm: 92,
+              concepts: ["Sight-Reading", "2nd String"],
+              measures: [
+                "C4/q@2:1, C4/q@2:1, B3/h@2:0",
+                "B3/h@2:0, D4/h@2:3",
+                "D4/w@2:3",
+                "C4/q@2:1, C4/q@2:1, B3/h@2:0",
+                "B3/w@2:0"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w2-s2-sr4",
+              title: "More Second String Exercise 4 (6 Bars, Sight-Reading, p. 15)",
+              description: "Bonus Book p. 15 #4: Melodic contour reading on B, C, and D.",
+              pdfPage: 15,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 65,
+              goalBpm: 92,
+              concepts: ["Sight-Reading", "2nd String"],
+              measures: [
+                "C4/q@2:1, D4/q@2:3, B3/q@2:0, D4/q@2:3",
+                "B3/q@2:0, C4/q@2:1, B3/h@2:0",
+                "D4/q@2:3, C4/q@2:1, D4/q@2:3, B3/q@2:0",
+                "D4/q@2:3, C4/q@2:1, D4/h@2:3",
+                "C4/q@2:1, C4/q@2:1, D4/q@2:3, C4/q@2:1",
+                "B3/w@2:0"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w2-s2-sr5",
+              title: "More Second String Exercise 5 (4 Bars, Sight-Reading, p. 15)",
+              description: "Bonus Book p. 15 #5: Half notes alternating with quarters on B, C, and D.",
+              pdfPage: 15,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 65,
+              goalBpm: 92,
+              concepts: ["Sight-Reading", "2nd String"],
+              measures: [
+                "C4/q@2:1, B3/h@2:0, B3/q@2:0",
+                "D4/q@2:3, D4/h@2:3, B3/q@2:0",
+                "D4/q@2:3, D4/q@2:3, C4/q@2:1, C4/q@2:1",
+                "B3/h@2:0, B3/h@2:0"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w2-s2-sr6",
+              title: "More Second String Exercise 6 (4 Bars, Sight-Reading, p. 15)",
+              description: "Bonus Book p. 15 #6: String 2 skips ending on whole note B3.",
+              pdfPage: 15,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 65,
+              goalBpm: 92,
+              concepts: ["Sight-Reading", "2nd String"],
+              measures: [
+                "C4/q@2:1, D4/q@2:3, D4/q@2:3, B3/q@2:0",
+                "C4/q@2:1, C4/q@2:1, D4/q@2:3, B3/q@2:0",
+                "C4/q@2:1, D4/q@2:3, C4/q@2:1, D4/q@2:3",
+                "B3/w@2:0"
               ]
             })
           ]
@@ -4574,8 +5177,67 @@ export const CURRICULUM_EXERCISES = {
                 "G4/q@1:3, F4/q@1:1, E4/q@1:0, D4/q@2:3",
                 "C4/q@2:1, C4/q@2:1, C4/h@2:1",
                 "G4/q@1:3, G4/q@1:3, G4/h@1:3",
-                "B3/q@2:0, B3/q@2:0, B3/h@2:0",
+                "E4/q@1:0, E4/q@1:0, E4/h@1:0",
                 "C4/w@2:1"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w2-comb-2",
+              title: "First & Second String Exercise 2 (4 Bars, p. 16)",
+              description: "Bonus Book p. 16 #2: Half & quarter note string crossing across Strings 1 and 2.",
+              pdfPage: 16,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: true,
+              timeSignature: "4/4",
+              defaultBpm: 65,
+              goalBpm: 92,
+              concepts: ["Strings 1 & 2 Combined"],
+              measures: [
+                "G4/h@1:3, G4/q@1:3, E4/q@1:0",
+                "G4/h@1:3, E4/h@1:0",
+                "F4/q@1:1, G4/q@1:3, E4/q@1:0, D4/q@2:3",
+                "C4/h@2:1, C4/h@2:1"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w2-comb-3",
+              title: "First & Second String Exercise 3 (4 Bars, p. 16)",
+              description: "Bonus Book p. 16 #3: Melodic phrases on E, F, G and B, C, D.",
+              pdfPage: 16,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: true,
+              timeSignature: "4/4",
+              defaultBpm: 65,
+              goalBpm: 92,
+              concepts: ["Strings 1 & 2 Combined"],
+              measures: [
+                "E4/h@1:0, E4/q@1:0, E4/q@1:0",
+                "C4/q@2:1, C4/q@2:1, E4/h@1:0",
+                "D4/q@2:3, D4/q@2:3, F4/q@1:1, E4/q@1:0",
+                "C4/q@2:1, E4/q@1:0, C4/h@2:1"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w2-comb-4",
+              title: "First & Second String Exercise 4 (6 Bars, p. 16)",
+              description: "Bonus Book p. 16 #4: Syncopated stepwise leaps finishing on B3-C4.",
+              pdfPage: 16,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: true,
+              timeSignature: "4/4",
+              defaultBpm: 65,
+              goalBpm: 92,
+              concepts: ["Strings 1 & 2 Combined"],
+              measures: [
+                "E4/h@1:0, G4/q@1:3, G4/q@1:3",
+                "E4/q@1:0, E4/q@1:0, G4/h@1:3",
+                "F4/q@1:1, F4/q@1:1, F4/q@1:1, D4/q@2:3",
+                "E4/q@1:0, G4/h@1:3, F4/q@1:1",
+                "C4/q@2:1, C4/q@2:1, E4/q@1:0, G4/q@1:3",
+                "G4/q@1:3, B3/q@2:0, C4/h@2:1"
               ]
             }),
             buildExerciseFromCurriculum({
@@ -4598,6 +5260,104 @@ export const CURRICULUM_EXERCISES = {
                 "R/h, G4/h@1:3",
                 "G4/q@1:3, F4/q@1:1, E4/q@1:0, B3/q@2:0",
                 "C4/w@2:1"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w2-rests-2",
+              title: "More 1st & 2nd String Exercise 2: Quarter Rests (p. 17)",
+              description: "Bonus Book p. 17 #2: Count beat-4 quarter rests cleanly.",
+              pdfPage: 17,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 62,
+              goalBpm: 88,
+              concepts: ["Quarter Rests", "Strings 1 & 2"],
+              measures: [
+                "C4/q@2:1, B3/q@2:0, D4/q@2:3, R/q",
+                "E4/q@1:0, C4/q@2:1, D4/q@2:3, R/q",
+                "F4/q@1:1, D4/q@2:3, E4/q@1:0, G4/q@1:3",
+                "C4/q@2:1, C4/q@2:1, D4/h@2:3"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w2-rests-3",
+              title: "More 1st & 2nd String Exercise 3: Half & Whole Notes (p. 17)",
+              description: "Bonus Book p. 17 #3: Sustained half & whole notes across Strings 1 and 2.",
+              pdfPage: 17,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 62,
+              goalBpm: 88,
+              concepts: ["Strings 1 & 2 Sight-Reading"],
+              measures: [
+                "C4/h@2:1, G4/h@1:3",
+                "D4/h@2:3, F4/h@1:1",
+                "E4/q@1:0, D4/q@2:3, B3/q@2:0, D4/q@2:3",
+                "G4/q@1:3, G4/q@1:3, G4/h@1:3",
+                "C4/w@2:1"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w2-rests-4",
+              title: "More 1st & 2nd String Exercise 4 (6 Bars, Sight-Reading, p. 17)",
+              description: "Bonus Book p. 17 #4: Stepwise runs across Strings 1 & 2 ending on C4.",
+              pdfPage: 17,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 62,
+              goalBpm: 88,
+              concepts: ["Strings 1 & 2 Sight-Reading"],
+              measures: [
+                "C4/q@2:1, E4/q@1:0, B3/q@2:0, F4/q@1:1",
+                "C4/q@2:1, D4/q@2:3, C4/h@2:1",
+                "F4/q@1:1, G4/q@1:3, F4/q@1:1, E4/q@1:0",
+                "F4/q@1:1, E4/q@1:0, F4/h@1:1",
+                "F4/q@1:1, G4/q@1:3, F4/q@1:1, B3/q@2:0",
+                "C4/q@2:1, D4/q@2:3, C4/h@2:1"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w2-rests-5",
+              title: "More 1st & 2nd String Exercise 5: Half Rest & Triple Rests (p. 17)",
+              description: "Bonus Book p. 17 #5: Crisp string muting on multiple quarter & half rests.",
+              pdfPage: 17,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 62,
+              goalBpm: 88,
+              concepts: ["Quarter & Half Rests", "Damping"],
+              measures: [
+                "C4/q@2:1, R/q, R/h",
+                "R/q, D4/h@2:3, R/q",
+                "R/q, E4/q@1:0, G4/q@1:3, E4/q@1:0",
+                "C4/q@2:1, R/q, R/q, C4/q@2:1"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w2-rests-6",
+              title: "More 1st & 2nd String Exercise 6: Wide String Jumps & Rests (p. 17)",
+              description: "Bonus Book p. 17 #6: Alternate high/low notes cleanly and mute on beat-4 rests.",
+              pdfPage: 17,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 62,
+              goalBpm: 88,
+              concepts: ["String Skips", "Rest Control"],
+              measures: [
+                "C4/q@2:1, G4/q@1:3, B3/q@2:0, F4/q@1:1",
+                "C4/q@2:1, G4/q@1:3, R/q, C4/q@2:1",
+                "G4/q@1:3, F4/q@1:1, E4/q@1:0, D4/q@2:3",
+                "R/q, R/q, R/q, R/q"
               ]
             })
           ]
@@ -4737,6 +5497,25 @@ export const CURRICULUM_EXERCISES = {
               ]
             }),
             buildExerciseFromCurriculum({
+              id: "bw-w3-s3-ex4",
+              title: "Third String Exercise 4: Descending Sequence Strings 1-3 (p. 22)",
+              description: "Bonus Book p. 22 #4: Continuous eighth-note descending sequence across Strings 1, 2, and 3.",
+              pdfPage: 22,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: true,
+              timeSignature: "4/4",
+              defaultBpm: 58,
+              goalBpm: 88,
+              concepts: ["Strings 1-3 Sequences", "Eighth Notes"],
+              measures: [
+                "G4/8@1:3, F4/8@1:1, E4/8@1:0, D4/8@2:3, C4/8@2:1, B3/8@2:0, A3/8@3:2, G3/8@3:0",
+                "G3/8@3:0, A3/8@3:2, B3/8@2:0, C4/8@2:1, D4/8@2:3, E4/8@1:0, F4/8@1:1, G4/8@1:3",
+                "G3/8@3:0, B3/8@2:0, A3/8@3:2, C4/8@2:1, B3/8@2:0, D4/8@2:3, E4/8@1:0, G4/8@1:3",
+                "E4/8@1:0, C4/8@2:1, D4/8@2:3, B3/8@2:0, C4/8@2:1, A3/8@3:2, G3/q@3:0"
+              ]
+            }),
+            buildExerciseFromCurriculum({
               id: "bw-w3-s3-more",
               title: "More Third String Exercise 1 (Sight-Reading & Tie, p. 23)",
               description: "Bonus Book p. 23 #1: Sight-reading without TAB—watch carefully for the Beat 4 tie across Bar 4 into Bar 5!",
@@ -4755,6 +5534,103 @@ export const CURRICULUM_EXERCISES = {
                 "G3/q@3:0, A3/h@3:2, G3/q~@3:0",
                 "~G3/q@3:0, A3/q@3:2, A3/q@3:2, B3/8@2:0, B3/8@2:0",
                 "B3/h@2:0, R/q, G3/q@3:0"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w3-s3-more-2",
+              title: "More Third String Exercise 2: Syncopated Rests Strings 2-3 (p. 23)",
+              description: "Bonus Book p. 23 #2: Eighths, quarters, and rests across Strings 2 and 3.",
+              pdfPage: 23,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 60,
+              goalBpm: 88,
+              concepts: ["Rests", "Sight-Reading"],
+              measures: [
+                "B3/8@2:0, G3/8@3:0, A3/8@3:2, G3/8@3:0, A3/8@3:2, B3/8@2:0, G3/q@3:0",
+                "D4/q@2:3, R/q, D4/8@2:3, D4/8@2:3, R/q",
+                "D4/q@2:3, C4/8@2:1, C4/8@2:1, B3/8@2:0, B3/8@2:0, A3/q@3:2",
+                "B3/8@2:0, B3/8@2:0, A3/8@3:2, A3/8@3:2, R/q, G3/q@3:0"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w3-s3-more-3",
+              title: "More Third String Exercise 3: Arpeggio Climbs Strings 3-1 (p. 23)",
+              description: "Bonus Book p. 23 #3: Quarter & eighth-pair leaps climbing across G-B-D-G.",
+              pdfPage: 23,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 60,
+              goalBpm: 88,
+              concepts: ["Arpeggios", "String Crossing"],
+              measures: [
+                "G3/q@3:0, B3/q@2:0, D4/8@2:3, D4/8@2:3, G4/q@1:3",
+                "G3/q@3:0, B3/q@2:0, D4/8@2:3, D4/8@2:3, G4/q@1:3",
+                "B3/q@2:0, D4/q@2:3, F4/8@1:1, F4/8@1:1, G4/q@1:3",
+                "D4/8@2:3, B3/8@2:0, D4/8@2:3, B3/8@2:0, C4/q@2:1, C4/q@2:1",
+                "G4/h@1:3, R/h"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w3-s3-more-4",
+              title: "More Third String Exercise 4: Arpeggio Contour Sequences (p. 23)",
+              description: "Bonus Book p. 23 #4: Triad arpeggios ascending and descending across Strings 3-1.",
+              pdfPage: 23,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 58,
+              goalBpm: 86,
+              concepts: ["Arpeggios", "Strings 1-3"],
+              measures: [
+                "G3/8@3:0, B3/8@2:0, D4/q@2:3, A3/8@3:2, C4/8@2:1, D4/q@2:3",
+                "B3/8@2:0, D4/8@2:3, F4/q@1:1, C4/8@2:1, E4/8@1:0, G4/q@1:3",
+                "G4/8@1:3, E4/8@1:0, C4/q@2:1, F4/8@1:1, D4/8@2:3, B3/q@2:0",
+                "E4/8@1:0, C4/8@2:1, A3/q@3:2, D4/8@2:3, B3/8@2:0, G3/q@3:0",
+                "G3/8@3:0, B3/8@2:0, D4/8@2:3, G4/8@1:3, D4/8@2:3, B3/8@2:0, G3/q@3:0"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w3-s3-more-5",
+              title: "More Third String Exercise 5: Two-String Scale Arc (p. 23)",
+              description: "Bonus Book p. 23 #5: Smooth eighth-note scale ascent from G3 up to G4 and back down.",
+              pdfPage: 23,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 58,
+              goalBpm: 86,
+              concepts: ["Eighth Scale Runs", "Strings 1-3"],
+              measures: [
+                "G3/8@3:0, A3/8@3:2, B3/8@2:0, C4/8@2:1, D4/8@2:3, E4/8@1:0, F4/8@1:1, G4/8@1:3",
+                "G4/8@1:3, F4/8@1:1, E4/8@1:0, D4/8@2:3, C4/8@2:1, B3/8@2:0, A3/8@3:2, G3/8@3:0",
+                "G3/8@3:0, A3/8@3:2, B3/8@2:0, C4/8@2:1, D4/8@2:3, E4/8@1:0, F4/8@1:1, G4/8@1:3",
+                "G4/q@1:3, G3/q@3:0, G4/h@1:3"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w3-s3-more-6",
+              title: "More Third String Exercise 6 (3/4 Waltz, p. 23)",
+              description: "Bonus Book p. 23 #6: Only 3 beats per measure—flowing waltz across Strings 3, 2, and 1.",
+              pdfPage: 23,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "3/4",
+              defaultBpm: 62,
+              goalBpm: 92,
+              concepts: ["3/4 Meter", "Sight-Reading"],
+              measures: [
+                "B3/q@2:0, B3/q@2:0, D4/8@2:3, D4/8@2:3",
+                "C4/q@2:1, C4/q@2:1, E4/8@1:0, E4/8@1:0",
+                "G4/q@1:3, F4/q@1:1, E4/q@1:0",
+                "D4/q@2:3, D4/8@2:3, D4/8@2:3, D4/q@2:3"
               ]
             })
           ]
@@ -4786,6 +5662,25 @@ export const CURRICULUM_EXERCISES = {
               ]
             }),
             buildExerciseFromCurriculum({
+              id: "bw-w3-s4-ex2",
+              title: "Fourth String Exercise 2: Quarters & Eighths (p. 24)",
+              description: "Bonus Book p. 24 #2: Half, quarter, and eighth-pair rhythmic patterns on D, E, and F.",
+              pdfPage: 24,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: true,
+              timeSignature: "4/4",
+              defaultBpm: 62,
+              goalBpm: 90,
+              concepts: ["4th String Eighths", "D, E, F"],
+              measures: [
+                "F3/h@4:3, E3/h@4:2",
+                "D3/q@4:0, F3/q@4:3, D3/q@4:0, F3/q@4:3",
+                "D3/q@4:0, E3/8@4:2, E3/8@4:2, F3/q@4:3, E3/8@4:2, E3/8@4:2",
+                "D3/q@4:0, E3/q@4:2, F3/q@4:3, D3/q@4:0"
+              ]
+            }),
+            buildExerciseFromCurriculum({
               id: "bw-w3-s4-ex3",
               title: "Fourth String Exercise 3: Strings 1-4 Arpeggio Scale (p. 24)",
               description: "Bonus Book p. 24 #3: Climb up Strings 4-3-2-1 to G4 and step smoothly back down to D3.",
@@ -4799,9 +5694,29 @@ export const CURRICULUM_EXERCISES = {
               concepts: ["Strings 1-4 Scale", "Eighths & Quarters"],
               measures: [
                 "D3/8@4:0, E3/8@4:2, F3/8@4:3, G3/8@3:0, A3/8@3:2, B3/8@2:0, C4/8@2:1, D4/8@2:3",
-                "E4/8@1:0, F4/8@1:1, G4/8@1:3, G4/8@1:3, G4/q@1:3, G4/q@1:3",
+                "E4/8@1:0, F4/8@1:1, G4/q@1:3, G4/8@1:3, G4/8@1:3, G4/q@1:3",
                 "G4/8@1:3, F4/8@1:1, E4/8@1:0, D4/8@2:3, C4/8@2:1, B3/8@2:0, A3/8@3:2, G3/8@3:0",
                 "F3/8@4:3, E3/8@4:2, D3/q@4:0, D3/8@4:0, D3/8@4:0, D3/q@4:0"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w3-s4-ex4",
+              title: "Fourth String Exercise 4: Strings 1-4 Melodic Mix (p. 24)",
+              description: "Bonus Book p. 24 #4: Eighth-pair and quarter-note hops across Strings 4 through 1.",
+              pdfPage: 24,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: true,
+              timeSignature: "4/4",
+              defaultBpm: 58,
+              goalBpm: 88,
+              concepts: ["Strings 1-4 Crossing", "Eighth Pairs"],
+              measures: [
+                "G4/8@1:3, D4/8@2:3, G4/q@1:3, D4/8@2:3, D4/8@2:3, G4/q@1:3",
+                "G3/8@3:0, D3/8@4:0, G3/q@3:0, D3/8@4:0, D3/8@4:0, G3/q@3:0",
+                "G4/q@1:3, G3/q@3:0, G4/q@1:3, G3/q@3:0",
+                "D4/q@2:3, D3/q@4:0, D4/q@2:3, D3/q@4:0",
+                "G3/8@3:0, D3/8@4:0, G3/8@3:0, D4/8@2:3, G3/h@3:0"
               ]
             }),
             buildExerciseFromCurriculum({
@@ -4820,8 +5735,105 @@ export const CURRICULUM_EXERCISES = {
                 "D3/q@4:0, D3/8@4:0, D3/8@4:0, D3/q@4:0, D3/q@4:0",
                 "E3/q@4:2, F3/8@4:3, F3/8@4:3, E3/q@4:2, E3/q@4:2",
                 "D3/q@4:0, D3/8@4:0, D3/8@4:0, D3/h@4:0",
-                "D3/q@4:0, D3/8@4:0, D3/8@4:0, E3/q@4:2, D3/8@4:0, D3/8@4:0",
+                "D3/q@4:0, D3/8@4:0, D3/8@4:0, E3/q@4:2, F3/8@4:3, E3/8@4:2",
                 "D3/q@4:0, D3/8@4:0, D3/8@4:0, D3/h@4:0"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w3-s4-more-2",
+              title: "More Fourth String Exercise 2: Rests & Eighths (p. 25)",
+              description: "Bonus Book p. 25 #2: Bass eighth pairs with quarter rest breaks.",
+              pdfPage: 25,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 62,
+              goalBpm: 90,
+              concepts: ["Sight-Reading", "4th String"],
+              measures: [
+                "F3/8@4:3, F3/8@4:3, D3/q@4:0, F3/8@4:3, F3/8@4:3, D3/q@4:0",
+                "E3/q@4:2, F3/8@4:3, F3/8@4:3, E3/q@4:2, R/q",
+                "D3/8@4:0, D3/8@4:0, E3/q@4:2, D3/8@4:0, D3/8@4:0, E3/q@4:2",
+                "F3/8@4:3, F3/8@4:3, E3/q@4:2, D3/8@4:0, D3/8@4:0, D3/q@4:0"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w3-s4-more-3",
+              title: "More Fourth String Exercise 3: Full 4-String Arc (p. 25)",
+              description: "Bonus Book p. 25 #3: Continuous eighth-note climb to G4 and stepwise descent to D3.",
+              pdfPage: 25,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 58,
+              goalBpm: 88,
+              concepts: ["Strings 1-4 Arc", "Sight-Reading"],
+              measures: [
+                "D3/8@4:0, E3/8@4:2, F3/8@4:3, G3/8@3:0, A3/8@3:2, B3/8@2:0, C4/8@2:1, D4/8@2:3",
+                "E4/8@1:0, F4/8@1:1, G4/8@1:3, E4/8@1:0, F4/8@1:1, D4/8@2:3, E4/8@1:0, G4/8@1:3",
+                "F4/8@1:1, D4/8@2:3, E4/8@1:0, C4/8@2:1, D4/8@2:3, B3/8@2:0, C4/8@2:1, A3/8@3:2",
+                "F3/8@4:3, E3/8@4:2, D3/8@4:0, E3/8@4:2, D3/8@4:0, E3/8@4:2, F3/8@4:3, E3/8@4:2",
+                "D3/w@4:0"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w3-s4-more-4",
+              title: "More Fourth String Exercise 4: Ascending Sequences Strings 4-1 (p. 25)",
+              description: "Bonus Book p. 25 #4: Ascending stepwise sequence climbing from D3 to G4.",
+              pdfPage: 25,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 58,
+              goalBpm: 88,
+              concepts: ["Ascending Sequences", "Sight-Reading"],
+              measures: [
+                "D3/8@4:0, E3/8@4:2, F3/8@4:3, G3/8@3:0, E3/8@4:2, F3/8@4:3, G3/8@3:0, A3/8@3:2",
+                "F3/8@4:3, G3/8@3:0, A3/8@3:2, B3/8@2:0, G3/8@3:0, A3/8@3:2, B3/8@2:0, C4/8@2:1",
+                "A3/8@3:2, B3/8@2:0, C4/8@2:1, D4/8@2:3, B3/8@2:0, C4/8@2:1, D4/8@2:3, E4/8@1:0",
+                "C4/8@2:1, D4/8@2:3, E4/8@1:0, F4/8@1:1, D4/8@2:3, E4/8@1:0, F4/8@1:1, G4/8@1:3",
+                "G4/w@1:3"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w3-s4-more-5",
+              title: "More Fourth String Exercise 5: Descending Sequences Strings 1-4 (p. 25)",
+              description: "Bonus Book p. 25 #5: Descending stepwise sequence from G4 down to D3.",
+              pdfPage: 25,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "4/4",
+              defaultBpm: 58,
+              goalBpm: 88,
+              concepts: ["Descending Sequences", "Sight-Reading"],
+              measures: [
+                "G4/8@1:3, F4/8@1:1, E4/8@1:0, D4/8@2:3, F4/8@1:1, E4/8@1:0, D4/8@2:3, C4/8@2:1",
+                "E4/8@1:0, D4/8@2:3, C4/8@2:1, B3/8@2:0, D4/8@2:3, C4/8@2:1, B3/8@2:0, A3/8@3:2",
+                "C4/8@2:1, B3/8@2:0, A3/8@3:2, G3/8@3:0, B3/8@2:0, A3/8@3:2, G3/8@3:0, F3/8@4:3",
+                "A3/8@3:2, G3/8@3:0, F3/8@4:3, E3/8@4:2, D3/h@4:0"
+              ]
+            }),
+            buildExerciseFromCurriculum({
+              id: "bw-w3-s4-more-6",
+              title: "More Fourth String Exercise 6 (3/4 Time, p. 25)",
+              description: "Bonus Book p. 25 #6: 3/4 waltz melody descending smoothly across Strings 1 through 4.",
+              pdfPage: 25,
+              clef: "treble",
+              notationMode: "standard",
+              hasBookTab: false,
+              timeSignature: "3/4",
+              defaultBpm: 62,
+              goalBpm: 92,
+              concepts: ["3/4 Meter", "Sight-Reading"],
+              measures: [
+                "G4/8@1:3, D4/8@2:3, G4/8@1:3, D4/8@2:3, G4/q@1:3",
+                "F4/8@1:1, D4/8@2:3, F4/8@1:1, D4/8@2:3, F4/q@1:1",
+                "E4/8@1:0, D4/8@2:3, E4/8@1:0, D4/8@2:3, E4/q@1:0",
+                "D4/8@2:3, G3/8@3:0, D4/8@2:3, G3/8@3:0, G3/q@3:0"
               ]
             })
           ]
@@ -4923,7 +5935,7 @@ export const CURRICULUM_EXERCISES = {
               concepts: ["Eighth Rests", "Quarter Rests", "Syncopated Upbeats"],
               measures: [
                 "G3/q@3:0[Down], R/8, G3/8@3:0[Up], C4/q@2:1[Down], R/q",
-                "D4/q@2:3[Down], R/8, C4/8@2:1[Up], G3/q@3:0[Down], R/q",
+                "D4/q@2:3[Down], R/8, D4/8@2:3[Up], G3/q@3:0[Down], R/q",
                 "C4/q@2:1[Down], R/8, D4/8@2:3[Up], G3/q@3:0[Down], R/8, G3/8@3:0[Up]",
                 "C4/q@2:1[Down], B3/8@2:0[Down], G3/8@3:0[Up], C4/q@2:1[Down], R/q"
               ]
@@ -4977,7 +5989,7 @@ export const CURRICULUM_EXERCISES = {
                 { chord: "D7", notes: "~D4/h@2:3, B3/q@2:0" },
                 { chord: "G", notes: "D4/q.@2:3, B3/8@2:0, D4/8@2:3, B3/8@2:0" },
                 { chord: "G7", notes: "G3/h@3:0, D3/q@4:0" },
-                { chord: "C", notes: "E3/h@4:2, G3/8@3:0, E3/8@4:2" },
+                { chord: "C", notes: "E3/q@4:2, G3/q@3:0, G3/8@3:0, E3/8@4:2" },
                 { chord: "G", notes: "D3/h@4:0, D3/q@4:0" },
                 { chord: "G", notes: "G3/h@3:0, B3/8@2:0, G3/8@3:0" },
                 { chord: "D7", notes: "B3/h@2:0, A3/q@3:2" },
