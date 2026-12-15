@@ -107,7 +107,7 @@ export class GuitarMasterApp {
   }
 
   ensureStorageVersion() {
-    const TARGET_VERSION = "3.0.2";
+    const TARGET_VERSION = "3.0.3";
     try {
       const storedVersion = localStorage.getItem("lmgs_app_version");
       if (storedVersion !== TARGET_VERSION) {

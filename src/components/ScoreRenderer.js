@@ -534,9 +534,10 @@ export class ScoreRenderer {
   _getMeasuresPerSystem(containerWidth) {
     if (!this.measures || this.measures.length === 0) return 4;
     const total = this.measures.length;
-    // Always keep standard exercises (up to 8 measures) on ONE single horizontal line
-    // Never wrap a 4-bar drill into 3 + 1 orphan bar!
-    if (total <= 8) return total;
+    // Always keep standard exercises (up to 8 bars) AND compact / simile drills (up to 11 bars, like p.93/p.94 Ex. 1) on ONE single horizontal line matching the PDF!
+    const hasSimile = this.measures.some(m => Boolean(m.isSimile));
+    const maxEvents = this.measures.reduce((mx, m) => Math.max(mx, (m.events || []).length), 1);
+    if (total <= 8 || (total <= 11 && (hasSimile || maxEvents <= 4))) return total;
     // For longer multi-system pieces (> 8 measures), wrap into balanced systems of 4 or 6:
     if (total % 4 === 0) return 4;
     if (total % 6 === 0) return 6;
@@ -602,7 +603,7 @@ export class ScoreRenderer {
     const clefExtra = showTreble ? (86 + keyGlyphCount * 12) : 58;
 
     const getMeasureReqWidth = (m, mIdx) => {
-      if (m.isSimile) return 86;
+      if (m.isSimile) return 72;
       const evs = m.events || [];
       const evCount = Math.max(1, evs.length);
       const mKeyInfo = m.keySignature ? getKeySignatureInfo(m.keySignature) : exKeyInfo;
@@ -645,20 +646,38 @@ export class ScoreRenderer {
     const measureReqWidths = this.measures.map((m, idx) => getMeasureReqWidth(m, idx));
     const systems = [];
     let maxSysMinLogicalW = 0;
-    for (let i = 0; i < totalMeasures; i += mps) {
-      const items = this.measures.slice(i, i + mps);
-      const reqSum = items.reduce((s, _, k) => s + measureReqWidths[i + k], 0);
-      const countInRow = items.length;
-      const barGridCols = countInRow === 1 && totalMeasures > 1 ? Math.min(2, mps) : countInRow;
-      const scaledReq = countInRow < barGridCols ? Math.ceil(reqSum * (barGridCols / countInRow)) : reqSum;
-      maxSysMinLogicalW = Math.max(maxSysMinLogicalW, leftGutter + clefExtra + scaledReq + rightMargin);
-      systems.push({ startIdx: i, items, reqWidths: measureReqWidths.slice(i, i + mps), reqSum });
+    const customSizes = Array.isArray(this.exercise && this.exercise.systemSizes)
+      ? this.exercise.systemSizes.filter(n => Number.isInteger(n) && n > 0)
+      : null;
+    const customSum = customSizes ? customSizes.reduce((a, b) => a + b, 0) : 0;
+    if (customSizes && customSum === totalMeasures) {
+      let ptr = 0;
+      customSizes.forEach(sz => {
+        const items = this.measures.slice(ptr, ptr + sz);
+        const rws = measureReqWidths.slice(ptr, ptr + sz);
+        const reqSum = rws.reduce((s, v) => s + v, 0);
+        const barGridCols = sz === 1 && totalMeasures > 1 ? 2 : sz;
+        const scaledReq = sz < barGridCols ? Math.ceil(reqSum * (barGridCols / sz)) : reqSum;
+        maxSysMinLogicalW = Math.max(maxSysMinLogicalW, leftGutter + clefExtra + scaledReq + rightMargin);
+        systems.push({ startIdx: ptr, items, reqWidths: rws, reqSum });
+        ptr += sz;
+      });
+    } else {
+      for (let i = 0; i < totalMeasures; i += mps) {
+        const items = this.measures.slice(i, i + mps);
+        const reqSum = items.reduce((s, _, k) => s + measureReqWidths[i + k], 0);
+        const countInRow = items.length;
+        const barGridCols = countInRow === 1 && totalMeasures > 1 ? Math.min(2, mps) : countInRow;
+        const scaledReq = countInRow < barGridCols ? Math.ceil(reqSum * (barGridCols / countInRow)) : reqSum;
+        maxSysMinLogicalW = Math.max(maxSysMinLogicalW, leftGutter + clefExtra + scaledReq + rightMargin);
+        systems.push({ startIdx: i, items, reqWidths: measureReqWidths.slice(i, i + mps), reqSum });
+      }
     }
 
     const logicalW = Math.max(Math.floor(availW / baseScale), maxSysMinLogicalW);
 
     const naturalScale = availW / logicalW;
-    const minReadableScale = 0.58;
+    const minReadableScale = 0.54;
     const SCALE = Math.max(naturalScale, minReadableScale);
     this._activeScale = SCALE;
 
@@ -711,8 +730,8 @@ export class ScoreRenderer {
       const sysHasChords = hasAnyChordDiagrams && sys.items.some(m => !m.isSimile && (m.chordName || (m.events || []).some(ev => ev.chordChange)));
       const sysHasVolta = sys.items.some(m => Boolean(m.volta));
       const topPad = sysHasChords
-        ? (this.noteNameMode === "above" ? 90 : 80)
-        : (sysHasVolta ? 68 : 56);
+        ? ((this.noteNameMode === "above" ? 90 : 80) + (sysHasVolta ? 18 : 0))
+        : (sysHasVolta ? 72 : 56);
       const trebleY = topPad;
       const tabY = showTreble ? (topPad + 128) : (topPad + 4);
       const tabLinesH = 5 * 10.5;
@@ -1621,15 +1640,16 @@ export class ScoreRenderer {
         curX += mWidth;
       });
 
-      // Render Volta brackets (1. / 2.) cleanly above the staff
+      // Render Volta brackets (1. / 2.) cleanly above chord labels & diagrams
       if (voltaRuns.length > 0 && showTreble) {
-        const voltaY = trebleY - 12;
+        const voltaY = sysHasChords ? (trebleY - (this.noteNameMode === "above" ? 82 : 72)) : (trebleY - 18);
+        const voltaDrop = sysHasChords ? 14 : 10;
         voltaRuns.forEach(vr => {
           const vG = document.createElementNS(SVG_NS, "g");
           vG.setAttribute("class", "vf-volta-bracket");
-          const endDrop = vr.hasRepeatEnd ? `L ${vr.endX - 4} ${voltaY + 10}` : "";
+          const endDrop = vr.hasRepeatEnd ? `L ${vr.endX - 4} ${voltaY + voltaDrop}` : "";
           const path = document.createElementNS(SVG_NS, "path");
-          path.setAttribute("d", `M ${vr.startX + 2} ${voltaY + 10} L ${vr.startX + 2} ${voltaY} L ${vr.endX - 4} ${voltaY} ${endDrop}`);
+          path.setAttribute("d", `M ${vr.startX + 2} ${voltaY + voltaDrop} L ${vr.startX + 2} ${voltaY} L ${vr.endX - 4} ${voltaY} ${endDrop}`);
           path.setAttribute("fill", "none");
           path.setAttribute("stroke", "#27272A");
           path.setAttribute("stroke-width", "1.1");
@@ -1637,7 +1657,7 @@ export class ScoreRenderer {
 
           const vTxt = document.createElementNS(SVG_NS, "text");
           vTxt.setAttribute("x", String(vr.startX + 6));
-          vTxt.setAttribute("y", String(voltaY + 9));
+          vTxt.setAttribute("y", String(voltaY + 10));
           vTxt.setAttribute("font-family", "var(--font-sans)");
           vTxt.setAttribute("font-size", "9.5");
           vTxt.setAttribute("font-weight", "700");
